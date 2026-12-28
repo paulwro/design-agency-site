@@ -98,7 +98,8 @@
 }
 
 @media (max-width: 760px) {
-  .expertise-grid { grid-template-columns: 1fr; gap: var(--space-12); }
-  .expertise-header { grid-column: auto; grid-row: auto; }
+  /* Stacked, the three read as one list: natural heights, close together. */
+  .expertise-grid { grid-template-columns: 1fr; gap: var(--space-3); }
+  .expertise-header { grid-column: auto; grid-row: auto; margin-bottom: var(--space-8); }
   .expertise-card { grid-row: auto; }
 }

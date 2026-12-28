@@ -1,3 +1,4 @@
+import RevealLines from './RevealLines';
 import './blocks.css';
 
 /**
@@ -9,6 +10,9 @@ import './blocks.css';
  * `level` picks the headline step: 4 is the Home/Engagements size, 3 is the
  * smaller one every Studio section uses. Figma binds these per section, so it
  * is a prop rather than something to infer from where the block is placed.
+ *
+ * The headline makes its own entrance (RevealLines), so don't wrap this in a
+ * Reveal.
  *
  * NOTE: ExpertiseSection, EngagementsSection and WorkTeaser each hand-roll this
  * same stack with their own class names. They are working and untouched —
@@ -26,7 +30,7 @@ export default function SectionHeader({
   return (
     <header className={`section-header section-header--${width} section-header--step-${level}`}>
       {eyebrow && <p className="section-header__eyebrow">{eyebrow}</p>}
-      <Heading className="section-header__headline">{headline}</Heading>
+      <RevealLines as={Heading} className="section-header__headline" text={headline} />
       {lede && <p className="section-header__lede">{lede}</p>}
       {cta && (
         <a className="btn-primary section-header__cta" href={cta.href}>

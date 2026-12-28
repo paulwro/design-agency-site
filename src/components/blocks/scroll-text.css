@@ -1,0 +1,30 @@
+/* RevealLines and ScrubText. The timing lives in the components. */
+
+/* The clip box is one word tall plus room for descenders and round overshoot,
+   taken back with a negative margin so the headline's leading is untouched. */
+.reveal-lines__word {
+  display: inline-block;
+  overflow: clip;
+  vertical-align: top;
+  padding: 0.12em 0.06em 0.2em;
+  margin: -0.12em -0.06em -0.2em;
+}
+
+.reveal-lines__rise {
+  display: inline-block;
+  will-change: transform;
+}
+
+/* The full sentence for screen readers; the visible words are aria-hidden. */
+.scrub-text__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 760px) {
+  .reveal-lines__br { display: none; }
+}

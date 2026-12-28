@@ -1,4 +1,5 @@
 import { RevealGroup, RevealItem } from '../blocks/Reveal';
+import RevealLines from '../blocks/RevealLines';
 import { expertiseCards } from './expertise-data';
 import './ExpertiseSection.css';
 
@@ -14,7 +15,7 @@ export default function ExpertiseSection() {
         <RevealItem className="expertise-header" pace="default">
           <div className="expertise-header__stack">
             <p className="expertise-kicker">How we work</p>
-            <h2 className="expertise-headline">Expertise on-demand</h2>
+            <RevealLines className="expertise-headline" text="Expertise on-demand" />
           </div>
           <p className="expertise-body">
             Access experienced creative thinking and execution when your team needs it — whether

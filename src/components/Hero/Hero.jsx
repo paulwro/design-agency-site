@@ -1,62 +1,46 @@
-import { useEffect, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
-import { RevealGroup, RevealItem } from '../blocks/Reveal';
-import { featuredQuotes } from './quotes-data';
+import { useRef } from 'react';
+import { motion, useReducedMotion, useScroll, useSpring, useTransform } from 'framer-motion';
+import Reveal from '../blocks/Reveal';
+import RevealLines from '../blocks/RevealLines';
+import WorkOrbit from '../WorkOrbit/WorkOrbit';
 import './Hero.css';
 
-const HEADLINE = 'Shed the creative limitations holding your business back';
-const ROTATE_INTERVAL_MS = 8000;
+const HEADLINE = 'Make your business\nimpossible to underestimate';
+const LEDE =
+  'Close the perception gap that’s holding your business back, with executive-level creative expertise that’s supercharged by AI.';
 
+const SPRING = { stiffness: 110, damping: 26, mass: 0.6 };   /* as ScrollMotion.jsx */
+
+/**
+ * Hero (2026-12-28) — headline, one sentence, the two ways in, then the work
+ * circulating beneath it.
+ *
+ * As the page moves, the words let go first: they lift a little faster than the
+ * scroll and fade, handing the screen to the ring opening up behind them.
+ */
 export default function Hero() {
-  const [index, setIndex] = useState(() =>
-    featuredQuotes.length > 1 ? Math.floor(Math.random() * featuredQuotes.length) : 0
-  );
-
-  useEffect(() => {
-    if (featuredQuotes.length <= 1) return undefined;
-    const id = setInterval(() => {
-      setIndex((prev) => (prev + 1) % featuredQuotes.length);
-    }, ROTATE_INTERVAL_MS);
-    return () => clearInterval(id);
-  }, []);
-
-  const active = featuredQuotes[index];
+  const ref = useRef(null);
+  const still = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] });
+  const y = useSpring(useTransform(scrollYProgress, [0, 1], [0, -56]), SPRING);
+  const opacity = useTransform(scrollYProgress, [0.45, 0.95], [1, 0]);
 
   return (
-    <RevealGroup as="section" className="hero container">
-      {/* Superheader wrapper — Figma 1556:1403, max-w 760 with 96 above/below */}
-      <RevealItem className="hero-superheader">
-        <h1 className="hero-headline">{HEADLINE}</h1>
-      </RevealItem>
+    <div className="hero">
+      <motion.section className="hero__copy container" ref={ref} style={still ? undefined : { y, opacity }}>
+        <RevealLines as="h1" className="hero__headline" text={HEADLINE} delay={0.1} />
+        <Reveal as="p" className="hero__lede" delay={0.45}>
+          {LEDE}
+        </Reveal>
+        <Reveal className="hero__actions" delay={0.55}>
+          <a href="/engagements#brand-team" className="btn-primary">Brand Team</a>
+          <a href="/engagements#integrated-partnership" className="btn-primary btn-outline">
+            Integrated Partnership
+          </a>
+        </Reveal>
+      </motion.section>
 
-      <AnimatePresence mode="wait">
-        <motion.div
-          key={active.id}
-          className="hero-quote"
-          initial={{ opacity: 0, y: 28 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{
-            opacity: 0,
-            y: -14,
-            transition: {
-              opacity: { duration: 0.3, ease: [0.445, 0.05, 0.55, 0.95] },
-              y: { duration: 0.3, ease: [0.19, 1, 0.22, 1] },
-            },
-          }}
-          transition={{
-            opacity: { duration: 0.5, ease: [0.445, 0.05, 0.55, 0.95], delay: 0.12 },
-            y: { duration: 0.9, ease: [0.19, 1, 0.22, 1], delay: 0.12 },
-          }}
-        >
-          <p className="hero-quote__badge">{active.stat}</p>
-          <p className="hero-quote__text">&ldquo;{active.quote}&rdquo;</p>
-          <p className="hero-quote__attribution">
-            {active.name}
-            <br />
-            {active.role}
-          </p>
-        </motion.div>
-      </AnimatePresence>
-    </RevealGroup>
+      <WorkOrbit />
+    </div>
   );
 }

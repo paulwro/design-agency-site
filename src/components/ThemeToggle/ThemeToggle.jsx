@@ -6,12 +6,13 @@ import './ThemeToggle.css';
  *
  * Two overlapping 24px circles in a 40x24 frame, per Paul's dev-mode annotations:
  *
- *   Rest     light: primary (text colour) at left, ON TOP of muted at right.
- *            dark:  the two have swapped sides, and the overlap order inverts.
+ *   Rest     primary (text colour) is always the one in FRONT: black over grey
+ *            in light mode, white over grey in dark (Paul, 2026-12-28). It sits
+ *            left in light and right in dark.
  *   Hover    both circles ease 1px further apart, horizontally.
- *   Toggle   both bump ~3px further apart, then cross: the one travelling
- *            left→right scales to 0.9 and passes BEHIND; the one travelling
- *            right→left scales to 1.1 and passes IN FRONT. Both settle back to 1.
+ *   Toggle   both bump ~3px further apart, then cross: primary scales to 1.1 and
+ *            passes IN FRONT; muted scales to 0.9 and passes BEHIND. Both settle
+ *            back to 1.
  *
  * The hover nudge rides on `left` rather than `transform` so it composes with
  * the transform Framer is driving on the same element.
@@ -49,7 +50,7 @@ export default function ThemeToggle({ isDark = false, onToggle }) {
         const atLeft = isDark ? i === 1 : i === 0;
         const to = atLeft ? 0 : TRAVEL;
         const from = TRAVEL - to;
-        const behind = to === TRAVEL; // travelled left → right
+        const behind = dot.key === 'muted';
         const bumped = from === 0 ? -BUMP : TRAVEL + BUMP;
 
         return (
@@ -57,11 +58,11 @@ export default function ThemeToggle({ isDark = false, onToggle }) {
             key={dot.key}
             className={`theme-toggle__dot ${dot.className}`}
             data-side={atLeft ? 'left' : 'right'}
+            style={{ zIndex: behind ? 1 : 2 }}
             initial={false}
             animate={{
               x: [from, bumped, to, to],
               scale: [1, 1, behind ? 0.9 : 1.1, 1],
-              zIndex: behind ? [2, 2, 1, 1] : [1, 1, 2, 2],
             }}
             transition={{
               duration: 0.9,

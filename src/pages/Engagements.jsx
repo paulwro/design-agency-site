@@ -1,5 +1,6 @@
 import PageHero from '../components/PageHero/PageHero';
 import FloatingCollage from '../components/blocks/FloatingCollage';
+import RevealLines from '../components/blocks/RevealLines';
 import SectionHeader from '../components/blocks/SectionHeader';
 import TitleBody from '../components/blocks/TitleBody';
 import DividedRow from '../components/blocks/DividedRow';
@@ -20,9 +21,7 @@ export default function Engagements() {
       <FloatingCollage />
 
       <section className="engagements-page__section engagements-page__section--96 container">
-        <Reveal>
-          <SectionHeader headline={engagementTypes.headline} as="h2" width="two-thirds" />
-        </Reveal>
+        <SectionHeader headline={engagementTypes.headline} as="h2" width="two-thirds" />
         <RevealGroup className="engagements-page__cards">
           {engagementTypes.cards.map((card, i) => (
             <RevealItem key={i}>
@@ -33,9 +32,7 @@ export default function Engagements() {
       </section>
 
       <section className="engagements-page__section engagements-page__section--grid container">
-        <Reveal as="h2" className="engagements-page__heading">
-          {services.heading}
-        </Reveal>
+        <RevealLines className="engagements-page__heading" text={services.heading} />
         <RevealGroup className="service-grid" pace="quick">
           {services.cards.map((card, i) => (
             <RevealItem key={i}>
@@ -46,9 +43,7 @@ export default function Engagements() {
       </section>
 
       <section className="engagements-page__section engagements-page__section--96 container">
-        <Reveal>
-          <SectionHeader headline={whyClients.heading} as="h2" width="full" level={3} />
-        </Reveal>
+        <SectionHeader headline={whyClients.heading} as="h2" width="full" level={3} />
         <Reveal>
           <DividedRow columns={3} rule="none" className="engagements-page__why">
             {whyClients.reasons.map((r, i) => (

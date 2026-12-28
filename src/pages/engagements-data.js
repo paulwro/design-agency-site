@@ -1,15 +1,18 @@
+import brandTeamImg from '../assets/work/offer-brand-team.webp';
+import partnershipImg from '../assets/work/card-inbox-health.webp';
+
 /**
- * Engagements page content — Figma 1161:1166
+ * Engagements page content.
  *
- * PROVENANCE. Two kinds of string live in here:
- *   FIGMA  — lifted verbatim from the file. Do not reword without changing Figma.
- *   DRAFT  — written to fill a slot where Figma repeats instance placeholder
- *            text. Written to match the voice of the FIGMA strings; every one
- *            is Paul's to approve, cut or rewrite.
+ * Two offers since 2026-12-28 (Paul): Brand Team, $50,000 for four weeks, and
+ * Integrated Partnership, whose scope and investment are set with each client.
+ * The earlier Goals / Sprints / Partnerships version, with its prices and FAQs,
+ * is in _archive/ThreeEngagements.
  *
- * Prices are DRAFT and are the one thing here that cannot be guessed at
- * safely — "Starts at $3,500" is real, the other two are structure, not
- * numbers. Confirm before this page goes anywhere near a client.
+ * The offer copy is from Paul's Dec 2026 prototype and is a DRAFT FOR COMMERCIAL
+ * REVIEW. Do not add a number of deliverables, revision rounds or any other scope
+ * commitment here without his say-so. Services and "why" copy is Figma's
+ * (1161:1166 / 1863:1542), unchanged.
  */
 
 // FIGMA 1863:1542 (390 mobile frame). Paul, 2026-10-21: the mobile frame's
@@ -20,61 +23,87 @@ export const hero = {
 };
 
 export const engagementTypes = {
-  headline: 'Three ways to move forward',   // FIGMA 1863:1562
-  // FIGMA 1863:1564 / 1648 / 1734. The mobile frame ends each intro with the
-  // price ("… Starts at $3,500."); here the price stays in its own row so it
-  // keeps the contact-link hover (PriceCta), and the intro ends before it.
+  headline: 'Two ways to put experience to work',
   cards: [
     {
-      title: 'Goals',
-      price: 'Starts at $3,500',
-      lede: 'Specific outcomes in a focused engagement.',
-      items: [
-        'Build a bespoke AI image-generation system for your brand',
-        'Automate your PDF accessibility and compliance workflow',
-        'Turn your brand standards into instructions AI can follow',
-        'Make your presentations faster and easier to produce',
-      ],
-      clients: [
-        { label: 'WEX', href: '#' },
-        { label: 'Inbox Health', href: '#' },
-        { label: 'Pear Suite', href: '#' },
-      ],
-    },
-    {
-      title: 'Sprints',
-      price: 'Starts at $15,000',
-      lede: 'Focused creative engagements for bigger challenges.',
-      items: [
-        'Reposition or refresh your brand',
-        'Build a new visual identity',
-        'Redesign and launch your website',
-        'Develop a campaign from concept through launch',
-        'Rebuild your sales story and presentation system',
-      ],
-      clients: [
-        { label: 'WEX', href: '#' },
-        { label: 'Pear Suite', href: '#' },
-        { label: 'Inbox Health', href: '#' },
-      ],
-    },
-    {
-      title: 'Integrated Partnerships',
-      // Paul, Oct 2026: Integrated Partnerships start at $6,000 a month.
-      price: 'Starts at $6,000/mo.',
+      id: 'brand-team',
+      title: 'Brand Team',
+      price: '$50,000 / 4 weeks',
+      cta: 'Check availability',
       lede:
-        'Ongoing creative support that flexes with your priorities — without adding ' +
-        'a full-time hire.',
+        'Four weeks to identify where your business is being undervalued, change how the ' +
+        'market sees you, and equip your marketing team to capitalize on it.',
       items: [
-        'Lead brand and creative direction',
-        'Give your internal team senior-level creative support',
-        'Develop campaigns and initiatives throughout the year',
-        'Bring new AI and creative capabilities into your team',
-        'Take high-priority creative work off your plate',
+        {
+          title: 'Positioning and messaging',
+          body:
+            'Identify what customers value, where competitors look similar and the proof ' +
+            'that makes your advantage clear.',
+        },
+        {
+          title: 'Brand identity and creative direction',
+          body:
+            'Build a new identity or work within existing standards. Create a clear visual ' +
+            'direction and reusable design components.',
+        },
+        {
+          title: 'Marketing tools and applications',
+          body:
+            'Put your positioning and visual direction to work in the places that matter most ' +
+            'to your business. We’ll agree on the applications together before the engagement begins.',
+        },
+        {
+          title: 'Tools your team can use',
+          body:
+            'Take the editable files, practical guidance and a working session with your team ' +
+            'into whatever comes next.',
+        },
       ],
+      stepsTitle: 'How it works',
+      steps: [
+        { title: 'Week 1', body: 'Identify where the opportunity is and why customers choose you.' },
+        { title: 'Week 2', body: 'Set the direction for the story and identity.' },
+        { title: 'Week 3', body: 'Bring the direction to life across the agreed priorities.' },
+        { title: 'Week 4', body: 'Put the system to work with your team and hand over the files.' },
+      ],
+      media: { src: brandTeamImg, alt: 'Chief Seconds challenge coin on a coral boardroom table' },
+      clients: [
+        { label: 'Chief Seconds', href: '/work/chief-seconds' },
+        { label: 'Wiggin(x)', href: '/work/wigginx' },
+        { label: 'Realizeit', href: '/work/realizeit' },
+      ],
+    },
+    {
+      id: 'integrated-partnership',
+      title: 'Integrated Partnership',
+      price: 'Ongoing engagement',
+      cta: 'Start a conversation',
+      lede:
+        'An ongoing creative partnership that brings executive-level thinking and hands-on ' +
+        'design into the everyday workings of your business. Scope and monthly investment ' +
+        'are shaped around your priorities.',
+      items: [
+        {
+          title: 'Creative leadership',
+          body: 'Senior judgment on the decisions and initiatives that shape how your business shows up.',
+        },
+        {
+          title: 'Brand stewardship',
+          body: 'Keep the system cohesive as your business, teams and channels evolve.',
+        },
+        {
+          title: 'Hands-on design',
+          body: 'Turn emerging priorities into considered work across the places that matter.',
+        },
+        {
+          title: 'Team enablement',
+          body: 'Help your people, partners and technology work from a shared understanding.',
+        },
+      ],
+      media: { src: partnershipImg, alt: 'Inbox Health outdoor banner on a city building' },
       clients: [
         { label: 'WEX', href: '#' },
-        { label: 'Inbox Health', href: '#' },
+        { label: 'Inbox Health', href: '/work/inbox-health' },
       ],
     },
   ],
@@ -152,36 +181,45 @@ export const whyClients = {
 
 
 /**
- * Engagements FAQ — questions are FIGMA (1161:1264–1266). Answers are written
- * in the studio's "we" voice (Paul, Oct 2026), contractions, options rather than directives, a parenthetical aside or two,
- * "evolve" over "change", and a closing invitation ("Let me know…"). Prices
- * match the cards above and the locked partnership floor. Still Paul's to edit.
+ * Engagements FAQ, in the studio's "we" voice. The cost, coverage and
+ * partnership answers were rewritten 2026-12-28 for the two-offer model; the AI
+ * answer is Paul's from October. DRAFT FOR COMMERCIAL REVIEW, like the cards.
  */
 export const engagementFaqs = [
   {
     id: 'eng-faq-cost',
     question: 'How much does it cost to work with you?',
     answer:
-      'It depends on the size of the decision in front of you. Goals, single clearly ' +
-      'defined outcomes, start at $3,500. Sprints, for bigger creative challenges like ' +
-      'a repositioning, a new identity, a website, or a campaign, start at $15,000. ' +
-      'Integrated Partnerships, ongoing creative direction embedded with your team, ' +
-      'start at $6,000 per month. Tell us what you are working on and we will point ' +
-      'you to the right fit.',
+      'Brand Team is $50,000 for four weeks. An Integrated Partnership is ongoing, and its ' +
+      'scope and monthly investment are shaped around your priorities. Tell us what you’re ' +
+      'working on and we’ll point you to the right fit.',
+  },
+  {
+    id: 'eng-faq-covers',
+    question: 'What does the $50,000 cover?',
+    answer:
+      'Four weeks of positioning, messaging, visual identity and hands-on design. You get ' +
+      'agreed marketing applications, editable files, practical guidance for your team and ' +
+      'AI tools, and a working session to put it all to use. We define the scope and ' +
+      'priorities together before the engagement begins.',
   },
   {
     id: 'eng-faq-1',
-    question: 'What’s the difference between a Goal and a Sprint?',
+    question: 'What’s the difference between Brand Team and an Integrated Partnership?',
     answer:
-      'A Goal is one clearly defined thing that needs to get done (an AI image ' +
-      'system, a smarter briefing process, a presentation template that actually ' +
-      'works). You hand it over, we take it from there, and it comes back as a ' +
-      'finished piece of work starting at $3,500. A Sprint is for the bigger ' +
-      'creative challenge: a repositioning, a new identity, a website, a campaign. ' +
-      'It has a defined start and finish, and starts at $15,000. If you can ' +
-      'describe the outcome in one sentence, it’s usually a Goal. If you need to ' +
-      'work out the outcome first, it’s usually a Sprint. Not sure which fits? ' +
-      'Let us know what you’re working on and we’ll tell you.',
+      'Brand Team has a defined start and finish: four weeks to find your advantage, set the ' +
+      'direction and hand your team the tools to build on it. An Integrated Partnership keeps ' +
+      'going. We work alongside your team as priorities evolve, leading creative direction and ' +
+      'designing the work itself. Not sure which fits? Let us know what you’re working on and ' +
+      'we’ll tell you.',
+  },
+  {
+    id: 'eng-faq-current-brand',
+    question: 'Can we keep our current brand?',
+    answer:
+      'Yes. Bring your existing standards and your brand lead. We can focus on one product ' +
+      'launch, market or business unit within those rules. Your lead signs off on what stays ' +
+      'fixed and what partners can adapt.',
   },
   {
     id: 'eng-faq-2',
@@ -199,22 +237,11 @@ export const engagementFaqs = [
     id: 'eng-faq-3',
     question: 'How do Integrated Partnership engagements work?',
     answer:
-      'An Integrated Partnership, often called fractional creative direction, is ' +
-      'ongoing creative support set up as a monthly engagement starting at $6,000. ' +
-      'We work alongside your team on a regular cadence, leading brand and creative ' +
-      'direction, supporting your internal designers, and developing campaigns and ' +
-      'initiatives through the year. Priorities evolve as the business does, so the ' +
-      'work follows whatever matters most that month, without a full-time hire or an ' +
-      'agency relationship to manage. Let us know if you’d like to talk it through.',
-  },
-  {
-    id: 'eng-faq-aaas',
-    question: 'What is accomplishments-as-a-service?',
-    answer:
-      'It is how we describe Goals: a single, clearly defined outcome delivered start ' +
-      'to finish, rather than hours or a retainer. Examples include a bespoke AI ' +
-      'image-generation system for your brand, an automated PDF accessibility and ' +
-      'compliance workflow, a smarter creative intake process, or brand standards ' +
-      'turned into instructions AI can follow.',
+      'An Integrated Partnership, often called fractional creative direction, is ongoing ' +
+      'creative support. We work alongside your team on a regular cadence, leading brand and ' +
+      'creative direction, supporting your internal designers, and developing campaigns and ' +
+      'initiatives through the year. Priorities evolve as the business does, so the work ' +
+      'follows whatever matters most, without a full-time hire or an agency relationship to ' +
+      'manage. Let us know if you’d like to talk it through.',
   },
 ];

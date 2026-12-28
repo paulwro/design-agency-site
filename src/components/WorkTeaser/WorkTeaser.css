@@ -3,7 +3,9 @@
   flex-direction: column;
   gap: 64px;
   padding-block: var(--section-inset);
-  overflow-x: hidden;
+  /* clip, not hidden: hidden makes a scroll box, which would also cut the top
+     edge off a card as it leans back. */
+  overflow-x: clip;
 }
 
 .work-teaser-header {
@@ -95,6 +97,45 @@
   background: var(--color-container);
   user-select: none;
 }
+.work-carousel-card img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+/* The dimensional hover (2026-12-28), after wearecollins.com: a deep perspective
+   (1500), the card hinged on its bottom edge, leaning back 10 degrees over the
+   site's slow movement and settling flat when pressed. Desktop track only. */
+.work-carousel-track { perspective: 1500px; }
+.work-carousel-track .work-carousel-card {
+  background: none;
+  transform-origin: center bottom;
+  perspective: 1500px;
+}
+
+.tilt-card,
+.tilt-card__turn,
+.tilt-card__lean { display: block; width: 100%; height: 100%; }
+.tilt-card { border-radius: var(--radius-media); cursor: inherit; }
+.tilt-card:focus-visible { border-radius: var(--radius-media); }
+.tilt-card__turn { transform-origin: center bottom; transform-style: preserve-3d; }
+
+.tilt-card__lean {
+  overflow: hidden;
+  border-radius: var(--radius-media);
+  background: var(--color-container);
+  transform-origin: center bottom;
+  transition: transform var(--dur-slow) var(--ease-out-expo);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tilt-card:hover { cursor: pointer; }
+  .tilt-card:hover .tilt-card__lean { transform: rotateX(-10deg); }
+  .tilt-card:hover:active .tilt-card__lean { transform: rotateX(0deg); }
+}
+.tilt-card:focus-visible .tilt-card__lean { transform: rotateX(-10deg); }
+
+@media (prefers-reduced-motion: reduce) {
+  .tilt-card .tilt-card__lean,
+  .tilt-card:hover .tilt-card__lean,
+  .tilt-card:focus-visible .tilt-card__lean { transform: none; transition: none; }
+}
 
 .work-carousel-mobile {
   display: none;
@@ -114,15 +155,21 @@
     gap: 12px;
   }
 
+  /* One row at every width (2026-12-28). Each cell is as wide as its artwork, in
+     proportion, and the artboard is enlarged inside it to crop the empty margin. */
   .work-teaser-logos {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));   /* two across on narrow screens */
-    gap: 24px 16px;
-    padding-bottom: 24px;
+    gap: clamp(12px, 4.4vw, 24px);
+    padding-bottom: var(--space-2);
   }
 
   .work-teaser-logo {
-    width: 100%;
+    flex: var(--mark-w) 1 0;
+    aspect-ratio: var(--mark-w) / 60;
+  }
+
+  .work-teaser-logo__mark {
+    -webkit-mask-size: calc(200 / var(--mark-w) * 100%) auto;
+    mask-size: calc(200 / var(--mark-w) * 100%) auto;
   }
 
   .work-carousel-desktop {
@@ -150,5 +197,6 @@
     height: auto;
     aspect-ratio: 350 / 622;
     scroll-snap-align: center;
+    overflow: hidden;
   }
 }

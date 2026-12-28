@@ -1,7 +1,8 @@
 import ContactForm from '../components/ContactForm/ContactForm';
 import InfoCard from '../components/InfoCard/InfoCard';
 import ClientLogoGrid from '../components/ClientLogoGrid/ClientLogoGrid';
-import Reveal, { RevealGroup, RevealItem } from '../components/blocks/Reveal';
+import { RevealGroup, RevealItem } from '../components/blocks/Reveal';
+import RevealLines from '../components/blocks/RevealLines';
 import FaqSection from '../components/FaqSection/FaqSection';
 import { contactFaqs } from '../components/FaqSection/contact-faq-data';
 import './Contact.css';
@@ -12,9 +13,7 @@ export default function Contact() {
     <>
       <section className="contact container">
         <div>
-          <Reveal as="h1" className="contact__headline">
-            Let&rsquo;s talk about you
-          </Reveal>
+          <RevealLines as="h1" className="contact__headline" text="Let’s talk about you" delay={0.1} />
           <RevealGroup className="contact__layout">
             <ContactForm />
             <RevealItem>

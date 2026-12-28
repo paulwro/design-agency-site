@@ -20,7 +20,7 @@ const FORMSPREE_ENDPOINT = 'https://formspree.io/f/maqvjbra';
 
 const BUDGETS = ['$20k & under', '$20k – $50k', '$50k – $100k', '$100k+'];
 
-const INTERESTS = ['Goals as a service', 'Sprints', 'Integrated partnership'];
+const INTERESTS = ['Brand Team', 'Integrated Partnership', 'Not sure yet'];
 
 const TIMELINES = [
   { value: 'ASAP', label: 'As soon as possible' },

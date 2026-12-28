@@ -66,7 +66,7 @@ function Block({ block }) {
 }
 
 export default function Lightbox({ kind, slug, onClose }) {
-  const { blocks } = getLightbox(kind, slug);
+  const { blocks, title } = getLightbox(kind, slug);
   const reduce = useReducedMotion();
   const closeRef = useRef(null);
   const panelRef = useRef(null);
@@ -101,7 +101,7 @@ export default function Lightbox({ kind, slug, onClose }) {
   const fade = (d, delay = 0) => ({ duration: d, ease: SINE, delay });
 
   return (
-    <div className="lightbox" role="dialog" aria-modal="true" aria-label="Case study">
+    <div className="lightbox" role="dialog" aria-modal="true" aria-label={title ? `${title} work` : 'Case study'}>
       {/* The receded site. Opening: the page steps back first (insets close to 40,
           corners round, the charcoal fades up behind it), THEN the card wipes up.
           Closing runs in order the other way: the card drops away fast, then the

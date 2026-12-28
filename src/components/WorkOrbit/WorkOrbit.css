@@ -1,0 +1,97 @@
+/* WorkOrbit. The script supplies positions as unitless numbers on a circle;
+   every distance is decided here.
+
+   --r    the ring's radius: the one number that sizes the whole composition.
+          Sample widths are a share of it, so nothing goes out of proportion.
+   --ax   how much wider than tall the ring is.
+   --ay   its height against --r (taller than wide on a phone). */
+.orbit {
+  /* Samples may slide past the edge of a small screen; the page must not. */
+  overflow-x: clip;
+}
+
+.orbit__stage {
+  --r: min(33vw, 452px);
+  --ax: 1.1;
+  --ay: 0.94;
+  --card: 1.18;
+
+  position: relative;
+  width: 100%;
+  /* Ring + half a sample above and below: the tallest sample is
+     0.6 of the radius, so its half can never leave the stage. */
+  height: calc(var(--r) * (var(--ay) * 2 + 0.64 * var(--card)));
+}
+
+.orbit__ring {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.orbit__seat {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: calc(var(--r) * var(--w) * var(--card));
+  transform:
+    translate(-50%, -50%)
+    translate(calc(var(--r) * var(--ax) * var(--cx)), calc(var(--r) * var(--ay) * var(--cy)))
+    scale(var(--cs, 1));
+  will-change: transform;
+}
+
+.orbit__card {
+  display: block;
+  overflow: hidden;
+  border-radius: var(--radius-media);
+  transition: transform var(--dur-slow) var(--ease-out-expo);
+}
+
+.orbit__card img,
+.orbit__card video {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  user-select: none;
+}
+
+.orbit__card:focus-visible { border-radius: var(--radius-media); }
+
+@media (hover: hover) {
+  .orbit__card:hover { transform: scale(1.04); }
+}
+.orbit__card:active { transform: scale(0.98); transition-duration: var(--dur-fast); }
+
+/* ---- The centre: fixed, step 3 --------------------------------------------- */
+.orbit__core {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  margin: 0;
+  font-size: var(--step-3);
+  line-height: var(--leading-display);
+  letter-spacing: var(--tracking-display);
+  color: var(--color-text);
+  text-align: center;
+  pointer-events: none;                       /* it lies over the ring's own area */
+}
+
+/* A phone is tall, so the ring is too: it keeps its open centre by growing
+   down the screen, and the samples at the sides run off the edges a little. */
+@media (max-width: 760px) {
+  .orbit__stage {
+    --r: min(62vw, 330px);
+    --ax: 0.74;
+    --ay: 1;
+    --card: 0.96;
+  }
+  /* The open centre is narrow here, so the words stack. */
+  .orbit__core { width: min-content; margin-inline: auto; font-size: min(var(--step-3), 7vw); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orbit__card { transition: none; }
+}

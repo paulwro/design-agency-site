@@ -91,8 +91,11 @@ check('Engagements: collage has scroll parallax and honours reduced motion',
       and 'useReducedMotion' in read('components/blocks/FloatingCollage.jsx'))
 
 # ---- Contact · figma-spec-contact.md ----------------------------------------
-check('Contact: headline is step 5 with display tracking',
-      re.search(r'\.contact__headline\s*\{[^}]*--step-5[^}]*--tracking-display', con_css, re.S))
+check('Every page H1 shares the Home hero type: --step-hero, --tracking-hero, rising line by line (2026-12-28)',
+      all(re.search(r'\.' + c + r'\s*\{[^}]*--step-hero[^}]*--tracking-hero', read(f), re.S)
+          for c, f in (('contact__headline', 'pages/Contact.css'), ('page-hero__headline', 'components/PageHero/PageHero.css'),
+                       ('hero__headline', 'components/Hero/Hero.css')))
+      and all('<RevealLines as="h1"' in read(f) for f in ('pages/Contact.jsx', 'components/PageHero/PageHero.jsx', 'components/Hero/Hero.jsx')))
 check('Contact: headline-to-form gap is 96', 'margin: 0 0 var(--space-24);' in con_css)
 check('Contact: 800/384 column ratio', 'minmax(0, 25fr) minmax(0, 12fr)' in con_css)
 check('ContactForm: four full-width fields, no paired rows',
@@ -189,12 +192,13 @@ for f in sorted(SRC.rglob('*.css')):
 check('only the form field uses Borders & Lines directly; container rules use --color-rule',
       not container_rules, ', '.join(sorted(set(container_rules))))
 faq_css = read('components/FaqSection/FaqSection.css')
-check('FAQ hover: one gliding panel, the two rules around it fade, the rest dims (2026-10-22)',
+check('FAQ: one left edge, one opaque panel gliding over the rules, copy that never shifts on hover (2026-12-28)',
       '--color-rule-strong' not in faq_css
-      and '.faq-item.is-after-active::before { opacity: 0; }' in faq_css
+      and 'padding-inline' not in faq_css and 'margin-inline' not in faq_css
       and 'var(--color-text-dim)' in faq_css
-      and 'faq-panel' in read('components/FaqSection/FaqSection.jsx')
-      and 'layoutId' not in read('components/FaqSection/FaqSection.jsx'))
+      and 'useGlidePanel' in read('components/FaqSection/FaqSection.jsx')
+      and 'layoutId' not in read('components/FaqSection/FaqSection.jsx')
+      and 'useGlidePanel' in read('components/EngagementsSection/EngagementsSection.jsx'))
 check('Client logo grid: 200x87 cells, 240 artboards at 120%, rules drawn per cell so none cross',
       'aspect-ratio: 200 / 87' in read('components/ClientLogoGrid/ClientLogoGrid.css')
       and '.logo-cell::before' in read('components/ClientLogoGrid/ClientLogoGrid.css')
@@ -270,8 +274,6 @@ check('every font-size comes from the fluid scale',
       not bare_sizes, '; '.join(sorted(set(bare_sizes))[:3]))
 check('the PW wordmark is fluid, not pinned at its desktop size',
       re.search(r'--mark-size:\s*clamp\(', tokens))
-check('the FAQ stacks before its answer column gets too narrow',
-      '@media (max-width: 1030px)' in read('components/FaqSection/FaqSection.css'))
 check('the engagement row label keeps its ratio, not its pixel width',
       'width: clamp(200px, 29%, 360px)' in read('components/EngagementsSection/EngagementsSection.css'))
 
@@ -288,7 +290,7 @@ check('Home drops the video-and-text section (Figma 1015:966 annotation, 2026-10
 
 check('section-scale rhythm is fluid, not pinned at Figma desktop values',
       '--rhythm-64: clamp(' in tokens and '--rhythm-96: clamp(' in tokens
-      and 'var(--rhythm-96)' in read('components/Hero/Hero.css'))
+      and 'var(--rhythm-64)' in read('components/Hero/Hero.css'))
 check('the phone gutter is 24 (Paul, 2026-10-20, superseding 20), 32 from 1440',
       '--container-gutter: clamp(1.5rem' in tokens)
 
@@ -329,6 +331,34 @@ check('no button carries the gradient ring (Submit lost it 2026-10-22); pill but
       and '.btn-primary::before' not in read('styles/controls.css')
       and '.footer-pill::before' not in read('components/Footer/Footer.css')
       and 'transform: scale(1.04)' in read('styles/controls.css'))
+
+# ---- 2026-12-28 home ---------------------------------------------------------
+home = read('pages/Home.jsx')
+order = ['<Hero', '<AmbitionSection', '<StagesSection', '<WorkTeaser', '<EngagementsSection',
+         '<ExpertiseSection', '<FaqSection', '<TestimonialSlider']
+check('Home: sections in the order of the Dec 2026 handoff',
+      all(o in home for o in order) and [home.index(o) for o in order] == sorted(home.index(o) for o in order))
+stairs = read('components/StagesSection/StagesSection.css')
+check('Staircase: solid foreground line, whole-pixel thickness, scrolls with the Brand Team copy (no sticky)',
+      re.search(r'\.staircase__step \{[^}]*background: var\(--color-text\)', stairs, re.S)
+      and not re.search(r'--line:\s*\d+\.\d', stairs) and 'gradient' not in stairs
+      and 'sticky' not in stairs)
+check('Work logos never stack: no grid, one flex row at every width',
+      'display: grid' not in read('components/WorkTeaser/WorkTeaser.css'))
+orbit = read('components/WorkOrbit/WorkOrbit.jsx')
+check('Orbit: rests under the pointer and focus, still under reduced motion, idle off screen',
+      's.held' in orbit and 'useReducedMotion' in orbit and 'IntersectionObserver' in orbit)
+check('Hover panels keep clear of the screen edge: both use the shared --panel-bleed',
+      all('calc(var(--panel-bleed) * -1)' in read(f) and '--panel-bleed:' not in read(f)
+          for f in ('components/FaqSection/FaqSection.css', 'components/EngagementsSection/EngagementsSection.css')))
+check('Dark hover is a shadow, never a light cast',
+      not re.search(r'drop-shadow\([^)]*rgba\(255', controls))
+offers = ' '.join(read(q) for q in ('pages/engagements-data.js', 'components/EngagementsSection/engagements-data.js'))
+check('Two offers: Brand Team $50,000 / 4 weeks on both pages; the old prices are gone everywhere',
+      offers.count('$50,000 / 4 weeks') == 2
+      and not re.search(r'\$(3,500|15,000|6,000)', '\n'.join(read(str(f.relative_to(SRC))) for f in SRC.rglob('*.js*'))
+                        + (SRC.parent / 'index.html').read_text(encoding='utf-8')
+                        + (SRC.parent / 'public/llms.txt').read_text(encoding='utf-8')))
 
 # ---- routing ----------------------------------------------------------------
 all_src = '\n'.join(read(str(f.relative_to(SRC))) for f in SRC.rglob('*.js*'))

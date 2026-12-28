@@ -32,8 +32,8 @@ export const workFaqs = [
     id: 'work-faq-start',
     question: 'How does a project usually start?',
     answer:
-      'With a short conversation about what you are working on. Most projects begin as a ' +
-      'Goal from $3,500 or a Sprint from $15,000, and some continue as ongoing creative ' +
-      'direction from $6,000 per month.',
+      'With a short conversation about what you are working on. Most begin with ' +
+      'Brand Team, four weeks at $50,000, and some continue as an ongoing Integrated ' +
+      'Partnership.',
   },
 ];

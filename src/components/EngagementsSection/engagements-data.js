@@ -1,23 +1,20 @@
-// Home "Working together" rows — copy from Figma 1015:936 (Goals / Sprints /
-// Integrated Partnerships). Names match the three engagement types on the
-// Engagements page.
+// Home "Two ways to put experience to work" rows (2026-12-28). Names and terms
+// match the two sections of the Engagements page. Integrated Partnership carries
+// no figure on purpose: its scope and investment are set with each client.
+// The three-offer version is in _archive/ThreeEngagements.
 export const engagements = [
   {
-    slug: 'goals',
-    label: 'Goals',
+    slug: 'brand-team',
+    label: 'Brand Team',
+    terms: '$50,000 / 4 weeks',
     description:
-      'A focused engagement to solve a specific problem, build a new capability, or move an important initiative off your list. We take ownership and deliver something your business can put to work.',
+      'Four weeks to uncover your advantage, elevate your brand and equip your team to build on it.',
   },
   {
-    slug: 'sprints',
-    label: 'Sprints',
+    slug: 'integrated-partnership',
+    label: 'Integrated Partnership',
+    terms: 'Ongoing engagement',
     description:
-      'A dedicated engagement for substantial creative challenges. From brand identities and websites to campaigns and communications, we bring the thinking, tools, and execution together to deliver a defined outcome.',
-  },
-  {
-    slug: 'integrated-partnerships',
-    label: 'Integrated Partnerships',
-    description:
-      'An ongoing creative relationship that adapts to your priorities. We work alongside your team to strengthen your brand, develop new capabilities, and keep important initiatives moving without adding unnecessary overhead.',
+      'Ongoing creative leadership and hands-on design, integrated into your business as priorities evolve.',
   },
 ];

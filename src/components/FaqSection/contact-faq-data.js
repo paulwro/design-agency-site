@@ -17,16 +17,17 @@ export const contactFaqs = [
     question: 'What happens after we reach out?',
     answer:
       'Every message gets a personal reply. If it looks like a fit, we set up a short ' +
-      'conversation about your goals, then recommend the right shape of engagement: a ' +
-      'Goal, a Sprint, or an Integrated Partnership. If it is not a fit, we will say so ' +
+      'conversation about your goals, then recommend the right shape of engagement: ' +
+      'Brand Team or an Integrated Partnership. If it is not a fit, we will say so ' +
       'and point you somewhere useful.',
   },
   {
     id: 'contact-faq-cost',
     question: 'How much does it cost to get started?',
     answer:
-      'Goals start at $3,500, Sprints at $15,000, and Integrated Partnerships at ' +
-      '$6,000 a month. We agree the scope and price before any work begins.',
+      'Brand Team is $50,000 for four weeks. Integrated Partnerships are ongoing, with the ' +
+      'scope and monthly investment shaped around your priorities. We agree both before ' +
+      'any work begins.',
   },
   {
     id: 'contact-faq-who',

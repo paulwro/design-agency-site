@@ -1,5 +1,6 @@
 import { Fragment } from 'react';
 import PageHero from '../components/PageHero/PageHero';
+import RevealLines from '../components/blocks/RevealLines';
 import SectionHeader from '../components/blocks/SectionHeader';
 import TitleBody from '../components/blocks/TitleBody';
 import MediaPanel from '../components/blocks/MediaPanel';
@@ -11,6 +12,7 @@ import FaqSection from '../components/FaqSection/FaqSection';
 import FloatingCollage from '../components/blocks/FloatingCollage';
 import { studioFaqs } from '../components/FaqSection/studio-faq-data';
 import { heroCollage, problemStatement, capabilities, bio, whoWeWorkWith, howWeWork } from './studio-data';
+import portrait from '../assets/studio/paul-wronski.webp';
 import './Studio.css';
 
 /**
@@ -38,9 +40,7 @@ export default function Studio() {
 
       {/* Problem statement · 1236:1169 — 3 cols, gap-x 64 / gap-y 128 */}
       <section className="studio-section container">
-        <Reveal>
-          <SectionHeader headline={problemStatement.heading} as="h2" width="two-thirds" />
-        </Reveal>
+        <SectionHeader headline={problemStatement.heading} as="h2" width="two-thirds" />
         <RevealGroup className="studio-grid studio-grid--3 studio-grid--soft">
           <RevealItem>
             <CarouselCard note={problemStatement.card.note} />
@@ -73,9 +73,7 @@ export default function Studio() {
 
       {/* Put intellect to work · 1236:1197 */}
       <section className="studio-section container">
-        <Reveal>
-          <SectionHeader headline={capabilities.heading} as="h2" width="full" />
-        </Reveal>
+        <SectionHeader headline={capabilities.heading} as="h2" width="full" />
         <RevealGroup className="studio-grid studio-grid--3">
           <RevealItem>
             <CarouselCard note={capabilities.card.note} />
@@ -94,7 +92,7 @@ export default function Studio() {
       <RevealGroup as="section" className="studio-bio container">
         <RevealItem className="studio-bio__slot">
           <figure className="studio-bio__card">
-            <div className="studio-bio__portrait" />
+            <img className="studio-bio__portrait" src={portrait} alt="Paul Wronski" width="568" height="568" loading="lazy" />
             <figcaption className="studio-bio__caption">
               <span className="studio-bio__id">
                 <span className="studio-bio__name">{bio.name}</span>
@@ -115,9 +113,7 @@ export default function Studio() {
             </figcaption>
           </figure>
         </RevealItem>
-        <RevealItem as="h2" className="studio-bio__heading">
-          {bio.heading}
-        </RevealItem>
+        <RevealLines className="studio-bio__heading" text={bio.heading} />
         <RevealItem className="studio-bio__body">
           {bio.body.map((para) => (
             <p className="studio-para" key={para.slice(0, 24)}>
@@ -129,9 +125,7 @@ export default function Studio() {
 
       {/* Who we work with · 1055:1283 */}
       <section className="studio-section container">
-        <Reveal>
-          <SectionHeader headline={whoWeWorkWith.heading} as="h2" width="two-thirds" level={3} />
-        </Reveal>
+        <SectionHeader headline={whoWeWorkWith.heading} as="h2" width="two-thirds" level={3} />
         <RevealGroup className="studio-grid studio-grid--3">
           <RevealItem className="studio-col">
             {whoWeWorkWith.points.map((p) => (
@@ -146,9 +140,7 @@ export default function Studio() {
 
       {/* How we work · 1133:1130 */}
       <section className="studio-section container">
-        <Reveal>
-          <SectionHeader headline={howWeWork.heading} as="h2" width="two-thirds" level={3} />
-        </Reveal>
+        <SectionHeader headline={howWeWork.heading} as="h2" width="two-thirds" level={3} />
         <Reveal className="studio-steps">
           {[0, 1].map((col) => (
             <Fragment key={col}>

@@ -71,17 +71,17 @@
   text-decoration: none;
 }
 
-/* Hover: the mark settles down 8% from its centre. Press: it squeezes in further
+/* Hover: the mark settles down 4% from its centre (it was 8; Paul, 2026-12-28). Press: it squeezes in further
    and springs back past rest on release (the overshoot easing), which is the
    bounce. Uses the `scale` property so it never fights the `translate` that
    centres the mark on desktop. Hover is gated to real pointers so a tap on a
    phone does not leave it shrunk. */
 .navbar__mark { transition: scale var(--dur-slow) var(--ease-bounce); }
 @media (hover: hover) {
-  .navbar__mark:hover { scale: 0.92; }
+  .navbar__mark:hover { scale: 0.96; }
 }
 .navbar__mark:active {
-  scale: 0.82;
+  scale: 0.88;
   transition-duration: var(--dur-fast);
   transition-timing-function: var(--ease-out-cubic);
 }

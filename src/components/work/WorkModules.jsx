@@ -1,4 +1,5 @@
 import Reveal from '../blocks/Reveal';
+import RevealLines from '../blocks/RevealLines';
 import { Figure, Chapter, PullQuote, ReadMore } from './WorkMedia';
 import './work.css';
 
@@ -37,7 +38,7 @@ export function Feature({ heading, subhead, body, lead, items = [], testimonial 
   return (
     <section className="work-section work-feature">
       <div className="work-feature__intro">
-        <Reveal as="h2" amount={0.1} className="work-heading">{heading}</Reveal>
+        <RevealLines className="work-heading" text={heading} />
         <Chapter title={subhead} paragraphs={body ? [body] : []} />
       </div>
       <Figure className="work-feature__lead" ratio="907 / 600" {...lead} />
@@ -57,7 +58,7 @@ export function Gallery({ heading, subhead, body, items = [] }) {
   return (
     <section className="work-section work-gallery">
       <div className="work-gallery__intro">
-        <Reveal as="h2" amount={0.1} className="work-heading">{heading}</Reveal>
+        <RevealLines className="work-heading" text={heading} />
         <Chapter strong title={subhead} paragraphs={body ? [body] : []} />
       </div>
       {items.map((item, i) => (
@@ -79,7 +80,7 @@ export function Story({ heading, chapters = [], outcome, media = [] }) {
   return (
     <section className="work-section work-story">
       <div className="work-story__text">
-        <Reveal as="h2" amount={0.1} className="work-heading work-heading--lg work-story__heading">{heading}</Reveal>
+        <RevealLines className="work-heading work-heading--lg work-story__heading" text={heading} />
         {chapters.slice(0, 2).map((c) => (
           <Chapter key={c.title + c.paragraphs[0].slice(0, 12)} {...c} />
         ))}
@@ -117,7 +118,7 @@ export function Outcome({ headline, lede, items = [], testimonial }) {
   return (
     <section className="work-section work-outcome">
       <header className="work-outcome__intro">
-        <Reveal as="h2" amount={0.1} className="work-heading work-heading--lg">{headline}</Reveal>
+        <RevealLines className="work-heading work-heading--lg" text={headline} />
         {lede && <Reveal as="p" amount={0.1} delay={0.08} className="work-lede">{lede}</Reveal>}
       </header>
       <Reveal amount={0.1} className="work-outcome__panel">

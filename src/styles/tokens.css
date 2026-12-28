@@ -120,6 +120,12 @@
   --step-4:  clamp(2.2500rem, 1.9329rem + 1.3009vw, 3.1037rem);  /* 36.0 → 49.7 */
   --step-5:  clamp(2.7557rem, 2.2935rem + 1.8961vw, 4.0000rem);  /* 44.1 → 64.0 */
 
+  /* The Home hero only (2026-12-28): one more turn of the same scale. At 1440 it
+     is step 5 x 1.289 = 82.5; on a phone it stays the 44 Paul signed off, and on
+     the narrowest screens it follows the width so "underestimate" always fits. */
+  --step-6:  clamp(2.7557rem, 1.8650rem + 3.6571vw, 5.1562rem);  /* 44.1 → 82.5 */
+  --step-hero: min(var(--step-6), 13vw);
+
   /* Section headlines. Desktop sets them in step 4; the phone frame sets every
      one of them in step 3. Rather than a jump at a breakpoint, this one token
      runs from step 3's phone size to step 4's desktop size. */
@@ -151,6 +157,8 @@
      display steps (3–5 and the section headline), at every width. */
   --tracking-strong: 0;
   --tracking-display: -0.005em;
+  /* Type this large opens up optically; the hero is drawn in to match. */
+  --tracking-hero: -0.028em;
 
   /* ---- Spacing ---------------------------------------------------------- */
   --space-1: 4px;
@@ -209,6 +217,14 @@
   --container-max: 1280px;
   /* Paul, 2026-10-20: 24 on a phone (supersedes the earlier 20), 32 at 1440. */
   --container-gutter: clamp(1.5rem, 1.3143rem + 0.7619vw, 2rem);   /* 24 → 32 */
+  /* How far a hover panel (the FAQ, Home's two offers) reaches past its copy: 24
+     where there is room, less where there isn't, so it always keeps at least 14
+     clear of the screen edge (Paul, 2026-12-28). The first term is the empty
+     page either side of the 1280 container. */
+  --panel-bleed: min(
+    var(--space-6),
+    max(0px, (100vw - var(--container-max)) / 2) + var(--container-gutter) - 14px
+  );
   /* Column gap for multi-column grids: wider than the old flat 32. */
   --grid-gap: clamp(24px, 3.33vw, 48px);
   --page-gutter-wide: var(--container-gutter);

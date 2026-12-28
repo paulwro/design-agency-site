@@ -66,6 +66,26 @@ hover with the scale + drop shadow; only the Contact form Submit (radius 12) add
 the moving gradient ring (`.btn-ring` in `controls.css`). Table:
 `../01_branding/color palette/color palette.md`.
 
+**Home (2026-12-28).** Hero and orbit → ambition → critical thinking / Brand Team →
+work → two ways to work → how we work → FAQ → testimonials.
+- `WorkOrbit`: samples (images or short silent loops) are data (`orbit-data.js`); distances are
+  CSS (`--r` sizes the whole ring); the script only writes unitless positions.
+- `StagesSection/Staircase`: six equal segments, each a hair clear of the last, corner to corner.
+  Whole-pixel `--line` only, or the corners blur.
+- `RevealLines` (headlines rise line by line) and `ScrubText` (a statement brightens as
+  you read) sit beside `Reveal` in `blocks/`. Use them for headlines and one statement
+  a page, not for body copy.
+- `useGlidePanel` is the hover panel behind the FAQ and the two offers: opaque, one element,
+  no layout change on hover.
+- Every page H1 is `--step-hero` with `--tracking-hero`; section headlines rise with `RevealLines`.
+- Work cards lean back like wearecollins.com's (perspective 1500, `rotateX(-10deg)` from
+  the bottom edge) plus a slight turn toward the pointer.
+- Images live in `src/assets/work`: `orbit-*`, `card-*` (350 x 622) and `case-*` (lightbox).
+- `/engagements#brand-team` and `#integrated-partnership` are real targets (`scrollToHash`).
+
+**Offers.** Brand Team, $50,000 / 4 weeks, and Integrated Partnership, priced per client.
+The old Goals / Sprints version is in `_archive/ThreeEngagements`.
+
 **Testimonials.** `TestimonialSlider` (Home, Studio), after Bold Scandinavia: a drag
 track that runs off the right of the screen, cards five-sixths of the content width,
 brand colour on hover (the in-place card on touch screens), and a large "Drag" in

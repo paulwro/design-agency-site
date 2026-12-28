@@ -15,9 +15,34 @@ export function currentPath() {
 }
 
 export function navigate(path, { replace = false } = {}) {
-  if (path === window.location.pathname + window.location.search) return;
-  window.history[replace ? 'replaceState' : 'pushState'](null, '', path);
+  const { pathname, search, hash } = window.location;
+  if (path === pathname + search && !hash) return;
+  // Pressing a link to the section you are already at scrolls back to it
+  // without stacking a second history entry.
+  if (path !== pathname + search + hash) {
+    window.history[replace ? 'replaceState' : 'pushState'](null, '', path);
+  }
   window.dispatchEvent(new Event(ROUTE_EVENT));
+}
+
+/**
+ * Links to a section (/engagements#brand-team). Scrolls to the element named in
+ * the address and moves keyboard focus there; `scroll-margin-top` on the section
+ * keeps it clear of the navbar. Returns false when there is nothing to go to.
+ */
+export function scrollToHash({ smooth = false } = {}) {
+  const id = decodeURIComponent(window.location.hash.slice(1));
+  const el = id && !id.startsWith('/') ? document.getElementById(id) : null;
+  if (!el) return false;
+  // Measured from the layout, not the screen: a section that has not risen into
+  // place yet is still drawn 28px low, and scrollIntoView would aim at that.
+  let top = 0;
+  for (let n = el; n; n = n.offsetParent) top += n.offsetTop;
+  top -= parseFloat(getComputedStyle(el).scrollMarginTop) || 0;
+  window.scrollTo({ top, behavior: smooth ? 'smooth' : 'instant' });
+  if (!el.hasAttribute('tabindex')) el.setAttribute('tabindex', '-1');
+  el.focus({ preventScroll: true });
+  return true;
 }
 
 /** Old #/studio style links: rewrite to the real path before the app reads it. */

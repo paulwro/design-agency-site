@@ -55,13 +55,25 @@
     drop-shadow(0 12px 22px rgba(8, 16, 32, 0.22));
 }
 
-/* On a near-black page a dark shadow reads as nothing, so the cast comes from
-   a faint light glow around the pill instead. */
-.dark-mode .btn-primary--deep:hover,
-.dark-mode .btn-primary--deep:focus-visible {
-  filter: drop-shadow(0 2px 6px rgba(255, 255, 255, 0.10))
-    drop-shadow(0 14px 28px rgba(255, 255, 255, 0.07));
+/* Dark mode: still a shadow, never a glow (Paul, 2026-12-28: the old light cast
+   read as a highlight). On #0F0F0F it only just shows; the growth carries it. */
+.dark-mode .btn-primary:hover,
+.dark-mode .btn-primary:focus-visible {
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.5));
 }
+
+/* --outline · the second of a pair (2026-12-28, Home hero). Same box, same
+   growth; an inset line instead of a fill, so both pills measure the same. The
+   line does not change on hover: a hollow pill has nothing to cast a shadow. */
+.btn-outline {
+  background: transparent;
+  color: var(--color-text);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-text) 40%, transparent);
+}
+.btn-outline:hover,
+.btn-outline:focus-visible,
+.dark-mode .btn-outline:hover,
+.dark-mode .btn-outline:focus-visible { filter: none; }
 
 /* The moving gradient ring (2026-10-20, then Submit only from 2026-10-21) was
    removed on 2026-10-22: Paul kept Submit's colour glow and dropped the stroke. */

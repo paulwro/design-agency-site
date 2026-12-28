@@ -1,3 +1,9 @@
+import wall from '../assets/work/collage-wall.webp';
+import banner from '../assets/work/collage-banner.webp';
+import sticker from '../assets/work/collage-sticker.webp';
+import typeLoop from '../assets/work/orbit-chief-type.mp4';
+import typePoster from '../assets/work/orbit-chief-type-poster.webp';
+import booth from '../assets/work/orbit-dar-booth.webp';
 /**
  * Studio page content — Figma 1055:1227
  *
@@ -186,30 +192,26 @@ export const howWeWork = {
 };
 
 /* Figma 1787:1464 — the second floating cluster, directly under the page hero.
-   Five slots on a 1271.17 x 811 artboard; drop media in with `src` or
-   `video: { src, poster }`. `depth` is parallax travel in px: nearer slots
-   (smaller, higher z) drift further. */
+   The slots overlap since 2026-12-28; list order is depth, last on top. Drop
+   media in with `src` or `video: { src, poster }`. `depth` is parallax travel in
+   px: nearer slots drift further. */
 export const heroCollage = {
-  // Same five shapes as Figma 1787:1457, spread out so none of them touches
-  // another; the parallax depths differ widely so they pass at different speeds.
-  stage: { w: 1271, h: 1271 },
+  stage: { w: 1160, h: 940 },
   items: [
-    { x: 0, y: 0, w: 586, h: 346, depth: 28, bg: '#9e6060' },
-    { x: 790, y: 0, w: 234, h: 234, depth: 120, bg: 'var(--color-border)' },
-    { x: 875, y: 330, w: 396, h: 494, depth: 64, bg: '#ece8e8' },
-    { x: 60, y: 430, w: 512, h: 512, depth: 44, round: true, bg: '#4b3636' },
-    { x: 640, y: 900, w: 333, h: 371, depth: 96, bg: '#824242' },
+    { x: 60, y: 30, w: 620, h: 366, depth: 24, src: wall, alt: 'Wiggin(x) brand wall' },
+    { x: 610, y: 130, w: 400, h: 500, depth: 52, src: banner, alt: 'Inbox Health outdoor banner' },
+    { x: 150, y: 330, w: 360, h: 360, depth: 72, round: true, src: sticker, alt: 'Realizeit glyph sticker' },
+    { x: 400, y: 510, w: 480, h: 360, depth: 44, video: { src: typeLoop, poster: typePoster }, alt: 'Chief Seconds type and color system' },
+    { x: 830, y: 540, w: 270, h: 202, depth: 110, src: booth, alt: 'Digital Asset Redemption exhibit booth' },
   ],
-  // The phone arrangement: same five shapes in a 342-wide stage, staggered so
-  // they pass one another as you scroll. Order matches `items`.
   mobile: {
-    stage: { w: 342, h: 690 },
+    stage: { w: 342, h: 500 },
     items: [
-      { x: 0, y: 0, w: 230, h: 136, depth: 16 },
-      { x: 250, y: 24, w: 92, h: 92, depth: 44 },
-      { x: 150, y: 190, w: 192, h: 240, depth: 30 },
-      { x: 0, y: 260, w: 128, h: 128, depth: 24 },
-      { x: 40, y: 480, w: 168, h: 187, depth: 40 },
+      { x: 0, y: 0, w: 270, h: 159, depth: 10 },
+      { x: 166, y: 104, w: 176, h: 220, depth: 20 },
+      { x: 14, y: 134, w: 172, h: 172, depth: 30, round: true },
+      { x: 62, y: 272, w: 216, h: 162, depth: 18 },
+      { x: 212, y: 366, w: 130, h: 98, depth: 42 },
     ],
   },
 };

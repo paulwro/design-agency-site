@@ -19,7 +19,7 @@
  *     visible testimonial attribution and an Engagements pill, both set in Figma by Paul.)
  *   · Titles are "What it is / Paul Wronski" (Oct 2026 SEO/AEO handoff); descriptions
  *     lead with the business stake. Search engines may rewrite either.
- *   · Prices are stated plainly with "starts at"; they are the facts an answer
+ *   · Prices are stated plainly; they are the facts an answer
  *     engine is most likely to be asked for.
  *
  * ROUTING
@@ -69,28 +69,18 @@ const webPage = (path, name, description, extra = {}) => ({
   ...extra,
 });
 
-/** "Starts at $3,500" -> 3500 */
-const minPrice = (s) => Number(String(s).replace(/[^0-9.]/g, ''));
-
+/** The two offers. Integrated Partnership has no price: it is set per client. */
 const engagementServices = () => [
   {
-    name: 'Goals',
+    name: 'Brand Team',
     description:
-      'Single, clearly defined creative or AI-enabled outcomes delivered as accomplishments-as-a-service.',
-    price: 3500,
+      'A four-week engagement covering positioning, messaging, visual identity and hands-on design, with the files and guidance a team needs to carry it forward.',
+    price: 50000,
   },
   {
-    name: 'Sprints',
+    name: 'Integrated Partnership',
     description:
-      'Focused engagements for bigger creative challenges: brand repositioning, visual identity, website redesign, campaigns.',
-    price: 15000,
-  },
-  {
-    name: 'Integrated partnerships',
-    description:
-      'Ongoing senior creative direction embedded with your team, with continuity of creative judgment, context, and execution.',
-    price: 6000,
-    monthly: true,
+      'Ongoing senior creative leadership and hands-on design integrated with your team, with continuity of creative judgment, context, and execution.',
   },
 ].map((s) => ({
   '@type': 'Service',
@@ -99,16 +89,9 @@ const engagementServices = () => [
   serviceType: 'Creative direction',
   provider: { '@id': `${SITE.url}/#studio` },
   areaServed: 'Worldwide',
-  offers: {
-    '@type': 'Offer',
-    priceCurrency: 'USD',
-    priceSpecification: {
-      '@type': s.monthly ? 'UnitPriceSpecification' : 'PriceSpecification',
-      minPrice: s.price,
-      priceCurrency: 'USD',
-      ...(s.monthly ? { unitText: 'MONTH' } : {}),
-    },
-  },
+  ...(s.price
+    ? { offers: { '@type': 'Offer', priceCurrency: 'USD', price: s.price } }
+    : {}),
 }));
 
 export const ROUTE_SEO = {
@@ -117,7 +100,7 @@ export const ROUTE_SEO = {
     title: 'Brand Identity & Graphic Design Studio / Paul Wronski',
     description:
       "When your brand is underestimated, opportunities get harder to win. Paul Wronski brings senior creative expertise to branding, websites and business-critical design.",
-    ogTitle: 'Shed the creative limitations holding your business back',
+    ogTitle: 'Make your business impossible to underestimate',
     graph: () => [
       webPage('/', 'Brand Identity & Graphic Design Studio / Paul Wronski',
         'Independent creative director for startups to enterprise, working as an agency of one.', {
@@ -169,8 +152,8 @@ export const ROUTE_SEO = {
     path: '/engagements',
     title: 'Branding & Graphic Design Services / Paul Wronski',
     description:
-      'Losing ground to sharper competitors? Get senior creative support for brand identity, websites and smarter ways of working\u2014through goals, sprints or partnerships.',
-    ogTitle: 'Three ways to move forward',
+      'Losing ground to sharper competitors? Get senior creative support for brand identity, websites and smarter ways of working, in four weeks or as an ongoing partnership.',
+    ogTitle: 'Two ways to put experience to work',
     graph: () => [
       webPage('/engagements', 'Engagements', engagementTypes.headline, {
         '@type': ['WebPage', 'CollectionPage'],
@@ -230,4 +213,3 @@ export function seoKeyFor(path, lightbox) {
   return ROUTE_SEO[h] ? h : 'home';
 }
 
-export { minPrice };

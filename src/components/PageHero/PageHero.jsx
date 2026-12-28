@@ -1,21 +1,20 @@
 import { RevealGroup, RevealItem } from '../blocks/Reveal';
+import RevealLines from '../blocks/RevealLines';
 import './PageHero.css';
 
 /**
  * PageHero — Figma 1378:1452 (Studio) / 1388:1468 (Engagements) / 1725:1329 (Work)
  *
- * Shared interior-page hero: a centred column, max 760 wide, headline over
- * lede over the optional button. It enters the way the Home hero does — the
- * three pieces rise in turn.
+ * Shared interior-page hero: headline over lede over the optional button. Same
+ * type and entrance as the Home hero (2026-12-28): --step-hero, drawn in with
+ * --tracking-hero, rising line by line, then the lede and the button.
  */
 export default function PageHero({ headline, lede, cta, inset = 'default' }) {
   return (
     <RevealGroup as="section" className={`page-hero container${inset === 'wide' ? ' page-hero--wide' : ''}`}>
       <div className="page-hero__content">
         <div className="page-hero__text">
-          <RevealItem as="h1" className="page-hero__headline">
-            {headline}
-          </RevealItem>
+          <RevealLines as="h1" className="page-hero__headline" text={headline} delay={0.1} />
           {lede && (
             <RevealItem as="p" className="page-hero__lede">
               {lede}

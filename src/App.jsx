@@ -10,7 +10,7 @@ import Work from './pages/Work';
 import Footer from './components/Footer/Footer';
 import Lightbox from './components/Lightbox/Lightbox';
 import Seo from './seo/Seo';
-import { ROUTE_EVENT, currentPath, installRouter, navigate, upgradeLegacyHash } from './router';
+import { ROUTE_EVENT, currentPath, installRouter, navigate, scrollToHash, upgradeLegacyHash } from './router';
 
 // Old #/studio style links arrive as real paths.
 upgradeLegacyHash();
@@ -98,8 +98,11 @@ function App() {
       // navigation starts at the top — straight away on the same page, or once
       // the old page has faded out when the page is changing.
       if (!wasOpen) {
-        if (samePage || still) window.scrollTo(0, 0);
-        else pendingScroll.current = true;
+        // A link to a section of this same page glides there; one to a section of
+        // another page lands on it once that page is in.
+        if (samePage) {
+          if (!scrollToHash({ smooth: !still })) window.scrollTo(0, 0);
+        } else pendingScroll.current = true;
       }
     };
     window.addEventListener(ROUTE_EVENT, onRouteChange);
@@ -111,6 +114,18 @@ function App() {
   }, [lightbox, still]);
 
   useEffect(() => installRouter(), []);
+
+  // The page that has just mounted: go to its section if the address names one,
+  // otherwise start at the top. Also covers a section link opened cold.
+  const landed = useCallback((node) => {
+    if (!node) return;
+    if (pendingScroll.current) {
+      pendingScroll.current = false;
+      if (!scrollToHash()) window.scrollTo(0, 0);
+    } else {
+      scrollToHash();
+    }
+  }, []);
 
   const closeLightbox = useCallback(() => {
     if (openedInApp.current) {
@@ -130,20 +145,14 @@ function App() {
       <Seo lightbox={lightbox} route={Page} />
       <MenuOverlay open={menuOpen} onClose={() => setMenuOpen(false)} />
       {still ? (
-        <Page />
+        <div key={routeKeyFor(Page)} ref={landed}>
+          <Page />
+        </div>
       ) : (
-        <AnimatePresence
-          mode="wait"
-          initial={false}
-          onExitComplete={() => {
-            if (pendingScroll.current) {
-              pendingScroll.current = false;
-              window.scrollTo(0, 0);
-            }
-          }}
-        >
+        <AnimatePresence mode="wait" initial={false}>
           <motion.div
             key={routeKeyFor(Page)}
+            ref={landed}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1, transition: { duration: 0.45, ease: PAGE_EASE } }}
             exit={{ opacity: 0, transition: { duration: 0.25, ease: PAGE_EASE } }}

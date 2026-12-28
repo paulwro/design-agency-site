@@ -52,4 +52,12 @@ export const homeFaqs = [
       'leadership — available, accountable, and already operating — without the fixed ' +
       'cost or organizational weight.',
   },
+  {
+    id: 'home-faq-covers',
+    question: 'What does the $50,000 cover?',
+    answer: // Dec 2026 prototype
+      'Four weeks of positioning, messaging, visual identity and hands-on design. You get ' +
+      'agreed marketing applications, editable files, practical guidance for your team and ' +
+      'AI tools, and a working session for your team.',
+  },
 ];

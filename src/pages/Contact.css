@@ -2,15 +2,15 @@
 
 .contact { padding-block: var(--section-inset); }
 
-/* Figma 1074:854 — step 5 at tracking −0.5, and 96 to the form below, not the
+/* Figma 1074:854 — the shared hero size (2026-12-28), and 96 to the form below, not the
    128 the section-level gap would give. */
 .contact__headline {
   margin: 0 0 var(--space-24);
   font-family: var(--font-display);
   font-weight: var(--weight-regular);
-  font-size: var(--step-5);
-  line-height: var(--leading-display);
-  letter-spacing: var(--tracking-display);
+  font-size: var(--step-hero);
+  line-height: 1;
+  letter-spacing: var(--tracking-hero);
   color: var(--color-text);
   text-wrap: balance;
 }
