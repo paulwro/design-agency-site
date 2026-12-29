@@ -70,7 +70,7 @@ the moving gradient ring (`.btn-ring` in `controls.css`). Table:
 work → two ways to work → how we work → FAQ → testimonials.
 - `WorkOrbit`: samples (images or short silent loops) are data (`orbit-data.js`); distances are
   CSS (`--r` sizes the whole ring); the script only writes unitless positions.
-- `StagesSection/Staircase`: six equal segments, each a hair clear of the last, corner to corner.
+- `StagesSection/Staircase`: six equal segments, each `RISE` lines above the last, no gap sideways.
   Whole-pixel `--line` only, or the corners blur.
 - `RevealLines` (headlines rise line by line) and `ScrubText` (a statement brightens as
   you read) sit beside `Reveal` in `blocks/`. Use them for headlines and one statement

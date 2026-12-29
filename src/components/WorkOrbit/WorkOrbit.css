@@ -88,8 +88,8 @@
     --ay: 1;
     --card: 0.96;
   }
-  /* The open centre is narrow here, so the words stack. */
-  .orbit__core { width: min-content; margin-inline: auto; font-size: min(var(--step-3), 7vw); }
+  /* The open centre is narrow here, so the line sets in two. */
+  .orbit__core { max-width: 6.5em; margin-inline: auto; font-size: min(var(--step-3), 7vw); }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -3,17 +3,18 @@ import { motion, useSpring, useTransform } from 'framer-motion';
 /**
  * Staircase — one line that becomes six steps.
  *
- * Six equal segments of a single solid line. Each climbs clear of the one before
- * it until only their corners come together: a step's lower-left corner sits a
- * hair (RISE) above its neighbour's upper-right, so the eye joins them but no
- * edge is shared (Paul, 2026-12-28: "just barely touching").
+ * Six equal segments of a single solid line. Each climbs RISE thicknesses above
+ * the one before it, leaving open space beneath every step, while sideways there
+ * is no gap at all: one step starts on the exact pixel the last one ends (Paul,
+ * 2026-12-28). RISE is the one number that makes the stairs taller or flatter;
+ * the height reserved for them in StagesSection.css is 1 + 5 x RISE lines.
  *
  * The lifts are cumulative: when a joint opens, everything to its right goes up
  * with it, so the line comes apart from left to right and never tears.
  */
 const STEPS = 6;
 const JOINTS = STEPS - 1;
-const RISE = 1.1;                                    // in line thicknesses
+const RISE = 3;                                      // in line thicknesses
 const smooth = (t) => t * t * (3 - 2 * t);
 
 /** How far joint `j` (between step j and j + 1) has opened at progress `p`, 0 to 1. */

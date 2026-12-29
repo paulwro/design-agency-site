@@ -134,7 +134,7 @@ export default function WorkOrbit() {
           ))}
         </ul>
 
-        <p className="orbit__core">Your core team</p>
+        <p className="orbit__core">Power your core team</p>
       </div>
     </section>
   );
