@@ -14,7 +14,7 @@ import { motion, useSpring, useTransform } from 'framer-motion';
  */
 const STEPS = 6;
 const JOINTS = STEPS - 1;
-const RISE = 3;                                      // in line thicknesses
+const RISE = 5;                                      // in line thicknesses
 const smooth = (t) => t * t * (3 - 2 * t);
 
 /** How far joint `j` (between step j and j + 1) has opened at progress `p`, 0 to 1. */

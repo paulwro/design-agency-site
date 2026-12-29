@@ -180,7 +180,7 @@
      therefore put 256 between their content — that is the rhythm. */
   /* 2026-10-22: 160 → 128 at 1440 (Paul: "you're in no man's land for a
      little too long" between sections). 128 is Figma's own section padding. */
-  --section-inset: clamp(56px, 1.8286rem + 6.857vw, 128px);     /* 56 on a phone, 128 at 1440 */
+  --section-inset: clamp(60px, 1.8286rem + 6.857vw, 128px);     /* 60 on a phone (Primary's own, 2026-12-28; was 56), 128 at 1440 */
   --section-gap: clamp(40px, 0.456rem + 8.381vw, 128px);    /* heading -> its content: 40 on a phone, 128 at 1440 */
 
   /* Rhythm. Figma's 64 and 96 are DESKTOP numbers, and held flat they are what

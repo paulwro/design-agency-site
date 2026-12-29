@@ -139,7 +139,7 @@
 }
 
 @media (max-width: 760px) {
-  .faq { gap: var(--space-6); }
+  .faq { gap: var(--space-10); }
   .faq-question { padding: calc(var(--space-5) - 1px) 0 calc(var(--space-5) + 1px); }
   .faq-answer { padding: 0 0 var(--space-5); }
   .faq-answer-wrap { margin-top: calc(var(--space-2) * -1); }

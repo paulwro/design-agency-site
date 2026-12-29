@@ -155,7 +155,6 @@
 @media (max-width: 760px) {
   .engagements {
     gap: 40px;
-    padding: 40px 0;
   }
 
   .engagements-header { gap: 20px; }

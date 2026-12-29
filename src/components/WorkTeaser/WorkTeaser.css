@@ -144,7 +144,6 @@
 @media (max-width: 760px) {
   .work-teaser {
     gap: 40px;
-    padding: 40px 0;
   }
 
   .work-teaser-header {
@@ -158,7 +157,9 @@
   /* One row at every width (2026-12-28). Each cell is as wide as its artwork, in
      proportion, and the artboard is enlarged inside it to crop the empty margin. */
   .work-teaser-logos {
-    gap: clamp(12px, 4.4vw, 24px);
+    /* The gaps take the room, so the marks stay small and the row still runs
+       from edge to edge (Paul, 2026-12-28: smaller on mobile). */
+    gap: clamp(32px, 10.5vw, 72px);
     padding-bottom: var(--space-2);
   }
 

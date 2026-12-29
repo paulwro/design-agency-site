@@ -79,6 +79,11 @@
   pointer-events: none;                       /* it lies over the ring's own area */
 }
 
+/* The open centre is narrower than the line from here down, so it sets in two. */
+@media (max-width: 900px) {
+  .orbit__core { max-width: 6.5em; margin-inline: auto; }
+}
+
 /* A phone is tall, so the ring is too: it keeps its open centre by growing
    down the screen, and the samples at the sides run off the edges a little. */
 @media (max-width: 760px) {
@@ -88,8 +93,7 @@
     --ay: 1;
     --card: 0.96;
   }
-  /* The open centre is narrow here, so the line sets in two. */
-  .orbit__core { max-width: 6.5em; margin-inline: auto; font-size: min(var(--step-3), 7vw); }
+  .orbit__core { font-size: min(var(--step-3), 6.4vw); }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -32,7 +32,7 @@
   align-items: flex-end;
   width: 100%;
   width: round(down, 100%, 6px);           /* so each of the six is a whole number of pixels */
-  height: calc(var(--line) * 16);          /* 1 + 5 x RISE */
+  height: calc(var(--line) * 26);          /* 1 + 5 x RISE */
 }
 
 .staircase__step {
