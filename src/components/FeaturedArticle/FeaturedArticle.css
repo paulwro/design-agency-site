@@ -1,12 +1,18 @@
 /* FeaturedArticle — Figma 902:1371; hover from Dark Card 43:6828 → 43:6836 */
 
+/* At rest the image and copy sit flush with the page edges, in line with the
+   links and the socials. On hover the container fills in and everything inside
+   steps in by the same --card-pad on all four sides. The image steps in by
+   clipping and the copy by transform, so nothing re-wraps or changes height,
+   and the container never runs past the page gutter. */
 .featured-article {
+  --card-pad: var(--space-5);
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
   width: 456px;
   max-width: 100%;
-  padding: var(--space-3);
+  padding-block: var(--card-pad);
   border-radius: var(--space-5);
   background: transparent;
   text-decoration: none;
@@ -25,9 +31,17 @@
   margin: 0;
   width: 100%;
   aspect-ratio: 432 / 243;
-  overflow: hidden;
-  border-radius: var(--radius-media);
+  clip-path: inset(0 round var(--radius-media));
   background: var(--color-container);
+  transition: clip-path var(--dur-quick) var(--ease-out-expo),
+    background var(--dur-color) var(--ease-out-cubic);
+}
+
+.featured-article:hover .featured-article__media,
+.featured-article:focus-visible .featured-article__media {
+  clip-path: inset(0 var(--card-pad) round var(--radius-media));
+  /* A blank slot is the container's own colour, so lift it or it vanishes. */
+  background: color-mix(in srgb, var(--color-text) 9%, var(--color-container));
 }
 
 .featured-article__img { display: block; width: 100%; height: 100%; object-fit: cover; }
@@ -36,8 +50,13 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-2);
-  padding: var(--space-1) var(--space-1) var(--space-2);
+  /* The right side always reserves the step-in, so the copy has room to move. */
+  padding-right: calc(var(--card-pad) * 2);
+  transition: transform var(--dur-quick) var(--ease-out-expo);
 }
+
+.featured-article:hover .featured-article__text,
+.featured-article:focus-visible .featured-article__text { transform: translateX(var(--card-pad)); }
 
 .featured-article__meta {
   display: flex;
@@ -114,6 +133,8 @@
 
 @media (prefers-reduced-motion: reduce) {
   .featured-article,
+  .featured-article__media,
+  .featured-article__text,
   .featured-article__bullet,
   .featured-article__arrow { transition: none; }
 }

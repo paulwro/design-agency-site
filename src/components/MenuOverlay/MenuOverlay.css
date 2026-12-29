@@ -51,11 +51,22 @@
   justify-content: space-between;
   gap: var(--rhythm-64);
   width: 100%;
+  flex-shrink: 0;
+}
+
+/* Links and image stay side by side down to phone sizes. The links keep their
+   width; the image is the one that gives way. */
+.menu-overlay .featured-article {
+  flex: 0 1 456px;
+  min-width: 0;
+  /* The hover container's top padding rises above the row, so the image still
+     lines up with the top of the links. */
+  margin-top: calc(var(--space-3) - var(--card-pad));
 }
 
 .menu-overlay__nav {
   display: flex;
-  flex: 0 1 auto;           /* hug the links — the column must not be hoverable */
+  flex: 0 0 auto;           /* hug the links — the column must not be hoverable */
   flex-direction: column;
   align-items: flex-start;
   gap: var(--space-5);
@@ -104,9 +115,12 @@
 .menu-overlay__footer {
   display: flex;
   align-items: center;
-  justify-content: flex-end;   /* socials stay at the right; the legal line is gone */
+  justify-content: flex-end;   /* socials sit at the right edge at every width */
   gap: var(--space-8);
   width: 100%;
+  /* The least room between the image and the socials when the screen is short
+     and the menu scrolls. On a taller screen space-between opens it further. */
+  padding-top: var(--rhythm-96);
   flex-shrink: 0;
 }
 
@@ -116,11 +130,9 @@
   gap: var(--space-10);
 }
 
-@media (max-width: 900px) {
+@media (max-width: 600px) {
   .menu-overlay__row { flex-direction: column; gap: var(--space-12); }
-  /* The article card shares the links' left edge instead of sitting 12 in. */
-  .menu-overlay .featured-article { padding-inline: 0; }
-  .menu-overlay__footer { flex-direction: column; align-items: flex-start; gap: var(--space-4); }
+  .menu-overlay .featured-article { flex: none; width: 100%; }
 }
 
 @media (prefers-reduced-motion: reduce) {

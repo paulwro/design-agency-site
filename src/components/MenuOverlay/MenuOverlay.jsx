@@ -21,8 +21,8 @@ const LINKS = [
 ];
 
 const SOCIALS = [
-  { label: 'LinkedIn', href: 'https://www.linkedin.com/' },
-  { label: 'Instagram', href: 'https://www.instagram.com/' },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/pwronski/' },
+  { label: 'Instagram', href: 'https://www.instagram.com/paulwronski/' },
 ];
 
 export default function MenuOverlay({ open, onClose }) {

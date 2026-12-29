@@ -25,7 +25,13 @@
   list-style: none;
 }
 
-/* Three layers, back to front: rules (0), the panel (1), copy (2). */
+/* Three layers, back to front: rules (0), the panel (1), copy (2).
+
+   The panel is two boxes. ::after is the rounded surface you see. ::before is a
+   square patch of plain page colour behind it, 3px taller at each end, that
+   rubs out the rules above and below. Covering them with the surface alone is
+   not enough: its corners curve away from the rule's ends, and rows sit on
+   fractional pixels, so a hairline showed on some rows and not others. */
 .faq-panel {
   position: absolute;
   top: 0;
@@ -33,18 +39,15 @@
   left: calc(var(--panel-bleed) * -1);
   right: calc(var(--panel-bleed) * -1);
   z-index: 1;
-  border-radius: var(--space-5);
-  background: var(--color-container);
   pointer-events: none;
 }
-/* One pixel longer than the row, to cover the next question's rule as well. */
+.faq-panel::before,
+.faq-panel::after { content: ''; position: absolute; }
+.faq-panel::before { inset: -3px 0; background: var(--color-background); }
 .faq-panel::after {
-  content: '';
-  position: absolute;
-  inset: auto 0 -1px;
-  height: calc(var(--space-5) + 1px);
-  border-radius: 0 0 var(--space-5) var(--space-5);
-  background: inherit;
+  inset: 0;
+  border-radius: var(--space-5);
+  background: var(--color-container);
 }
 
 .faq-item::before {

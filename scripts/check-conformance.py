@@ -351,6 +351,8 @@ check('Orbit: rests under the pointer and focus, still under reduced motion, idl
 check('Hover panels keep clear of the screen edge: both use the shared --panel-bleed',
       all('calc(var(--panel-bleed) * -1)' in read(f) and '--panel-bleed:' not in read(f)
           for f in ('components/FaqSection/FaqSection.css', 'components/EngagementsSection/EngagementsSection.css')))
+check('FAQ panel rubs out the rules either side of it with a page-colour patch',
+      re.search(r'\.faq-panel::before\s*\{[^}]*inset: -3px 0;[^}]*var\(--color-background\)', faq_css, re.S))
 check('Dark hover is a shadow, never a light cast',
       not re.search(r'drop-shadow\([^)]*rgba\(255', controls))
 offers = ' '.join(read(q) for q in ('pages/engagements-data.js', 'components/EngagementsSection/engagements-data.js'))
