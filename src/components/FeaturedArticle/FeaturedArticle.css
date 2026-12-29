@@ -2,17 +2,19 @@
 
 /* At rest the image and copy sit flush with the page edges, in line with the
    links and the socials. On hover the container fills in and everything inside
-   steps in by the same --card-pad on all four sides. The image steps in by
-   clipping and the copy by transform, so nothing re-wraps or changes height,
-   and the container never runs past the page gutter. */
+   steps in from it: the image by --media-pad, the same thin 8px frame as the
+   Studio headshot card (Paul, 2026-12-29; it was 20), the copy by --card-pad.
+   The image steps in by clipping and the copy by transform, so nothing re-wraps
+   or changes height, and the container never runs past the page gutter. */
 .featured-article {
   --card-pad: var(--space-5);
+  --media-pad: var(--space-2);
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
   width: 456px;
   max-width: 100%;
-  padding-block: var(--card-pad);
+  padding-block: var(--media-pad) var(--card-pad);
   border-radius: var(--space-5);
   background: transparent;
   text-decoration: none;
@@ -39,7 +41,7 @@
 
 .featured-article:hover .featured-article__media,
 .featured-article:focus-visible .featured-article__media {
-  clip-path: inset(0 var(--card-pad) round var(--radius-media));
+  clip-path: inset(0 var(--media-pad) round var(--radius-media));
   /* A blank slot is the container's own colour, so lift it or it vanishes. */
   background: color-mix(in srgb, var(--color-text) 9%, var(--color-container));
 }

@@ -77,13 +77,13 @@
   list-style: none;
 }
 
-/* Reaches past the copy on both sides, so the copy stays on the page edge, but
-   never as far as the screen's (--panel-bleed). */
+/* Reaches past the copy on both sides, but never as far as the screen's edge
+   (--offer-bleed). */
 .engagements-panel {
   position: absolute;
   top: 0;
-  left: calc(var(--panel-bleed) * -1);
-  right: calc(var(--panel-bleed) * -1);
+  left: calc(var(--offer-bleed) * -1);
+  right: calc(var(--offer-bleed) * -1);
   border-radius: 20px;
   background: var(--color-text);
   pointer-events: none;
@@ -102,7 +102,7 @@
   align-items: flex-start;
   gap: var(--space-8);
   width: 100%;
-  padding-block: var(--space-10);
+  padding: var(--space-10) calc(var(--offer-pad) - var(--offer-bleed));
   color: inherit;
   text-decoration: none;
 }
@@ -159,7 +159,7 @@
 
   .engagements-header { gap: 20px; }
   .engagements-panel { display: none; }
-  .engagements-row { flex-direction: column; gap: 12px; padding-block: var(--space-8); }
+  .engagements-row { flex-direction: column; gap: 12px; padding: var(--space-8) 0; }
   .engagements-item:first-of-type .engagements-row { padding-top: 0; }
   .engagements-offer { width: 100%; gap: var(--space-2); }
   .engagements-description { padding-top: 0; }

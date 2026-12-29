@@ -1,53 +1,19 @@
 .stages {
-  --visual-top: 0px;                       /* set by StagesSection.jsx */
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: start;
   column-gap: var(--rhythm-96);
-  /* More room below than above: the headline closes this side of the section
-     and needs air before the work begins. */
-  padding-block: var(--section-inset) calc(var(--section-inset) + var(--rhythm-64));
-}
-
-/* ---- The staircase and its headline -------------------------------------- */
-.stages__visual {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-12);
-  margin-top: var(--visual-top);
-}
-
-.stages__headline {
-  font-size: var(--step-5);
-  letter-spacing: var(--tracking-display);
-  color: var(--color-text);
-}
-
-/* One solid line in the page's own foreground, so it is white on dark and ink on
-   light. Whole pixels: a fractional thickness would blur every edge. The room
-   above the line is the height of the finished stairs. */
-.staircase {
-  --line: 10px;
-  display: flex;
-  align-items: flex-end;
-  width: 100%;
-  width: round(down, 100%, 6px);           /* so each of the six is a whole number of pixels */
-  height: calc(var(--line) * 26);          /* 1 + 5 x RISE */
-}
-
-.staircase__step {
-  flex: 1 0 0;
-  height: var(--line);
-  background: var(--color-text);
-  will-change: transform;
+  padding-block: var(--section-inset);
 }
 
 /* ---- Brand Team ----------------------------------------------------------- */
-.stages__content {
+.stages__offer {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
+  align-items: stretch;
+  justify-content: space-between;          /* title level with the first rule, button with the last */
   gap: var(--space-12);
+  min-height: var(--list-height, 0px);     /* the list with nothing open: set by StagesSection.jsx */
 }
 
 .stages__intro {
@@ -88,8 +54,8 @@
   justify-content: space-between;
   gap: var(--space-6);
   width: 100%;
-  /* 1px up, for the same optical reason as the FAQ questions. */
-  padding: calc(var(--space-5) - 1px) 0 calc(var(--space-5) + 1px);
+  /* The FAQ's own row, 1px up for the same optical reason. */
+  padding: calc(var(--space-8) - 1px) 0 calc(var(--space-8) + 1px);
   border: 0;
   background: none;
   color: var(--color-text);
@@ -124,13 +90,12 @@
 .outcome__body { color: var(--color-text-muted); }
 
 @media (max-width: 900px) {
-  .stages { grid-template-columns: 1fr; row-gap: calc(var(--rhythm-96) + var(--space-8)); }
-  .stages__visual { margin-top: 0; gap: var(--space-10); }
-  .staircase { --line: 8px; }
+  .stages { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-12); }
+  .stages__offer { min-height: 0; }
 }
 
 @media (max-width: 760px) {
-  .staircase { --line: 6px; }
-  .stages__content { gap: var(--space-10); }
+  .stages__offer { gap: var(--space-10); }
+  .outcome__toggle { padding: calc(var(--space-5) - 1px) 0 calc(var(--space-5) + 1px); }
   .outcome__panel { padding-right: var(--space-6); }
 }

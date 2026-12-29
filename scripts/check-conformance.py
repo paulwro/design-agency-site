@@ -313,8 +313,8 @@ check('ratio √1.5 at 390 → 1.289 at 1440: H1 44.1 → 64, body 16 → 18 (Bo
 check('section headlines run step 3 (phone) → step 4 (desktop)',
       '--step-section: clamp(1.8371rem' in tokens and 'var(--step-4)' not in read('components/FaqSection/FaqSection.css')
       and 'var(--step-section)' in read('components/Footer/Footer.css'))
-check('display steps carry −0.5% tracking, reading steps none',
-      '--tracking-display: -0.005em' in tokens and '--tracking-strong: 0' in tokens)
+check('display steps carry −1.5% tracking, reading steps none',
+      '--tracking-display: -0.015em' in tokens and '--tracking-strong: 0' in tokens)
 check('2026-10-22 colours: page #F9F9F9 / #0F0F0F, container #FFFFFF / #1C1C1C, body copy 60%',
       '--color-background: #F9F9F9' in tokens and '--color-background: #0F0F0F' in tokens
       and '--color-container: #FFFFFF' in tokens and '--color-container: #1C1C1C' in tokens
@@ -338,19 +338,20 @@ order = ['<Hero', '<AmbitionSection', '<StagesSection', '<WorkTeaser', '<Engagem
          '<ExpertiseSection', '<FaqSection', '<TestimonialSlider']
 check('Home: sections in the order of the Dec 2026 handoff',
       all(o in home for o in order) and [home.index(o) for o in order] == sorted(home.index(o) for o in order))
-stairs = read('components/StagesSection/StagesSection.css')
-check('Staircase: solid foreground line, whole-pixel thickness, scrolls with the Brand Team copy (no sticky)',
-      re.search(r'\.staircase__step \{[^}]*background: var\(--color-text\)', stairs, re.S)
-      and not re.search(r'--line:\s*\d+\.\d', stairs) and 'gradient' not in stairs
-      and 'sticky' not in stairs)
+check('Opening quote marks hang outside the text everywhere a client is quoted',
+      all('quote-mark' in read(f) for f in (
+          'components/StatQuote/StatQuote.jsx', 'components/TestimonialSlider/TestimonialSlider.jsx',
+          'components/work/WorkMedia.jsx', 'components/work/CaseStudy.jsx')))
 check('Work logos never stack: no grid, one flex row at every width',
       'display: grid' not in read('components/WorkTeaser/WorkTeaser.css'))
 orbit = read('components/WorkOrbit/WorkOrbit.jsx')
 check('Orbit: rests under the pointer and focus, still under reduced motion, idle off screen',
       's.held' in orbit and 'useReducedMotion' in orbit and 'IntersectionObserver' in orbit)
-check('Hover panels keep clear of the screen edge: both use the shared --panel-bleed',
-      all('calc(var(--panel-bleed) * -1)' in read(f) and '--panel-bleed:' not in read(f)
-          for f in ('components/FaqSection/FaqSection.css', 'components/EngagementsSection/EngagementsSection.css')))
+check('Hover panels keep clear of the screen edge: both are capped by --panel-room',
+      all(f'calc(var({t}) * -1)' in read(f) and f'{t}:' not in read(f) for f, t in (
+          ('components/FaqSection/FaqSection.css', '--panel-bleed'),
+          ('components/EngagementsSection/EngagementsSection.css', '--offer-bleed')))
+      and tokens.count('var(--panel-room))') == 2)
 check('FAQ panel rubs out the rules either side of it with a page-colour patch',
       re.search(r'\.faq-panel::before\s*\{[^}]*inset: -3px 0;[^}]*var\(--color-background\)', faq_css, re.S))
 check('Dark hover is a shadow, never a light cast',

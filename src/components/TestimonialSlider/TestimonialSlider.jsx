@@ -256,7 +256,7 @@ export default function TestimonialSlider() {
                 </div>
                 <figure className="tsl-card__main">
                   <blockquote className="tsl-card__quote">
-                    <p>&ldquo;{item.quote}</p>
+                    <p><span className="quote-mark">&ldquo;</span>{item.quote}</p>
                   </blockquote>
                   <figcaption className="tsl-card__author">
                     <span className="tsl-card__name">{item.name}</span>

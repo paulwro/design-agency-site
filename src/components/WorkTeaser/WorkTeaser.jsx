@@ -7,7 +7,7 @@ import RevealLines from '../blocks/RevealLines';
 import { clientLogos, workSamples } from './work-teaser-data';
 import './WorkTeaser.css';
 
-const HEADLINE = 'See what happens when limitations disappear';
+const HEADLINE = 'Critical thinking at every stage';
 const EASE_MOVE = [0.19, 1, 0.22, 1];            /* --ease-out-expo */
 
 /**

@@ -80,7 +80,7 @@ export function PullQuote({ quote, name, role, logo }) {
   return (
     <Reveal {...IN} className="work-quote">
       <p className="work-quote__text">
-        <span aria-hidden="true">“</span>
+        <span className="quote-mark" aria-hidden="true">“</span>
         <span>{quote}”</span>
       </p>
       <p className="work-quote__by">

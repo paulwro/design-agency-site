@@ -1,9 +1,13 @@
-/* FAQ. One left edge: the headline, the questions, the answers and the rules all
-   start on the page gutter (2026-12-28). */
+/* FAQ. Two columns where there is room: the headline on the page's left edge in a
+   third of the width, the questions, answers and rules filling the other two thirds
+   to the page's right edge (Paul, 2026-12-29: full-width rows ran
+   too wide on a laptop). At 900 and below it is one column on one left edge. */
 .faq {
-  display: flex;
-  flex-direction: column;
-  gap: var(--rhythm-64);
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  column-gap: var(--rhythm-64);
+  row-gap: var(--rhythm-64);
+  align-items: start;
   padding-block: var(--section-inset);
 }
 
@@ -91,6 +95,7 @@
   font-size: var(--step-0-strong);
   line-height: var(--leading-body);
   letter-spacing: var(--tracking-strong);
+  text-wrap: balance;                            /* no single word left on line two */
   color: var(--color-text);
   transition: color var(--dur-quick) var(--ease-out-cubic);
 }
@@ -138,8 +143,12 @@
   transition: color var(--dur-quick) var(--ease-out-cubic);
 }
 
+@media (max-width: 900px) {
+  .faq { grid-template-columns: minmax(0, 1fr); }
+}
+
 @media (max-width: 760px) {
-  .faq { gap: var(--space-10); }
+  .faq { row-gap: var(--space-10); }
   .faq-question { padding: calc(var(--space-5) - 1px) 0 calc(var(--space-5) + 1px); }
   .faq-answer { padding: 0 0 var(--space-5); }
   .faq-answer-wrap { margin-top: calc(var(--space-2) * -1); }

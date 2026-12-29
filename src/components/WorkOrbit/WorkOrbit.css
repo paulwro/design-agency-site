@@ -1,26 +1,30 @@
 /* WorkOrbit. The script supplies positions as unitless numbers on a circle;
    every distance is decided here.
 
-   --r    the ring's radius: the one number that sizes the whole composition.
-          Sample widths are a share of it, so nothing goes out of proportion.
-   --ax   how much wider than tall the ring is.
-   --ay   its height against --r (taller than wide on a phone). */
+   --r     the ring's radius: the one number that sizes the whole composition.
+           Sample widths are a share of it, so nothing goes out of proportion.
+   --ax    how much wider than tall the ring is. Wide enough that the samples at
+           the sides run off the screen, which is what gives them their size.
+   --ay    its height against --r.
+   --card  every sample's scale at once.
+   --edge  room above and below the ring's centre line for half a sample. */
 .orbit {
-  /* Samples may slide past the edge of a small screen; the page must not. */
+  /* Samples slide past the edges of the screen; the page must not. */
   overflow-x: clip;
 }
 
 .orbit__stage {
-  --r: min(33vw, 452px);
-  --ax: 1.1;
-  --ay: 0.94;
-  --card: 1.18;
+  --r: min(31vw, 520px);
+  --ax: 1.5;
+  --ay: 1;
+  --card: 1;
+  --edge: 0.46;
 
   position: relative;
   width: 100%;
-  /* Ring + half a sample above and below: the tallest sample is
-     0.6 of the radius, so its half can never leave the stage. */
-  height: calc(var(--r) * (var(--ay) * 2 + 0.64 * var(--card)));
+  /* Ring + half a sample above and below. The one tall sample reaches a little
+     past that at the very top and bottom, into space nothing else uses. */
+  height: calc(var(--r) * 2 * (var(--ay) + var(--edge) * var(--card)));
 }
 
 .orbit__ring {
@@ -80,18 +84,18 @@
 }
 
 /* The open centre is narrower than the line from here down, so it sets in two. */
-@media (max-width: 900px) {
+@media (max-width: 1200px) {
   .orbit__core { max-width: 6.5em; margin-inline: auto; }
 }
 
 /* A phone is tall, so the ring is too: it keeps its open centre by growing
-   down the screen, and the samples at the sides run off the edges a little. */
+   down the screen, with the samples at the sides half off the edges. */
 @media (max-width: 760px) {
   .orbit__stage {
-    --r: min(62vw, 330px);
-    --ax: 0.74;
-    --ay: 1;
-    --card: 0.96;
+    --r: min(66vw, 400px);
+    --ax: 1.08;
+    --ay: 1.02;
+    --card: 0.86;
   }
   .orbit__core { font-size: min(var(--step-3), 6.4vw); }
 }

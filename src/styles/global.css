@@ -84,6 +84,11 @@ button:focus-visible {
 }
 
 
+/* An opening quote mark hangs outside the text, so the first letters of every line,
+   and the name beneath, share one left edge (Paul, 2026-12-29). It keeps its own
+   place at the start of the first line and is shifted back by its own width. */
+.quote-mark { position: absolute; transform: translateX(-100%); }
+
 /* ---- Theme change ----------------------------------------------------------
    Navbar.jsx puts .theme-fade on <html> for the moment after the toggle is
    used, so every colour cross-fades instead of snapping. Scoped to colour

@@ -1,0 +1,46 @@
+/* StatQuote. Layout and colour only: the type is TestimonialSlider's. */
+
+/* Its own beat on the page: this sits on top of the space the sections either
+   side already bring, so the card stands clear of both. */
+.stat-quote { padding-block: var(--rhythm-64); }
+
+.stat-quote__card {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  grid-template-rows: auto auto 1fr;
+  column-gap: var(--rhythm-96);
+  min-height: 30rem;                       /* as the slider's cards */
+  margin: 0;
+  padding: var(--space-10);
+  border-radius: var(--space-5);
+  background: var(--stat-bg);
+  color: var(--stat-fg);
+}
+
+.stat-quote__logo { grid-column: 1; }
+.stat-quote__quote { grid-column: 1; margin-top: var(--space-10); }
+.stat-quote__author { grid-column: 1; align-self: end; margin-top: var(--space-10); }
+
+.stat-quote__stat {
+  grid-column: 2;
+  grid-row: 1 / -1;
+  align-self: end;
+  align-self: last baseline;                /* the figure stands on the author's line */
+  justify-self: end;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin: 0;
+}
+.stat-quote__stat .stat-quote__number { color: inherit; }
+
+@media (max-width: 900px) {
+  .stat-quote__card { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; min-height: 0; }
+  .stat-quote__stat { grid-column: 1; grid-row: auto; justify-self: start; margin-top: var(--space-12); }
+}
+
+@media (max-width: 760px) {
+  .stat-quote__card { padding: var(--space-6); }
+  .stat-quote__quote,
+  .stat-quote__author { margin-top: var(--space-8); }
+}

@@ -153,10 +153,11 @@
   --leading-body: clamp(1.5rem, 1.3886rem + 0.4571vw, 1.8rem);         /* 24 → 28.8 */
   --leading-reading: 1.6;
 
-  /* Tracking (Paul, 2026-10-20): 0 on reading steps (−2 to 2), −0.5% on
-     display steps (3–5 and the section headline), at every width. */
+  /* Tracking: 0 on reading steps (−2 to 2), −1.5% on display steps (3–5 and the
+     section headline), at every width. It was −0.5% until 2026-12-29, which read
+     loose beside the hero's −2.8%. */
   --tracking-strong: 0;
-  --tracking-display: -0.005em;
+  --tracking-display: -0.015em;
   /* Type this large opens up optically; the hero is drawn in to match. */
   --tracking-hero: -0.028em;
 
@@ -221,10 +222,13 @@
      where there is room, less where there isn't, so it always keeps at least 14
      clear of the screen edge (Paul, 2026-12-28). The first term is the empty
      page either side of the 1280 container. */
-  --panel-bleed: min(
-    var(--space-6),
-    max(0px, (100vw - var(--container-max)) / 2) + var(--container-gutter) - 14px
-  );
+  --panel-room: calc(max(0px, (100vw - var(--container-max)) / 2) + var(--container-gutter) - 14px);
+  --panel-bleed: min(var(--space-6), var(--panel-room));
+  /* Home's two offers keep 40 inside the panel at every width (Paul, 2026-12-29).
+     It comes from the panel reaching out where there is room; what the screen has
+     no room for, the copy steps in by. */
+  --offer-pad: var(--space-10);
+  --offer-bleed: min(var(--offer-pad), var(--panel-room));
   /* Column gap for multi-column grids: wider than the old flat 32. */
   --grid-gap: clamp(24px, 3.33vw, 48px);
   --page-gutter-wide: var(--container-gutter);

@@ -6,7 +6,7 @@ import './WorkOrbit.css';
 /**
  * WorkOrbit — the work circulating around one line of type.
  *
- * Ten samples travel clockwise on a wide ring, always upright. The words at the
+ * Six large samples travel clockwise on a wide ring, always upright. The words at the
  * centre never move (Paul, 2026-12-28; the drifting CEO / CMO / CRO / CTO labels
  * and the pause button are gone).
  *
@@ -44,7 +44,7 @@ export default function WorkOrbit() {
 
   // Everything the loop reads. A ref, not state: it changes every frame.
   const s = useRef({
-    turn: 0, speed: 1, held: false, seen: false, bloom: 0, open: 0.9, lastY: 0, kick: 0,
+    turn: 0, speed: 1, held: false, seen: false, bloom: 0, open: 0.95, lastY: 0, kick: 0,
   }).current;
 
   useEffect(() => {
@@ -75,7 +75,7 @@ export default function WorkOrbit() {
     s.kick += (clamp(v, 0, 3) * 5 - s.kick) * ease(260);
     const box = stageRef.current.getBoundingClientRect();
     const mid = (box.top + box.height / 2) / window.innerHeight;   // 0.5 = centred
-    s.open += (clamp(1 - Math.max(0, mid - 0.5) * 0.16, 0.9, 1) - s.open) * ease(180);
+    s.open += (clamp(1 - Math.max(0, mid - 0.5) * 0.1, 0.95, 1) - s.open) * ease(180);
 
     const target = s.held ? 0 : 1 + s.kick;
     s.speed += (target - s.speed) * ease(s.held ? 220 : 420);

@@ -133,11 +133,9 @@
   line-height: var(--leading-display);
   color: var(--color-text);
 }
-.work-quote__text > span:first-child { flex-shrink: 0; }
 .work-quote__by {
   grid-column: 2;
   margin: 0;
-  padding-inline: var(--space-2);
   font-size: var(--step-0);
   line-height: var(--leading-body);
   color: var(--color-text-soft);
@@ -265,7 +263,9 @@
   border: 0;
   border-top: 1px solid var(--color-rule);
 }
-.work-outcome .work-quote { padding-bottom: var(--space-8); }
+/* The same room on the right as below: the panel's own padding plus 32 (Paul,
+   2026-12-29: the quote and logo ran up to the panel's edge). */
+.work-outcome .work-quote { padding: 0 var(--space-8) var(--space-8) 0; }
 
 /* ---- Case study -------------------------------------------------------------- */
 .work-case {
@@ -347,12 +347,10 @@
   line-height: var(--leading-body);
 }
 .work-card__quote { display: flex; margin: 0; }
-.work-card__quote > span:first-child { flex-shrink: 0; }
 .work-card__by {
   display: flex;
   align-items: center;
   gap: var(--space-2);
-  padding-inline: var(--space-2);
 }
 .work-card__by > span:first-child { flex: 1; min-width: 0; color: var(--color-text-muted); }
 .work-card__logo { background-color: var(--color-testimonial-text); }
@@ -370,8 +368,9 @@
 }
 .work-load-more__rule { flex: 1; height: 0; border-top: 1px solid var(--color-rule); }
 .work-load-more__btn {
-  height: 58px;
-  padding: var(--space-4) var(--space-8);
+  /* No fixed height: the label is taller than the old 58px box left room for, so
+     it was pushed low. 11 / 13 centres it optically (see .btn-primary). */
+  padding: 11px var(--space-8) 13px;
   border: 0;
   border-radius: 12px;
   background: var(--color-pill);
@@ -415,14 +414,13 @@
 
   .work-outcome__intro { padding-inline: 0; }
   .work-outcome__intro > * { max-width: none; }
+  .work-outcome .work-quote { padding-inline: var(--space-2); }
 
   .work-quote { grid-template-columns: 1fr; gap: var(--space-4); }
   .work-quote__text,
   .work-quote__by,
   .work-quote__logo { grid-column: auto; }
   .work-quote__logo { justify-self: start; }
-  /* The byline shares the quote mark's left edge, not 8 in from it. */
-  .work-quote__by { padding-inline: 0; }
 }
 
 @media (max-width: 760px) {

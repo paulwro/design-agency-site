@@ -71,7 +71,7 @@ function TestimonialCard({ quote, name, role, logo }) {
   return (
     <Reveal as="figure" amount={0.1} delay={0.16} className="work-card">
       <blockquote className="work-card__quote">
-        <span aria-hidden="true">“</span>
+        <span className="quote-mark" aria-hidden="true">“</span>
         <span>{quote}”</span>
       </blockquote>
       <figcaption className="work-card__by">

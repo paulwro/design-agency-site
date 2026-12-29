@@ -61,7 +61,7 @@
   min-width: 0;
   /* The hover container's top padding rises above the row, so the image still
      lines up with the top of the links. */
-  margin-top: calc(var(--space-3) - var(--card-pad));
+  margin-top: calc(var(--space-3) - var(--media-pad));
 }
 
 .menu-overlay__nav {

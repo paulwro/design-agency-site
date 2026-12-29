@@ -19,11 +19,10 @@ const PANEL_TRANSITION = {
 };
 
 /**
- * FaqSection — headline over a full-width list, on the page's left edge.
+ * FaqSection — headline on the left, questions on the right; stacked at 900.
  *
- * It used to be two columns with the questions pushed to the right and indented
- * again inside their rows; since 2026-12-28 headline, questions and rules all
- * start where every other section on the site starts.
+ * Both columns sit on the page grid and nothing is indented inside a row, so the
+ * rules start on the column and end on the page's right edge (2026-12-29).
  *
  * Hover: one container-coloured panel sits behind the question under the pointer
  * and glides between questions. It is opaque and lies OVER the rules, so a rule

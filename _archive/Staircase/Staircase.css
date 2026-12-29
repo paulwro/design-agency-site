@@ -1,0 +1,21 @@
+/* One solid line in the page's own foreground, so it is white on dark and ink on
+   light. Whole pixels: a fractional thickness would blur every edge. The room
+   above the line is the height of the finished stairs. */
+.staircase {
+  --line: 10px;
+  display: flex;
+  align-items: flex-end;
+  width: 100%;
+  width: round(down, 100%, 6px);           /* so each of the six is a whole number of pixels */
+  height: calc(var(--line) * 26);          /* 1 + 5 x RISE */
+}
+
+.staircase__step {
+  flex: 1 0 0;
+  height: var(--line);
+  background: var(--color-text);
+  will-change: transform;
+}
+
+@media (max-width: 900px) { .staircase { --line: 8px; } }
+@media (max-width: 760px) { .staircase { --line: 6px; } }

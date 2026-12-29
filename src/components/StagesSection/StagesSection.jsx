@@ -1,8 +1,6 @@
 import { useLayoutEffect, useRef, useState } from 'react';
-import { AnimatePresence, motion, useReducedMotion, useScroll } from 'framer-motion';
+import { AnimatePresence, motion } from 'framer-motion';
 import Reveal, { RevealGroup, RevealItem } from '../blocks/Reveal';
-import RevealLines from '../blocks/RevealLines';
-import Staircase from './Staircase';
 import { brandTeamIntro, outcomes } from './outcomes-data';
 import './StagesSection.css';
 
@@ -15,7 +13,7 @@ const PANEL = {
 function Outcome({ item, open, onToggle }) {
   return (
     <>
-      <h4 className="outcome__heading">
+      <h3 className="outcome__heading">
         <button
           type="button"
           className="outcome__toggle"
@@ -27,7 +25,7 @@ function Outcome({ item, open, onToggle }) {
           <span>{item.title}</span>
           <span className={`outcome__chevron${open ? ' is-open' : ''}`} aria-hidden="true" />
         </button>
-      </h4>
+      </h3>
       <div id={`outcome-${item.id}-panel`} role="region" aria-labelledby={`outcome-${item.id}`}>
         <AnimatePresence initial={false}>
           {open && (
@@ -51,76 +49,60 @@ function Outcome({ item, open, onToggle }) {
 }
 
 /**
- * StagesSection (2026-12-28) — "Critical thinking at every stage" beside the
- * Brand Team outcomes.
- *
- * The staircase and its headline are one object, set level with the middle of
- * the Brand Team copy and scrolling with it as a single composition (Paul: "lock
- * into the brand team text and just scroll"). The middle is taken from the copy
- * at its shortest, so opening an outcome never nudges the visual.
+ * StagesSection — Brand Team: the offer on the left, everything it changes, as a
+ * list to open, on the right (Paul, 2026-12-29). The title starts level with the
+ * list's first rule and the button ends level with its last. The list is measured
+ * with nothing open, so the button holds still while an outcome opens beside it.
+ * One column at 900.
  */
 export default function StagesSection() {
-  const sectionRef = useRef(null);
-  const visualRef = useRef(null);
-  const contentRef = useRef(null);
-  const still = useReducedMotion();
+  const offerRef = useRef(null);
+  const listRef = useRef(null);
   const [openId, setOpenId] = useState(null);
-  const { scrollYProgress } = useScroll({ target: visualRef, offset: ['start 1', 'start 0.58'] });
 
   useLayoutEffect(() => {
-    const visual = visualRef.current;
-    const content = contentRef.current;
+    const list = listRef.current;
     let width = 0;
     let closed = Infinity;
     const measure = () => {
-      if (content.offsetWidth !== width) {             // new layout, new measure
-        width = content.offsetWidth;
+      if (list.offsetWidth !== width) {                // new layout, new measure
+        width = list.offsetWidth;
         closed = Infinity;
       }
-      closed = Math.min(closed, content.offsetHeight);
-      sectionRef.current?.style.setProperty(
-        '--visual-top',
-        `${Math.max(0, Math.round((closed - visual.offsetHeight) / 2))}px`,
-      );
+      closed = Math.min(closed, list.getBoundingClientRect().height);
+      offerRef.current?.style.setProperty('--list-height', `${closed}px`);
     };
     measure();
     const ro = new ResizeObserver(measure);
-    ro.observe(visual);
-    ro.observe(content);
+    ro.observe(list);
     return () => ro.disconnect();
   }, []);
 
   return (
-    <section className="stages container" ref={sectionRef}>
-      <div className="stages__visual" ref={visualRef}>
-        <Staircase progress={scrollYProgress} still={still} />
-        <RevealLines className="stages__headline" text={'Critical thinking\nat every stage'} />
-      </div>
-
-      <div className="stages__content" ref={contentRef}>
+    <section className="stages container">
+      <div className="stages__offer" ref={offerRef}>
         <Reveal className="stages__intro">
-          <h3 className="stages__title">Brand Team</h3>
+          <h2 className="stages__title">Brand Team</h2>
           <p className="stages__lede">{brandTeamIntro}</p>
         </Reveal>
-
-        <RevealGroup as="ul" className="stages__list" pace="quick" amount={0.1}>
-          {outcomes.map((item) => (
-            <RevealItem as="li" className="outcome" key={item.id}>
-              <Outcome
-                item={item}
-                open={openId === item.id}
-                onToggle={() => setOpenId((id) => (id === item.id ? null : item.id))}
-              />
-            </RevealItem>
-          ))}
-        </RevealGroup>
-
         <Reveal>
-          <a href="/engagements#brand-team" className="btn-primary btn-primary--deep">
-            See what’s included
+          <a href="/engagements#brand-team" className="btn-primary btn-primary--deep" aria-label="Learn more about Brand Team">
+            Learn more
           </a>
         </Reveal>
       </div>
+
+      <RevealGroup as="ul" className="stages__list" pace="quick" amount={0.1} ref={listRef}>
+        {outcomes.map((item) => (
+          <RevealItem as="li" className="outcome" key={item.id}>
+            <Outcome
+              item={item}
+              open={openId === item.id}
+              onToggle={() => setOpenId((id) => (id === item.id ? null : item.id))}
+            />
+          </RevealItem>
+        ))}
+      </RevealGroup>
     </section>
   );
 }

@@ -38,7 +38,7 @@ changing anything — it carries the reasoning, not just the values.
 the H1 lands on 64 — Bold Scandinavia's desktop sizes in the same typeface
 (2026-10-22). Section headlines use `--step-section`, which runs from step 3 on a
 phone to step 4 at 1440. Leading for steps 1–5 is `0.75em + 12.5px → 15.3px`;
-step 0 is 24 → 28.8. Tracking is −0.5% on display steps only. Spec:
+step 0 is 24 → 28.8. Tracking is −1.5% on display steps only (2026-12-29). Spec:
 `../01_branding/typography/typography.md`.
 
 **Motion.** Measured off wearecollins.com and together.agency, not guessed:
@@ -66,12 +66,14 @@ hover with the scale + drop shadow; only the Contact form Submit (radius 12) add
 the moving gradient ring (`.btn-ring` in `controls.css`). Table:
 `../01_branding/color palette/color palette.md`.
 
-**Home (2026-12-28).** Hero and orbit → ambition → critical thinking / Brand Team →
-work → two ways to work → how we work → FAQ → testimonials.
-- `WorkOrbit`: samples (images or short silent loops) are data (`orbit-data.js`); distances are
+**Home (2026-12-28).** Hero and orbit → ambition → client result card → Brand Team →
+work ("Critical thinking at every stage") → two ways to work → how we work → FAQ → testimonials.
+- `WorkOrbit`: six large samples (2026-12-29); samples (images or short silent loops) are data (`orbit-data.js`); distances are
   CSS (`--r` sizes the whole ring); the script only writes unitless positions.
-- `StagesSection/Staircase`: six equal segments, each `RISE` lines above the last, no gap sideways.
-  Whole-pixel `--line` only, or the corners blur.
+- `StagesSection` is Brand Team: offer left, outcomes right, title and button level with the list's
+  first and last rules. (Its staircase is in `_archive/Staircase` since 2026-12-29.)
+- `StatQuote`: one client, one number, on a colour card. Its content is `Hero/quotes-data.js`;
+  its type is borrowed from the testimonial slider and the hero, so the CSS is layout only.
 - `RevealLines` (headlines rise line by line) and `ScrubText` (a statement brightens as
   you read) sit beside `Reveal` in `blocks/`. Use them for headlines and one statement
   a page, not for body copy.
