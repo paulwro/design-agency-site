@@ -41,14 +41,16 @@ Everything visual comes from `src/styles/tokens.css`. Read that file before
 changing anything — it carries the reasoning, not just the values.
 
 **Type.** One family, one weight: Neue Haas Unica Pro Regular, self-hosted from
-`public/fonts/` and preloaded in `index.html` (no Typekit). A fluid scale, steps
-−2 to 5, interpolating 390 → 1440, where the *ratio* interpolates too: body 16 and
-√1.5 on a phone (a perfect fifth every two steps), body 18 and 1.289 at desktop so
-the H1 lands on 64 — Bold Scandinavia's desktop sizes in the same typeface
-(2026-10-22). Section headlines use `--step-section`, which runs from step 3 on a
-phone to step 4 at 1440. Leading for steps 1–5 is `0.75em + 12.5px → 15.3px`;
-step 0 is 24 → 28.8. Tracking is −1.5% on display steps only (2026-12-29). Spec:
-`../01_branding/typography/typography.md`.
+`public/fonts/` and preloaded in `index.html` (no Typekit). Five fluid sizes, one job
+each (2026-12-30), phone → 1440: `--type-small` 14 → 16 for anything you scan or press,
+`--type-body` 16 → 18 for anything you read, `--type-lead` 20 → 26 for the line that
+carries a section, `--type-title` 26 → 42 for section headlines, `--type-display`
+40 → 76 for the one big thing on a page. Need a sixth? Use one of these in another colour.
+Only the wordmark and Studio's two pinned cards sit outside it. Figma's steps map on as
+−2, −1 small · 0 body · 1, 2 lead · 3, 4, 5 title. Tracking is −1.5% on titles, −2.8% on display.
+
+**Buttons.** 44 tall on a phone, 48 at desktop, hugging their label (`--btn-pad-x` 20 → 28).
+**Rhythm.** Label 8 headline 16 text on a phone; 96 between sections, 192 at 1440.
 
 **Motion.** Measured off wearecollins.com and together.agency, not guessed:
 movement `0.8s cubic-bezier(.19, 1, .22, 1)`, colour `0.7s ease-out-cubic`,
@@ -88,7 +90,7 @@ work ("Critical thinking at every stage") → two ways to work → how we work �
   a page, not for body copy.
 - `useGlidePanel` is the hover panel behind the FAQ and the two offers: opaque, one element,
   no layout change on hover.
-- Every page H1 is `--step-hero` with `--tracking-hero`; section headlines rise with `RevealLines`.
+- Every page H1 is `--type-display` with `--tracking-hero`; section headlines rise with `RevealLines`.
 - Work cards lean back like wearecollins.com's (perspective 1500, `rotateX(-10deg)` from
   the bottom edge) plus a slight turn toward the pointer.
 - Images live in `src/assets/work`: `orbit-*`, `card-*` (350 x 622) and `case-*` (lightbox).

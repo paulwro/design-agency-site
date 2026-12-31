@@ -21,7 +21,7 @@
   padding-inline: var(--space-6);
   font-family: var(--font-display);
   font-weight: var(--weight-regular);
-  font-size: var(--step-3);
+  font-size: var(--type-title);
   letter-spacing: var(--tracking-display);
   line-height: var(--leading-display);
   color: var(--color-text);

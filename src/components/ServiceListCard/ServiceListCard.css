@@ -21,8 +21,9 @@
 
 .service-list-card__title {
   margin: 0;
+  text-wrap: balance;
   font-family: var(--font-body);
-  font-size: var(--step-2);
+  font-size: var(--type-lead);
   line-height: var(--leading-display);
   letter-spacing: 0;
   color: var(--color-text);
@@ -31,7 +32,7 @@
 .service-list-card__description {
   margin: 0;
   font-family: var(--font-body);
-  font-size: var(--step-0);
+  font-size: var(--type-body);
   line-height: var(--leading-body);
   color: var(--color-text-muted);
 }

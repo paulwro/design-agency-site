@@ -68,14 +68,14 @@
 }
 .orbit__card:active { transform: scale(0.98); transition-duration: var(--dur-fast); }
 
-/* ---- The centre: fixed, step 3 --------------------------------------------- */
+/* ---- The centre: fixed, title --------------------------------------------- */
 .orbit__core {
   position: absolute;
   inset: 0;
   display: grid;
   place-content: center;
   margin: 0;
-  font-size: var(--step-3);
+  font-size: var(--type-title);
   line-height: var(--leading-display);
   letter-spacing: var(--tracking-display);
   color: var(--color-text);
@@ -97,7 +97,7 @@
     --ay: 1.02;
     --card: 0.86;
   }
-  .orbit__core { font-size: min(var(--step-3), 6.4vw); }
+  .orbit__core { font-size: var(--type-lead); }
 }
 
 @media (prefers-reduced-motion: reduce) {

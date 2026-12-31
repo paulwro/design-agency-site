@@ -18,7 +18,7 @@
 
 .hero__headline {
   margin: 0;
-  font-size: var(--step-hero);
+  font-size: var(--type-display);
   line-height: 1;
   letter-spacing: var(--tracking-hero);
   color: var(--color-text);
@@ -26,9 +26,9 @@
 }
 
 .hero__lede {
-  margin: var(--space-8) 0 0;
+  margin: var(--space-6) 0 0;
   max-width: 560px;
-  font-size: var(--step-0);
+  font-size: var(--type-body);
   line-height: var(--leading-body);
   color: var(--color-text-soft);
   text-wrap: balance;
@@ -36,26 +36,17 @@
 
 .hero__actions {
   display: flex;
+  flex-wrap: wrap;                         /* only below ~350 wide */
   justify-content: center;
-  gap: var(--space-3);
-  margin-top: var(--space-10);
-}
-.hero__actions .btn-primary { min-width: 232px; }
-
-/* Tablet and phone: the two buttons stack, the same width as each other. */
-@media (max-width: 900px) {
-  .hero__actions {
-    flex-direction: column;
-    align-items: stretch;
-    width: min(100%, 320px);
-  }
+  gap: var(--space-2);
+  margin-top: var(--space-8);
 }
 
 /* Phone: flush left, like every other hero on the site at this width. */
 @media (max-width: 760px) {
-  .hero { padding-top: var(--space-12); gap: var(--space-12); }
+  .hero { padding-top: var(--space-12); gap: var(--space-10); }
   .hero__copy { align-items: flex-start; text-align: left; }
-  .hero__headline { line-height: 1.04; }
-  .hero__lede { margin-top: var(--space-6); text-wrap: pretty; }
-  .hero__actions { width: 100%; margin-top: var(--space-10); }
+  .hero__headline { line-height: 1.04; text-wrap: wrap; }   /* Make your business / impossible to / underestimate */
+  .hero__lede { margin-top: var(--space-5); text-wrap: pretty; }
+  .hero__actions { justify-content: flex-start; margin-top: var(--space-6); }
 }

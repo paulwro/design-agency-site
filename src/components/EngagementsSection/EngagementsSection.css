@@ -40,7 +40,7 @@
 .engagements-body {
   margin: 0;
   font-family: var(--font-body);
-  font-size: var(--step-0);
+  font-size: var(--type-body);
   line-height: var(--leading-body);
   color: var(--color-text-muted);
   text-wrap: pretty;
@@ -49,9 +49,9 @@
 .engagements-kicker {
   margin: 0;
   font-family: var(--font-body);
-  font-size: var(--step-0);
+  font-size: var(--type-small);
   opacity: 0.9;                       /* Figma: opacity 90 */
-  line-height: var(--leading-body);
+  line-height: var(--leading-small);
   color: var(--color-text);
 }
 
@@ -59,7 +59,7 @@
   margin: 0;
   font-family: var(--font-display);
   font-weight: var(--weight-regular);
-  font-size: var(--step-section);
+  font-size: var(--type-title);
   letter-spacing: var(--tracking-display);
   line-height: var(--leading-display);
   color: var(--color-text);
@@ -125,15 +125,15 @@
   margin: 0;
   font-family: var(--font-body);         /* Figma: Helvetica Neue Regular */
   font-weight: 400;
-  font-size: var(--step-2);
+  font-size: var(--type-lead);
   text-align: left;
   line-height: var(--leading-display);
   color: inherit;
 }
 
 .engagements-terms {
-  font-size: var(--step-0);
-  line-height: var(--leading-body);
+  font-size: var(--type-small);
+  line-height: var(--leading-small);
   opacity: 0.6;
 }
 
@@ -142,9 +142,9 @@
   min-width: 0;
   max-width: 650px;
   /* Drops the smaller copy onto the label's first line. */
-  padding-top: calc((var(--step-2) - var(--step-0)) * 0.5);
+  padding-top: calc((var(--type-lead) - var(--type-body)) * 0.5);
   font-family: var(--font-body);
-  font-size: var(--step-0);
+  font-size: var(--type-body);
   line-height: var(--leading-body);
   opacity: 0.8;                          /* Figma: opacity 80 */
 }
@@ -158,6 +158,8 @@
   }
 
   .engagements-header { gap: 20px; }
+  .engagements-heading { gap: var(--space-4); }
+  .engagements-heading__stack { gap: var(--space-2); }
   .engagements-panel { display: none; }
   .engagements-row { flex-direction: column; gap: 12px; padding: var(--space-8) 0; }
   .engagements-item:first-of-type .engagements-row { padding-top: 0; }

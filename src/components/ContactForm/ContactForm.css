@@ -74,7 +74,7 @@
   }
 }
 
-/* Figma 1074:1090 — full width, radius 12, 58 tall. Shares .btn-primary's
+/* Figma 1074:1090 — full width, radius 12, 48 tall on a phone (58 until 2026-12-30). Shares .btn-primary's
    fill (charcoal in dark mode) and hover character, but not its pill shape.
    The gradient ring is gone (Paul, 2026-10-22): the blurred colour glow behind
    the button carries the hover on its own. */
@@ -87,14 +87,14 @@
   align-items: center;
   justify-content: center;
   width: 100%;
-  min-height: 58px;
-  padding: 17px var(--space-8) 19px;      /* optical centring for Unica, as .btn-primary */
+  min-height: 48px;
+  padding: 11px var(--space-8) 13px;      /* optical centring for Unica, as .btn-primary */
   border: none;
   border-radius: 12px;
   background: var(--btn-bg);
   color: var(--btn-text);
   font-family: var(--font-body);
-  font-size: var(--step-0);
+  font-size: var(--type-body);
   line-height: var(--leading-body);
   cursor: pointer;
   transition: filter var(--dur-base) var(--ease-in-out-sine),
@@ -118,7 +118,7 @@
 .contact-form__success {
   margin: 0;
   font-family: var(--font-body);
-  font-size: var(--step-1);
+  font-size: var(--type-lead);
   line-height: var(--leading-display);
   color: var(--color-success);
 }
@@ -126,8 +126,8 @@
 .contact-form__error {
   margin: 0;
   font-family: var(--font-body);
-  font-size: var(--step--1);
-  line-height: var(--leading-reading);
+  font-size: var(--type-small);
+  line-height: var(--leading-small);
   color: var(--color-error);
 }
 

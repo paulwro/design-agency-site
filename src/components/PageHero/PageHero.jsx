@@ -6,7 +6,7 @@ import './PageHero.css';
  * PageHero — Figma 1378:1452 (Studio) / 1388:1468 (Engagements) / 1725:1329 (Work)
  *
  * Shared interior-page hero: headline over lede over the optional button. Same
- * type and entrance as the Home hero (2026-12-28): --step-hero, drawn in with
+ * type and entrance as the Home hero (2026-12-28): --type-display, drawn in with
  * --tracking-hero, rising line by line, then the lede and the button.
  */
 export default function PageHero({ headline, lede, cta, inset = 'default' }) {

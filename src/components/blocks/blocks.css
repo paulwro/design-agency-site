@@ -18,18 +18,17 @@
 .section-header__eyebrow {
   margin: 0;
   font-family: var(--font-body);
-  font-size: var(--step-0);
-  line-height: var(--leading-body);
+  font-size: var(--type-small);
+  line-height: var(--leading-small);
   color: var(--color-text);
 }
 
-/* Figma binds the headline step per section: step 4 on Home and Engagements,
-   step 3 on every Studio section. --step-4 stays the default. */
+/* Every section headline is title. Figma's step 3 / step 4 split is one size now. */
 .section-header__headline {
   margin: 0;
   font-family: var(--font-display);
   font-weight: var(--weight-regular);
-  font-size: var(--step-section);
+  font-size: var(--type-title);
   line-height: var(--leading-display);
   letter-spacing: var(--tracking-display);
   color: var(--color-text);
@@ -40,7 +39,7 @@
   margin: 0;
   max-width: 62ch;
   font-family: var(--font-body);
-  font-size: var(--step-0);
+  font-size: var(--type-body);
   line-height: var(--leading-body);
   color: var(--color-text-muted);
 }
@@ -50,7 +49,7 @@
    negative margin, which breaks the moment the outer gap changes. */
 .section-header__eyebrow + .section-header__headline { margin-top: calc(var(--space-4) - var(--space-8)); }
 
-.section-header--step-3 .section-header__headline { font-size: var(--step-3);
+.section-header--step-3 .section-header__headline { font-size: var(--type-title);
   letter-spacing: var(--tracking-display); }
 
 .section-header__cta { margin-top: var(--space-4); }
@@ -69,17 +68,18 @@
 
 .title-body__title {
   margin: 0;
+  text-wrap: balance;                /* no single word left on the last line */
   font-family: var(--font-body);
   color: var(--color-text);
 }
 
 .title-body--default .title-body__title {
-  font-size: var(--step-1);
+  font-size: var(--type-lead);
   line-height: var(--leading-display);
 }
 
 .title-body--strong .title-body__title {
-  font-size: var(--step-0-strong);
+  font-size: var(--type-body);
   font-weight: var(--weight-regular);
   line-height: var(--leading-body);
   letter-spacing: var(--tracking-strong);
@@ -88,7 +88,7 @@
 .title-body__body {
   margin: 0;
   font-family: var(--font-body);
-  font-size: var(--step-0);
+  font-size: var(--type-body);
   line-height: var(--leading-body);
   color: var(--color-text-muted);
 }
@@ -198,14 +198,14 @@
 .ruled-list__item {
   padding-block: var(--space-2);
   font-family: var(--font-body);
-  font-size: var(--step--1);           /* Figma step −1: 15 / 24 at 1440 */
-  line-height: var(--leading-reading);
+  font-size: var(--type-small);           /* Figma step −1: 15 / 24 at 1440 */
+  line-height: var(--leading-small);
   color: var(--color-text);
 }
 
 /* Phones (390 frame 1863:1885): list items are step 0, not step −1. */
 @media (max-width: 760px) {
-  .ruled-list__item { font-size: var(--step-0); line-height: var(--leading-body); }
+  .ruled-list__item { font-size: var(--type-body); line-height: var(--leading-body); }
 }
 
 /* Rules sit between items by default; --leading-rule adds one above the first. */
@@ -405,7 +405,7 @@
 .client-line-list__monogram {
   font-family: var(--font-display);
   font-weight: var(--weight-regular);
-  font-size: var(--step--1);
+  font-size: var(--type-small);
   line-height: 1;
   letter-spacing: 0.02em;
   color: #FFFFFF;
@@ -413,7 +413,7 @@
 
 .client-line-list__name {
   font-family: var(--font-body);
-  font-size: var(--step-0);
+  font-size: var(--type-body);
   line-height: var(--leading-body);
   color: var(--color-text);
   white-space: nowrap;
@@ -425,7 +425,7 @@
   flex: 1 0 0;
   min-width: 0;
   font-family: var(--font-body);
-  font-size: var(--step-0);
+  font-size: var(--type-body);
   line-height: var(--leading-body);
   color: var(--color-text);
   opacity: 0.8;
@@ -439,17 +439,20 @@
   .client-line-list__name { white-space: normal; }
 }
 
-@media (max-width: 760px) {
-  .client-line-list { padding: var(--space-4); }
-  .client-line-list__row { flex-direction: column; align-items: flex-start; gap: var(--space-2); }
-  .client-line-list__description { text-align: left; }
-  /* A long client name wraps instead of widening the page. */
-  .client-line-list__symbol-name { flex-shrink: 1; min-width: 0; max-width: 100%; }
-  .client-line-list__name { white-space: normal; }
-}
-
 /* ---- Parallax frame · see ScrollMotion.jsx -------------------------------- */
 .parallax { position: absolute; inset: 0; overflow: hidden; }
 .parallax__inner { width: 100%; height: 100%; will-change: transform; }
 .parallax__inner > img,
 .parallax__inner > video { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+/* Phones: a client is one tidy unit, tile beside name over description. */
+@media (max-width: 760px) {
+  .client-line-list { gap: var(--space-4); padding: var(--space-5); }
+  .client-line-list__row { display: grid; grid-template-columns: 48px minmax(0, 1fr); column-gap: var(--space-4); row-gap: 0; }
+  .client-line-list__row + .client-line-list__row { padding-top: var(--space-4); }
+  .client-line-list__symbol-name { display: contents; }
+  .client-line-list__tile,
+  .client-line-list__tile-img { grid-row: 1 / 3; width: 48px; height: 48px; }
+  .client-line-list__name { align-self: end; white-space: normal; }
+  .client-line-list__description { grid-column: 2; align-self: start; text-align: left; font-size: var(--type-small); line-height: var(--leading-small); }
+}

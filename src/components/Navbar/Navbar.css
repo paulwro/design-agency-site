@@ -1,4 +1,4 @@
-/* Navbar — Figma 1552:1391 (desktop 96px) / 1651:1516 (mobile pill) */
+/* Navbar — Figma 1552:1391 (desktop, 80px since 2026-12-30) / 1651:1516 (mobile pill) */
 
 .navbar {
   position: sticky;
@@ -42,7 +42,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: 96px;
+  height: 80px;
 }
 
 /* Equal-width end slots keep the PW mark optically centred. */
@@ -98,8 +98,8 @@
   background: none;
   cursor: pointer;
   font-family: var(--font-body);
-  font-size: var(--step-0);
-  line-height: var(--leading-body);
+  font-size: var(--type-small);
+  line-height: var(--leading-small);
   color: var(--color-text);
   text-align: right;
   transition: opacity var(--dur-base) var(--ease-in-out-sine);
@@ -117,7 +117,7 @@
 .navbar__menu-swap {
   position: relative;
   display: block;
-  height: calc(var(--step-0) * var(--leading-body));
+  height: var(--leading-small);
   overflow: hidden;
 }
 
@@ -156,7 +156,8 @@
     gap: var(--space-4);
     max-width: 420px;
     margin: 0 auto;
-    padding: var(--space-3) var(--space-6);       /* 390 frame 1890:1438: py-12 px-24 */
+    min-height: 52px;                             /* 2026-12-30: slimmer than the 390 frame's py-12 */
+    padding: 4px var(--space-5);
     border-radius: 128px;
     background: var(--color-container);
   }

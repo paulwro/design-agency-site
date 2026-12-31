@@ -1,7 +1,7 @@
 /* ==========================================================================
    paulwro.com design tokens
    Source of truth: Figma U1PDzTkFFiLR3CC4RhLo43
-   Type: Neue Haas Unica Pro Regular, one weight · body 16 → 18 · ratio √1.5 at 390 → 1.289 at 1440
+   Type: Neue Haas Unica Pro Regular, one weight · five sizes: small, body, lead, title, display
    See 01_branding/{typography,color palette,spacing}
    ========================================================================== */
 
@@ -101,61 +101,43 @@
   --font-mark: var(--font-unica);
   --weight-regular: 400;
 
-  /* Fluid 390 → 1440, and the RATIO interpolates with it.
-     Phone (390): body 16, ratio √1.5 (1.22474) — a perfect fifth every second
-     step. From Paul's 390 "Mobile pilot" frame (1863:1542); unchanged.
-     Desktop (1440): body 18, H1 (step 5) 64 — Bold Scandinavia's sizes, same
-     typeface (Paul, 2026-10-22: desktop read "just a tiny bit" small). One
-     ratio joins them: (64 / 18)^(1/5) = 1.2888.
-     Spec: 01_branding/typography/typography.md */
-  --step--2: clamp(0.7500rem, 0.7036rem + 0.1905vw, 0.8750rem);  /* 12.0 → 14.0 */
-  --step--1: clamp(0.8750rem, 0.8286rem + 0.1905vw, 1.0000rem);  /* 14.0 → 16.0 */
-  --step-0:  clamp(1.0000rem, 0.9536rem + 0.1905vw, 1.1250rem);  /* 16.0 → 18.0 */
-  /* With one weight there is no strong style left: it is step 0. Kept as an
-     alias so the FAQ question and similar call sites still say what they are. */
-  --step-0-strong: var(--step-0);
-  --step-1:  clamp(1.2247rem, 1.1411rem + 0.3431vw, 1.4499rem);  /* 19.6 → 23.2 */
-  --step-2:  clamp(1.5000rem, 1.3631rem + 0.5617vw, 1.8686rem);  /* 24.0 → 29.9 */
-  --step-3:  clamp(1.8371rem, 1.6250rem + 0.8703vw, 2.4082rem);  /* 29.4 → 38.5 */
-  --step-4:  clamp(2.2500rem, 1.9329rem + 1.3009vw, 3.1037rem);  /* 36.0 → 49.7 */
-  --step-5:  clamp(2.7557rem, 2.2935rem + 1.8961vw, 4.0000rem);  /* 44.1 → 64.0 */
+  /* FIVE SIZES, ONE JOB EACH (Paul, 2026-12-30: "simple and smart", after
+     together.agency and openai.com on a phone). Each runs from a 390 phone to 1440.
+     If something seems to need a sixth, it is one of these five in another colour.
 
-  /* The Home hero only (2026-12-28): one more turn of the same scale. At 1440 it
-     is step 5 x 1.289 = 82.5; on a phone it stays the 44 Paul signed off, and on
-     the narrowest screens it follows the width so "underestimate" always fits. */
-  --step-6:  clamp(2.7557rem, 1.8650rem + 3.6571vw, 5.1562rem);  /* 44.1 → 82.5 */
-  --step-hero: min(var(--step-6), 13vw);
+       small     14 → 16   anything you scan or press: labels, nav, buttons, captions,
+                           names and roles, the footer
+       body      16 → 18   anything you read
+       lead      20 → 26   the line that carries a section: item titles, statements, quotes
+       title     26 → 42   section headlines, one per section
+       display   40 → 76   one per page, plus the $55M
 
-  /* Section headlines. Desktop sets them in step 4; the phone frame sets every
-     one of them in step 3. Rather than a jump at a breakpoint, this one token
-     runs from step 3's phone size to step 4's desktop size. */
-  --step-section: clamp(1.8371rem, 1.3667rem + 1.9300vw, 3.1037rem);  /* 29.4 → 49.7 */
+     Figma's steps map on as: −2, −1 = small · 0 = body · 1, 2 = lead · 3, 4, 5 = title. */
+  --type-small:   clamp(0.8750rem, 0.8286rem + 0.1905vw, 1.0000rem);
+  --type-body:    clamp(1.0000rem, 0.9536rem + 0.1905vw, 1.1250rem);
+  --type-lead:    clamp(1.2500rem, 1.1107rem + 0.5714vw, 1.6250rem);
+  --type-title:   clamp(1.6250rem, 1.2536rem + 1.5238vw, 2.6250rem);
+  /* On the narrowest phones it follows the width, so the longest line still fits. */
+  --type-display: min(clamp(2.5000rem, 1.6643rem + 3.4286vw, 4.7500rem), calc((100vw - 48px) / 8.55));
 
   /* Small cards pinned to their Figma sizes (Paul, 2026-10-22: "break these
      cards out on their own"). The Studio carousel card and the headshot card
      are fixed-width objects, so they keep Figma's 16 / 20.4 rather than riding
      the page scale up to 18 / 23.2 and overflowing their own proportions. */
-  --step-card: 1rem;                 /* 16 / 27.2 */
-  --step-card-title: 1.275rem;       /* 20.4 / 29.7 */
+  --step-card: 1rem;                 /* 16 */
+  --step-card-title: 1.25rem;        /* 20 */
   --radius-card-media: 4px;          /* image inside a small card */
 
-  /* Testimonial quotes: step 0 on a phone, where the card is narrow, up to
-     step 2 at 1440 (~30px, near Bold's 32). */
-  --step-quote: clamp(1rem, 0.6773rem + 1.3238vw, 1.8686rem);  /* 16 → 29.9 */
-
-  /* Leading. Steps 1–5: 0.75 × size + a constant that is itself fluid,
-     12.5px on a phone (exact against the pilot) to 15.3px at 1440 — the
-     original 0.956rem hyperbola, which puts the 64px H1 at ~1.0, as Bold sets
-     theirs. Step 0: 24 → 28.8 (1.5 → 1.6). Steps −1/−2: 1.6 on desktop,
-     tighter on phones (see the media query at the end). */
-  --leading-gap: clamp(0.7813rem, 0.7162rem + 0.2667vw, 0.9563rem);   /* 12.5 → 15.3 */
+  /* Leading. small and body are set lines (20 → 24, 24 → 28.8). lead and title are
+     0.75 × size + a fluid constant, so they tighten as they grow: 1.3 and 1.17 on a
+     phone, 1.29 and 1.08 at 1440. display is set at 1 to 1.04 where it is used. */
+  --leading-small: clamp(1.2500rem, 1.1571rem + 0.3810vw, 1.5000rem);
+  --leading-gap: clamp(0.6875rem, 0.6179rem + 0.2857vw, 0.8750rem);
   --leading-display: calc(0.75em + var(--leading-gap));
-  --leading-body: clamp(1.5rem, 1.3886rem + 0.4571vw, 1.8rem);         /* 24 → 28.8 */
-  --leading-reading: 1.6;
+  --leading-body: clamp(1.5000rem, 1.3886rem + 0.4571vw, 1.8000rem);
 
-  /* Tracking: 0 on reading steps (−2 to 2), −1.5% on display steps (3–5 and the
-     section headline), at every width. It was −0.5% until 2026-12-29, which read
-     loose beside the hero's −2.8%. */
+  /* Tracking: 0 on small, body and lead, −1.5% on title, at every width. It was −0.5% until
+     2026-12-29, which read loose beside the hero's −2.8%. */
   --tracking-strong: 0;
   --tracking-display: -0.015em;
   /* Type this large opens up optically; the hero is drawn in to match. */
@@ -181,8 +163,8 @@
      therefore put 256 between their content — that is the rhythm. */
   /* 2026-10-22: 160 → 128 at 1440 (Paul: "you're in no man's land for a
      little too long" between sections). 128 is Figma's own section padding. */
-  --section-inset: clamp(60px, 1.8286rem + 6.857vw, 128px);     /* 60 on a phone (Primary's own, 2026-12-28; was 56), 128 at 1440 */
-  --section-gap: clamp(40px, 0.456rem + 8.381vw, 128px);    /* heading -> its content: 40 on a phone, 128 at 1440 */
+  --section-inset: clamp(3.0000rem, 1.8857rem + 4.5714vw, 6.0000rem);   /* 48 → 96: a section to the next is 96 on a phone, 192 at 1440 (Paul, 2026-12-30; was 60 → 128) */
+  --section-gap: clamp(2.0000rem, 0.8857rem + 4.5714vw, 5.0000rem);     /* heading -> its content: 32 → 80 */
 
   /* Rhythm. Figma's 64 and 96 are DESKTOP numbers, and held flat they are what
      made the phone layout feel loose: the type compresses 37% between 1440 and
@@ -193,8 +175,8 @@
      component-level padding Figma really does hold constant.
      Reference point: together.agency runs 96 between sections at 375 and 48
      inside them, which is almost exactly where these land. */
-  --rhythm-64: clamp(32px, 0.886rem + 4.571vw, 80px);   /* 32 → 80  */
-  --rhythm-96: clamp(48px, 1.144rem + 7.619vw, 128px);  /* 48 → 128 */
+  --rhythm-64: clamp(1.7500rem, 0.9143rem + 3.4286vw, 4.0000rem);       /* 28 → 64 */
+  --rhythm-96: clamp(2.5000rem, 1.2000rem + 5.3333vw, 6.0000rem);       /* 40 → 96 */
 
   /* ---- Breakpoints ---------------------------------------------------------
      Media queries cannot read custom properties, so these are a convention,
@@ -327,6 +309,9 @@
   --dur-reveal-sm: 0.55s;
   --reveal-stagger-sm: 0.045s;
 
+  /* Button side padding: 20 on a phone, 28 at 1440. */
+  --btn-pad-x: clamp(1.2500rem, 1.0643rem + 0.7619vw, 1.7500rem);
+
   /* ---- Control sizing ------------------------------------------------------ */
   --toggle-dot: 14px;       /* each circle in the theme toggle */
   --toggle-overlap: 4px;    /* how far they sit over one another at rest */
@@ -337,7 +322,7 @@
 
   /* The PW wordmark: 32 on the 390 frame (1863:1542), 40 at 1440. Regular,
      like everything else, since 2026-10-20. */
-  --mark-size: clamp(2rem, 1.8143rem + 0.7619vw, 2.5rem);  /* 32 → 40 */
+  --mark-size: clamp(1.6250rem, 1.4393rem + 0.7619vw, 2.1250rem);  /* 26 → 34 */
 }
 
 .dark-mode {
@@ -375,10 +360,6 @@
   --shadow-lift: none;
 }
 
-/* Phones: small type is set tighter in the 390 frame (14/20, 12/16). */
-@media (max-width: 760px) {
-  :root { --leading-reading: 1.4; }
-}
 
 @media (prefers-reduced-motion: reduce) {
   :root {

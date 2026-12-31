@@ -43,14 +43,14 @@ check('Studio: step 4 on problem + capabilities, step 3 on who + how',
       f"{studio_jsx.count('<SectionHeader')} headers, {studio_jsx.count('level={3}')} at level 3 (who + how; problem and capabilities are step 4)")
 check('Studio: full-panel image is py-64 at ratio 1184/779',
       'ratio="1184 / 779"' in studio_jsx and 'inset="tight"' in studio_jsx)
-check('Studio: bio heading is the section step (step 4 on desktop, step 3 on a phone)',
-      re.search(r'\.studio-bio__heading\s*\{[^}]*--step-section', studio_css, re.S))
+check('Studio: bio heading is the title size',
+      re.search(r'\.studio-bio__heading\s*\{[^}]*--type-title', studio_css, re.S))
 check('Studio: headshot card pinned to Figma (name 20.4, role 16, "Design Principal")',
       re.search(r'\.studio-bio__role\s*\{[^}]*--step-card\)', studio_css, re.S)
       and re.search(r'\.studio-bio__name\s*\{[^}]*--step-card-title', studio_css, re.S)
       and "role: 'Design Principal'" in read('pages/studio-data.js'))
-check('Studio: problem-statement lede is step 1 and 60% (soft)',
-      re.search(r'\.studio-lede\s*\{[^}]*--step-1[^}]*--color-text-soft', studio_css, re.S))
+check('Studio: problem-statement lede is the lead size at 60% (soft)',
+      re.search(r'\.studio-lede\s*\{[^}]*--type-lead[^}]*--color-text-soft', studio_css, re.S))
 check('Studio: client roster uses ClientLineList, not ClientLogoGrid',
       'ClientLineList' in studio_jsx and 'ClientLogoGrid' not in studio_jsx)
 check('Studio: CarouselCard appears in both three-up sections',
@@ -71,8 +71,8 @@ check('MediaPanel: tight inset is half the section inset',
 
 # ---- Engagements · figma-spec-engagements.md --------------------------------
 check('Engagements: why-clients headline is level 3', 'level={3}' in eng_jsx)
-check('Engagements: "Services we offer" is a step-3 headline',
-      re.search(r'\.engagements-page__heading\s*\{[^}]*--step-3', eng_css, re.S))
+check('Engagements: "Services we offer" is the title size',
+      re.search(r'\.engagements-page__heading\s*\{[^}]*--type-title', eng_css, re.S))
 check('Engagements: rail label inset 24',
       re.search(r'\.engagements-page__heading\s*\{[^}]*padding-inline:\s*var\(--space-6\)', eng_css, re.S))
 check('Engagements: the 96 and 64 gap modifiers exist and are used',
@@ -91,8 +91,8 @@ check('Engagements: collage has scroll parallax and honours reduced motion',
       and 'useReducedMotion' in read('components/blocks/FloatingCollage.jsx'))
 
 # ---- Contact · figma-spec-contact.md ----------------------------------------
-check('Every page H1 shares the Home hero type: --step-hero, --tracking-hero, rising line by line (2026-12-28)',
-      all(re.search(r'\.' + c + r'\s*\{[^}]*--step-hero[^}]*--tracking-hero', read(f), re.S)
+check('Every page H1 shares the Home hero type: --type-display, --tracking-hero, rising line by line (2026-12-28)',
+      all(re.search(r'\.' + c + r'\s*\{[^}]*--type-display[^}]*--tracking-hero', read(f), re.S)
           for c, f in (('contact__headline', 'pages/Contact.css'), ('page-hero__headline', 'components/PageHero/PageHero.css'),
                        ('hero__headline', 'components/Hero/Hero.css')))
       and all('<RevealLines as="h1"' in read(f) for f in ('pages/Contact.jsx', 'components/PageHero/PageHero.jsx', 'components/Hero/Hero.jsx')))
@@ -255,22 +255,21 @@ check('News is gone: no route, no nav link, no menu promo',
 check('Footer is rendered once, by App, and by no page',
       read('App.jsx').count('<Footer />') == 1
       and not any('Footer' in read(f'pages/{n}.jsx') for n in ('Home','Studio','Engagements','Contact','Upcoming')))
-check('Step 0 runs 16 (phone) → 18 (desktop), and with one weight step 0 (strong) is just step 0',
-      '--step-0:  clamp(1.0000rem' in tokens and '1.1250rem);' in tokens
-      and re.search(r'--step-0-strong:\s*var\(--step-0\);', tokens))
-
 # ---- type scale -------------------------------------------------------------
 # Every font-size comes from the fluid scale. A literal px size is a size that
 # will not respond to the viewport, which is the whole point of the clamps.
+ALLOWED_SIZES = {f'var(--type-{n})' for n in ('small', 'body', 'lead', 'title', 'display')} | {
+    'var(--mark-size)', 'var(--step-card)', 'var(--step-card-title)'}
 bare_sizes = []
 for f in sorted(SRC.rglob('*.css')):
     body = re.sub(r'/\*.*?\*/', '', f.read_text(encoding='utf-8'), flags=re.S)
     for m in re.finditer(r'font-size:\s*([^;]+);', body):
         v = m.group(1).strip()
-        if 'var(--step' in v or 'var(--mark-size' in v:
+        # Five sizes, plus the wordmark and Studio's two pinned cards.
+        if v.rstrip(' ') in ALLOWED_SIZES:
             continue
         bare_sizes.append(f'{f.name}: {v}')
-check('every font-size comes from the fluid scale',
+check('every font-size is one of the five sizes (or the wordmark / a pinned Studio card)',
       not bare_sizes, '; '.join(sorted(set(bare_sizes))[:3]))
 check('the PW wordmark is fluid, not pinned at its desktop size',
       re.search(r'--mark-size:\s*clamp\(', tokens))
@@ -307,12 +306,16 @@ check('the self-hosted Regular is declared and preloaded',
 check('one weight: no 500/600/700/bold anywhere, and no faux bold',
       not re.search(r'font-weight:\s*(500|600|700|bold)', all_css)
       and 'font-synthesis: none' in read('styles/global.css'))
-check('ratio √1.5 at 390 → 1.289 at 1440: H1 44.1 → 64, body 16 → 18 (Bold Scandinavia desktop)',
-      '--step-5:  clamp(2.7557rem, 2.2935rem + 1.8961vw, 4.0000rem)' in tokens
-      and '--step-3:  clamp(1.8371rem' in tokens)
-check('section headlines run step 3 (phone) → step 4 (desktop)',
-      '--step-section: clamp(1.8371rem' in tokens and 'var(--step-4)' not in read('components/FaqSection/FaqSection.css')
-      and 'var(--step-section)' in read('components/Footer/Footer.css'))
+check('five sizes, phone → desktop: 14→16, 16→18, 20→26, 26→42, 40→76 (2026-12-30)',
+      all(re.search(rf'--type-{n}:\s*(?:min\()?clamp\({lo}rem,[^,]+,\s*{hi}rem\)', tokens) for n, lo, hi in (
+          ('small', '0.8750', '1.0000'), ('body', '1.0000', '1.1250'), ('lead', '1.2500', '1.6250'),
+          ('title', '1.6250', '2.6250'), ('display', '2.5000', '4.7500')))
+      and len(set(re.findall(r'--type-(\w+):', tokens))) == 5)
+check('no old --step-N or --leading-reading token is left in use',
+      not re.search(r'var\(--(?:step-(?:\d|m\d|hero|section|stat)|leading-reading)', all_css))
+check('buttons hug their labels on every screen: no full-width .btn-primary',
+      '--btn-pad-x' in read('styles/controls.css')
+      and not re.search(r'\.hero[\w-]*(?:btns|buttons|actions)[^{]*\{[^}]*flex-direction:\s*column', read('components/Hero/Hero.css')))
 check('display steps carry −1.5% tracking, reading steps none',
       '--tracking-display: -0.015em' in tokens and '--tracking-strong: 0' in tokens)
 check('2026-10-22 colours: page #F9F9F9 / #0F0F0F, container #FFFFFF / #1C1C1C, body copy 60%',

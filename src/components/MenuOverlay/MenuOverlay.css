@@ -43,7 +43,7 @@
 }
 
 /* Matches the real navbar's height so the content below clears it. */
-.menu-overlay__navbar-spacer { height: 96px; flex-shrink: 0; }
+.menu-overlay__navbar-spacer { height: 80px; flex-shrink: 0; }
 
 .menu-overlay__row {
   display: flex;
@@ -76,7 +76,7 @@
 .menu-overlay__link {
   font-family: var(--font-display);
   font-weight: var(--weight-regular);
-  font-size: var(--step-4);
+  font-size: var(--type-title);
   line-height: var(--leading-display);
   color: var(--color-text);
   text-decoration: none;
@@ -131,6 +131,8 @@
 }
 
 @media (max-width: 600px) {
+  .menu-overlay__link { font-size: var(--type-display); line-height: 1.1; }   /* the menu is the page here */
+  .menu-overlay__nav { gap: var(--space-3); }
   .menu-overlay__row { flex-direction: column; gap: var(--space-12); }
   .menu-overlay .featured-article { flex: none; width: 100%; }
 }

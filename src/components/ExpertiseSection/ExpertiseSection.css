@@ -35,8 +35,8 @@
 .expertise-kicker {
   margin: 0;
   font-family: var(--font-body);
-  font-size: var(--step-0);
-  line-height: var(--leading-body);
+  font-size: var(--type-small);
+  line-height: var(--leading-small);
   color: var(--color-text);
 }
 
@@ -44,7 +44,7 @@
   margin: 0;
   font-family: var(--font-display);
   font-weight: var(--weight-regular);
-  font-size: var(--step-section);
+  font-size: var(--type-title);
   letter-spacing: var(--tracking-display);
   line-height: var(--leading-display);
   color: var(--color-text);
@@ -55,7 +55,7 @@
 .expertise-body {
   margin: 0;
   font-family: var(--font-body);
-  font-size: var(--step-0);
+  font-size: var(--type-body);
   line-height: var(--leading-body);
   color: var(--color-text-muted);
 }
@@ -74,7 +74,7 @@
   margin: 0;
   font-family: var(--font-body);
   font-weight: 400;                      /* Helvetica Neue Regular */
-  font-size: var(--step-1);              /* Figma: step 1 */
+  font-size: var(--type-lead);              /* Figma: step 1 */
   line-height: var(--leading-display);
   letter-spacing: 0;
   color: var(--color-text);
@@ -84,7 +84,7 @@
 .expertise-card__body {
   margin: 0;
   font-family: var(--font-body);
-  font-size: var(--step-0);
+  font-size: var(--type-body);
   line-height: var(--leading-body);
   color: var(--color-text-muted);
 }
@@ -100,6 +100,7 @@
 @media (max-width: 760px) {
   /* Stacked, the three read as one list: natural heights, close together. */
   .expertise-grid { grid-template-columns: 1fr; gap: var(--space-3); }
-  .expertise-header { grid-column: auto; grid-row: auto; margin-bottom: var(--space-8); }
+  .expertise-header { grid-column: auto; grid-row: auto; margin-bottom: var(--space-5); gap: var(--space-4); }
+  .expertise-header__stack { gap: var(--space-2); }
   .expertise-card { grid-row: auto; }
 }

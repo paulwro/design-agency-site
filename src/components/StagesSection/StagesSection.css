@@ -19,18 +19,18 @@
 .stages__intro {
   display: flex;
   flex-direction: column;
-  gap: var(--space-5);
+  gap: var(--space-4);
 }
 
 .stages__title {
-  font-size: var(--step-section);
+  font-size: var(--type-title);
   letter-spacing: var(--tracking-display);
   color: var(--color-text);
 }
 
 .stages__lede {
   margin: 0;
-  font-size: var(--step-1);
+  font-size: var(--type-lead);
   line-height: var(--leading-display);
   color: var(--color-text);
   text-wrap: pretty;
@@ -46,7 +46,7 @@
 
 .outcome { border-top: 1px solid var(--color-rule); }
 
-.outcome__heading { font-size: var(--step-0); line-height: var(--leading-body); }
+.outcome__heading { font-size: var(--type-body); line-height: var(--leading-body); }
 
 .outcome__toggle {
   display: flex;
@@ -55,7 +55,7 @@
   gap: var(--space-6);
   width: 100%;
   /* The FAQ's own row, 1px up for the same optical reason. */
-  padding: calc(var(--space-8) - 1px) 0 calc(var(--space-8) + 1px);
+  padding: calc(var(--space-6) - 1px) 0 calc(var(--space-6) + 1px);
   border: 0;
   background: none;
   color: var(--color-text);
@@ -83,7 +83,7 @@
   padding: 0 var(--space-10) var(--space-6) 0;
 }
 .outcome__service,
-.outcome__body { margin: 0; font-size: var(--step-0); line-height: var(--leading-body); }
+.outcome__body { margin: 0; font-size: var(--type-body); line-height: var(--leading-body); }
 .outcome__service { color: var(--color-text); }
 .outcome__body { color: var(--color-text-muted); }
 
@@ -93,7 +93,7 @@
 }
 
 @media (max-width: 760px) {
-  .stages__offer { gap: var(--space-10); }
-  .outcome__toggle { padding: calc(var(--space-5) - 1px) 0 calc(var(--space-5) + 1px); }
+  .stages__offer { gap: var(--space-6); }
+  .outcome__toggle { padding: 15px 0 17px; }
   .outcome__panel { padding-right: var(--space-6); }
 }

@@ -23,8 +23,8 @@
 .work-teaser-kicker {
   margin: 0;
   font-family: var(--font-body);
-  font-size: var(--step-0);
-  line-height: var(--leading-body);
+  font-size: var(--type-small);
+  line-height: var(--leading-small);
   color: var(--color-text);
 }
 
@@ -33,7 +33,7 @@
   max-width: 960px;
   font-family: var(--font-display);
   font-weight: var(--weight-regular);
-  font-size: var(--step-section);
+  font-size: var(--type-title);
   letter-spacing: var(--tracking-display);
   line-height: var(--leading-display);
   color: var(--color-text);
@@ -200,4 +200,9 @@
     scroll-snap-align: center;
     overflow: hidden;
   }
+}
+
+/* Phones: label 8 headline, as every section that has a label. */
+@media (max-width: 760px) {
+  .work-teaser-kicker-headline { gap: var(--space-2); }
 }

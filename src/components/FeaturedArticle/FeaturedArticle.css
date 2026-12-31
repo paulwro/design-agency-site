@@ -119,8 +119,8 @@
 
 .featured-article__kicker {
   font-family: var(--font-body);
-  font-size: var(--step-0);
-  line-height: var(--leading-body);
+  font-size: var(--type-small);
+  line-height: var(--leading-small);
   color: var(--color-text-muted);
 }
 
@@ -128,8 +128,8 @@
   margin: 0;
   padding-left: 28px;
   font-family: var(--font-body);
-  font-size: var(--step-0);
-  line-height: var(--leading-body);
+  font-size: var(--type-small);
+  line-height: var(--leading-small);
   color: var(--color-text);
 }
 

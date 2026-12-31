@@ -26,8 +26,8 @@
   margin: 0;
   text-align: center;                /* Paul, 2026-10-22: centred over the panel */
   font-family: var(--font-body);
-  font-size: var(--step-0);
-  line-height: var(--leading-body);
+  font-size: var(--type-small);
+  line-height: var(--leading-small);
   color: var(--color-text);
 }
 
