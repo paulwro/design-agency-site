@@ -1,14 +1,8 @@
 import { useLayoutEffect, useRef, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import Collapse from '../blocks/Collapse';
 import Reveal, { RevealGroup, RevealItem } from '../blocks/Reveal';
 import { brandTeamIntro, outcomes } from './outcomes-data';
 import './StagesSection.css';
-
-/* The FAQ's panel timing: height is the movement, the copy fades faster. */
-const PANEL = {
-  height: { duration: 0.5, ease: [0.19, 1, 0.22, 1] },
-  opacity: { duration: 0.3, ease: [0.445, 0.05, 0.55, 0.95] },
-};
 
 function Outcome({ item, open, onToggle }) {
   return (
@@ -27,22 +21,12 @@ function Outcome({ item, open, onToggle }) {
         </button>
       </h3>
       <div id={`outcome-${item.id}-panel`} role="region" aria-labelledby={`outcome-${item.id}`}>
-        <AnimatePresence initial={false}>
-          {open && (
-            <motion.div
-              className="outcome__clip"
-              initial={{ height: 0, opacity: 0 }}
-              animate={{ height: 'auto', opacity: 1 }}
-              exit={{ height: 0, opacity: 0 }}
-              transition={PANEL}
-            >
-              <div className="outcome__panel">
-                <p className="outcome__service">{item.service}</p>
-                <p className="outcome__body">{item.body}</p>
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
+        <Collapse open={open}>
+          <div className="outcome__panel">
+            <p className="outcome__service">{item.service}</p>
+            <p className="outcome__body">{item.body}</p>
+          </div>
+        </Collapse>
       </div>
     </>
   );

@@ -26,6 +26,15 @@ homepage under the wrong URL.
 
 Requires Node ^20.19 or >=22.12 (Vite 8).
 
+## What agents and crawlers read
+
+`npm run build` renders every page once and writes its full text into that page's
+`index.html` (`scripts/prerender.mjs`), because most AI crawlers do not run JavaScript.
+It is the real page, so there is no second copy to maintain. Two rules: anything that
+opens and closes uses `blocks/Collapse`, which keeps its text in the page while closed;
+and placeholder copy is held back with `import.meta.env.SSR` (the menu card, and the Work
+entries until `WORK_IS_PLACEHOLDER` in `pages/work-data.js` is set to false).
+
 ## The design system
 
 Everything visual comes from `src/styles/tokens.css`. Read that file before

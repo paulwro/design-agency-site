@@ -3,7 +3,7 @@ import PageHero from '../components/PageHero/PageHero';
 import FaqSection from '../components/FaqSection/FaqSection';
 import Reveal from '../components/blocks/Reveal';
 import WorkEntry from '../components/work/WorkEntry';
-import { workEntries } from './work-data';
+import { WORK_IS_PLACEHOLDER, workEntries } from './work-data';
 import { workFaqs } from '../components/FaqSection/work-faq-data';
 import '../components/work/work.css';
 
@@ -22,7 +22,7 @@ const PAGE_SIZE = 6;
 
 export default function Work() {
   const [count, setCount] = useState(PAGE_SIZE);
-  const shown = workEntries.slice(0, count);
+  const shown = import.meta.env.SSR && WORK_IS_PLACEHOLDER ? [] : workEntries.slice(0, count);
 
   return (
     <>
@@ -36,7 +36,7 @@ export default function Work() {
         <WorkEntry key={entry.id} entry={entry} />
       ))}
 
-      {count < workEntries.length && (
+      {!import.meta.env.SSR && count < workEntries.length && (
         <Reveal className="work-load-more">
           <span className="work-load-more__rule" aria-hidden="true" />
           <button

@@ -87,22 +87,15 @@
       ]
     }
     </script>
+    <!-- The build writes each page's full text into #root (scripts/prerender.mjs) for agents
+         and crawlers that don't run JavaScript. Browsers that do never paint it: React
+         replaces it with the live page. -->
+    <script>document.documentElement.classList.add("js")</script>
+    <style>.js #prerendered { display: none }</style>
   </head>
   <body>
     <script>try{if(localStorage.getItem("pw-theme")!=="light")document.body.classList.add("dark-mode")}catch(e){document.body.classList.add("dark-mode")}</script>
     <div id="root"></div>
-    <noscript>
-      <main>
-        <h1>Make your business impossible to underestimate</h1>
-        <p>Paul Wronski is an independent creative director running an agency of one: brand identity, websites, marketing systems, and AI-enabled creative for companies from startup to enterprise.</p>
-        <h2>Engagements</h2>
-        <ul>
-          <li>Brand Team: four weeks of positioning, messaging, visual identity and hands-on design. $50,000.</li>
-          <li>Integrated Partnership: ongoing creative leadership and hands-on design integrated with your team. Scope and investment are set individually.</li>
-        </ul>
-        <p><a href="https://paulwro.com/contact">Start a project</a> · Ridgefield, CT · hello@paulwro.com</p>
-      </main>
-    </noscript>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

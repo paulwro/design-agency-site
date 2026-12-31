@@ -7,7 +7,7 @@ import './Hero.css';
 
 const HEADLINE = 'Make your business\nimpossible to underestimate';
 const LEDE =
-  'Close the perception gap that’s holding your business back, with executive-level creative expertise that’s supercharged by AI.';
+  'An agency of one for brand identity, websites and marketing, working with B2B technology, health and fintech companies.';
 
 const SPRING = { stiffness: 110, damping: 26, mass: 0.6 };   /* as ScrollMotion.jsx */
 

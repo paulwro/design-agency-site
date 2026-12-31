@@ -74,7 +74,8 @@ export default function MenuOverlay({ open, onClose }) {
             ))}
           </nav>
 
-          <FeaturedArticle href="/insight/featured" />
+          {/* Placeholder copy: kept out of the prerendered page until there is a piece. */}
+          {!import.meta.env.SSR && <FeaturedArticle href="/insight/featured" />}
         </div>
 
         <div className="menu-overlay__footer">

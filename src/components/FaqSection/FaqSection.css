@@ -126,10 +126,10 @@
 
 .faq-question__icon.is-open { transform: rotate(180deg); }
 
-.faq-answer-wrap {
-  overflow: hidden;
-  margin-top: calc(var(--space-4) * -1);         /* answer sits 16 under the question, not 32 */
-}
+/* Open, the answer sits 16 under the question, not 32. The closed panel is still in
+   the page, so the margin arrives with it, on the panel's own timing. */
+.faq-answer-wrap { transition: margin-top var(--dur-quick) var(--ease-out-expo); }
+.faq-answer-wrap.is-open { margin-top: calc(var(--space-4) * -1); }
 
 .faq-answer {
   margin: 0;
@@ -151,5 +151,5 @@
   .faq { row-gap: var(--space-10); }
   .faq-question { padding: calc(var(--space-5) - 1px) 0 calc(var(--space-5) + 1px); }
   .faq-answer { padding: 0 0 var(--space-5); }
-  .faq-answer-wrap { margin-top: calc(var(--space-2) * -1); }
+  .faq-answer-wrap.is-open { margin-top: calc(var(--space-2) * -1); }
 }

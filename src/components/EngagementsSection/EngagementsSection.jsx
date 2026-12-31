@@ -9,7 +9,7 @@ import './EngagementsSection.css';
 const HEADLINE = 'Two ways to put\nexperience to work';
 
 const BODY =
-  'We are an independent creative studio helping ambitious companies, from startups to enterprise, clarify who they are, sharpen how they show up, and turn that clarity into brand, web, marketing, and AI-enabled creative that drives growth.';
+  'Bring your people, partners and technology together around your most important priorities. Build the momentum to move them forward.';
 
 /**
  * The two offers have no box at rest. On hover one panel in the text colour

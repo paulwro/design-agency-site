@@ -4,7 +4,7 @@ import './AmbitionSection.css';
 
 const HEADLINE = 'Turn ambition into action';
 const BODY =
-  'Bring your people, partners and technology together around your most important priorities. Build the momentum to move them forward.';
+  'We are an independent creative studio helping ambitious companies, from startups to enterprise, clarify who they are, sharpen how they show up, and turn that clarity into brand, web, marketing, and AI-enabled creative that drives growth.';
 
 /**
  * AmbitionSection (2026-12-28) — the thought that follows the orbit. Its proof,

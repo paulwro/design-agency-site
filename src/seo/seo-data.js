@@ -24,9 +24,9 @@
  *
  * ROUTING
  *   The site uses real paths (/studio). vercel.json serves index.html for them
- *   and scripts/prerender-meta.mjs writes a per-route copy with this file's
- *   title, description and canonical already in the HTML, so crawlers that do
- *   not run JavaScript still see them. PATH_ROUTING turns canonical and og:url
+ *   and scripts/prerender.mjs writes a per-route copy with this file's
+ *   title, description and canonical, and the page's full text, already in the
+ *   HTML, so crawlers that do not run JavaScript still see them. PATH_ROUTING turns canonical and og:url
  *   on for every page.
  */
 import { contactFaqs } from '../components/FaqSection/contact-faq-data';

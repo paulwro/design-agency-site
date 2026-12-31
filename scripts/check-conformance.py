@@ -338,6 +338,10 @@ order = ['<Hero', '<AmbitionSection', '<StagesSection', '<WorkTeaser', '<Engagem
          '<ExpertiseSection', '<FaqSection', '<TestimonialSlider']
 check('Home: sections in the order of the Dec 2026 handoff',
       all(o in home for o in order) and [home.index(o) for o in order] == sorted(home.index(o) for o in order))
+check('Every page ships its full text: prerender step in the build, closed answers kept in the page',
+      'node scripts/prerender.mjs' in (SRC.parent / 'package.json').read_text(encoding='utf-8')
+      and all('<Collapse' in read(f) and 'AnimatePresence' not in read(f) for f in (
+          'components/FaqSection/FaqSection.jsx', 'components/StagesSection/StagesSection.jsx')))
 check('Opening quote marks hang outside the text everywhere a client is quoted',
       all('quote-mark' in read(f) for f in (
           'components/StatQuote/StatQuote.jsx', 'components/TestimonialSlider/TestimonialSlider.jsx',

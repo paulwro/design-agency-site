@@ -1,14 +1,16 @@
 /**
  * After `vite build`: write dist/<route>/index.html for every page, with that
  * page's own <title>, description, canonical, Open Graph / Twitter tags,
- * page-level structured data and a plain-text <noscript> summary already in the
- * HTML. Crawlers that never run JavaScript then see the right page, not just
- * the home page. The React app takes over in the browser exactly as before.
+ * page-level structured data and its full text already in the HTML. Crawlers and
+ * agents that never run JavaScript then read the whole page, closed answers
+ * included. The React app takes over in the browser exactly as before.
  *
- * Source of truth is src/seo/seo-data.js — this script only reads it.
+ * The text is the real page: the app rendered once per route in its reduced-motion
+ * form, which is plain finished markup (dist-server/, from src/entry-server.jsx).
+ * Nothing here is a second copy to keep up to date.
  */
 import { register } from 'node:module';
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, rmSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
@@ -38,7 +40,30 @@ const { ROUTE_SEO, SITE } = await import(pathToFileURL(join(root, 'src/seo/seo-d
 const template = readFileSync(join(root, 'dist/index.html'), 'utf8');
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 const PAGES = ['home', 'work', 'studio', 'engagements', 'contact'];
-const LINKS = PAGES.map((k) => `<a href="${ROUTE_SEO[k].path}">${esc(ROUTE_SEO[k].title.split(' / ')[0])}</a>`).join(' · ');
+
+// The few browser things the app asks for while rendering: its address, and
+// "reduced motion, please", which is what makes every component render finished.
+const at = { pathname: '/', search: '', hash: '' };
+globalThis.window = {
+  location: at,
+  history: { replaceState() {}, pushState() {} },
+  matchMedia: (q) => ({ matches: q.includes('reduced-motion'), addEventListener() {}, addListener() {} }),
+  addEventListener() {},
+};
+globalThis.document = { documentElement: {} };
+globalThis.getComputedStyle = () => ({ getPropertyValue: () => '0' });
+process.env.NODE_ENV = 'production';
+const { render } = await import(pathToFileURL(join(root, 'dist-server/entry-server.js')).href);
+
+/** A page's markup without what only matters on screen (inline styles, logo masks). */
+function pageHtml(path) {
+  at.pathname = path;
+  return render()
+    .replace(/ style="[^"]*"/g, '')
+    // Paul's rule (2026-10-14): this client is named on screen, never in the page's
+    // code. Same wording as its logo's alt text.
+    .replace(/\bWEX\b/g, 'Global commerce platform');
+}
 
 function setTag(html, re, tag) {
   if (!re.test(html)) throw new Error(`template is missing ${re}`);
@@ -65,17 +90,12 @@ for (const key of PAGES) {
     const ld = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c');
     html = html.replace('</head>', `<script type="application/ld+json" data-seo="page">${ld}</script>\n  </head>`);
   }
-  // Home keeps the richer summary already in index.html; other pages get their own.
-  if (key !== 'home') {
-    const h1 = esc((seo.ogTitle || seo.title.split(' / ')[0]));
-    html = html.replace(
-      /<noscript>[\s\S]*?<\/noscript>/,
-      `<noscript><main><h1>${h1}</h1><p>${esc(seo.description)}</p><nav>${LINKS}</nav></main></noscript>`,
-    );
-  }
+  // A function, not a string: "$55M" would otherwise be read as a pattern.
+  html = setTag(html, /<div id="root"><\/div>/, () => `<div id="root"><div id="prerendered">${pageHtml(seo.path)}</div></div>`);
   const out = join(root, 'dist', seo.path === '/' ? 'index.html' : `${seo.path.slice(1)}/index.html`);
   mkdirSync(dirname(out), { recursive: true });
   writeFileSync(out, html);
   count++;
 }
-console.log(`prerender-meta: wrote ${count} pages`);
+rmSync(join(root, 'dist-server'), { recursive: true, force: true });
+console.log(`prerender: wrote ${count} pages`);

@@ -52,6 +52,10 @@ const everWonder = {
   logo: { src: everWonderLogo, alt: 'Ever Wonder', width: 38, height: 80 },
 };
 
+/* Flip to false once the entries below are real projects. While it is true they show
+   on the page as always, but stay out of the prerendered HTML that agents read. */
+export const WORK_IS_PLACEHOLDER = true;
+
 export const workEntries = [
   { id: 'artifact-1', type: 'artifact', ...piece() },
   { id: 'duo-1', type: 'artifact-duo', items: [piece(), piece()] },

@@ -76,8 +76,6 @@
 }
 .outcome__chevron.is-open { transform: rotate(180deg); }
 
-.outcome__clip { overflow: hidden; }
-
 .outcome__panel {
   display: flex;
   flex-direction: column;

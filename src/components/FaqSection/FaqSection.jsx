@@ -1,22 +1,12 @@
 import { useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { RevealGroup, RevealItem } from '../blocks/Reveal';
+import Collapse from '../blocks/Collapse';
 import RevealLines from '../blocks/RevealLines';
 import useGlidePanel, { isHover } from '../blocks/useGlidePanel';
 import { faqs } from './faq-data';
 import dropdownIcon from '../../assets/faq/dropdown-icon.svg';
 import './FaqSection.css';
-
-const EASE_OUT_EXPO = [0.19, 1, 0.22, 1];
-const EASE_IN_OUT_SINE = [0.445, 0.05, 0.55, 0.95];
-
-/* The panel's height is the movement and gets the quick tier; the copy fades
-   over a shorter window so it is legible before the panel stops growing. At a
-   shared 0.3s the answer appeared to be pushed into view by the panel edge. */
-const PANEL_TRANSITION = {
-  height: { duration: 0.5, ease: EASE_OUT_EXPO },
-  opacity: { duration: 0.3, ease: EASE_IN_OUT_SINE },
-};
 
 /**
  * FaqSection — headline on the left, questions on the right; stacked at 900.
@@ -85,25 +75,9 @@ export default function FaqSection({ items = faqs, title = 'Frequently asked que
                   }}
                 />
               </button>
-              <AnimatePresence initial={false}>
-                {isOpen && (
-                  <motion.div
-                    className="faq-answer-wrap"
-                    initial={{ height: 0, opacity: 0 }}
-                    animate={{ height: 'auto', opacity: 1 }}
-                    exit={{ height: 0, opacity: 0 }}
-                    transition={PANEL_TRANSITION}
-                  >
-                    <motion.p
-                      className="faq-answer"
-                      initial={{ y: -8 }}
-                      animate={{ y: 0, transition: { duration: 0.5, ease: EASE_OUT_EXPO } }}
-                    >
-                      {answer}
-                    </motion.p>
-                  </motion.div>
-                )}
-              </AnimatePresence>
+              <Collapse className="faq-answer-wrap" open={isOpen}>
+                <p className="faq-answer">{answer}</p>
+              </Collapse>
             </RevealItem>
           );
         })}
