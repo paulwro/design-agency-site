@@ -25,10 +25,7 @@ export default function EngagementsSection() {
     <section className="engagements">
       <div className="engagements-header">
         <div className="engagements-heading">
-          <div className="engagements-heading__stack">
-            <Reveal as="p" className="engagements-kicker">An agency of one</Reveal>
-            <RevealLines className="engagements-headline" text={HEADLINE} />
-          </div>
+          <RevealLines className="engagements-headline" text={HEADLINE} />
           <Reveal as="p" className="engagements-body">{BODY}</Reveal>
         </div>
       </div>

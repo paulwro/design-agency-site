@@ -26,7 +26,9 @@
   --color-text: #0F0F0F;
   /* Body copy is 60% (Paul, 2026-10-22: tried 80%, back to 60%), set globally. */
   --color-text-soft: rgba(0, 0, 0, 0.6);
-  --color-text-muted: rgba(0, 0, 0, 0.6);      /* Figma "Muted Text" */
+  --color-text-muted: rgba(0, 0, 0, 0.6);      /* Figma "Muted Text": everything that supports a headline or a name */
+  /* The same grey on a coloured card, a little stronger so it stays readable there. */
+  --color-muted-on-colour: color-mix(in srgb, currentColor 72%, transparent);
   /* Sibling dimming (the menu overlay's other links while one is hovered).
      Its own token so the fade never moves when body copy does — at 80% body
      copy the menu barely dimmed at all. */
@@ -109,16 +111,16 @@
                            names and roles, the footer
        body      16 → 18   anything you read
        lead      20 → 26   the line that carries a section: item titles, statements, quotes
-       title     26 → 42   section headlines, one per section
-       display   40 → 76   one per page, plus the $55M
+       title     28 → 52   section headlines, one per section
+       display   40 → 96   one per page, plus the $55M (Primary.studio runs 52 → 110)
 
      Figma's steps map on as: −2, −1 = small · 0 = body · 1, 2 = lead · 3, 4, 5 = title. */
   --type-small:   clamp(0.8750rem, 0.8286rem + 0.1905vw, 1.0000rem);
   --type-body:    clamp(1.0000rem, 0.9536rem + 0.1905vw, 1.1250rem);
   --type-lead:    clamp(1.2500rem, 1.1107rem + 0.5714vw, 1.6250rem);
-  --type-title:   clamp(1.6250rem, 1.2536rem + 1.5238vw, 2.6250rem);
+  --type-title:   clamp(1.7500rem, 1.1929rem + 2.2857vw, 3.2500rem);
   /* On the narrowest phones it follows the width, so the longest line still fits. */
-  --type-display: min(clamp(2.5000rem, 1.6643rem + 3.4286vw, 4.7500rem), calc((100vw - 48px) / 8.55));
+  --type-display: min(clamp(2.5000rem, 1.2000rem + 5.3333vw, 6.0000rem), calc((100vw - 48px) / 8.55));
 
   /* Small cards pinned to their Figma sizes (Paul, 2026-10-22: "break these
      cards out on their own"). The Studio carousel card and the headshot card
@@ -134,6 +136,7 @@
   --leading-small: clamp(1.2500rem, 1.1571rem + 0.3810vw, 1.5000rem);
   --leading-gap: clamp(0.6875rem, 0.6179rem + 0.2857vw, 0.8750rem);
   --leading-display: calc(0.75em + var(--leading-gap));
+  --leading-title: calc(1.02em + 4px);       /* 28 → 32.6 on a phone, 52 → 57 at 1440 */
   --leading-body: clamp(1.5000rem, 1.3886rem + 0.4571vw, 1.8000rem);
 
   /* Tracking: 0 on small, body and lead, −1.5% on title, at every width. It was −0.5% until
@@ -157,26 +160,20 @@
   --space-24: 96px;
   --space-32: 128px;
 
-  /* Figma draws 128 flat. Rendered at real font sizes that reads tight, so the
-     rhythm is fluid and tops out higher — one number to dial for the whole site. */
-  /* Figma: every section is py-128, both sides. Two stacked sections
-     therefore put 256 between their content — that is the rhythm. */
-  /* 2026-10-22: 160 → 128 at 1440 (Paul: "you're in no man's land for a
-     little too long" between sections). 128 is Figma's own section padding. */
-  --section-inset: clamp(3.0000rem, 1.8857rem + 4.5714vw, 6.0000rem);   /* 48 → 96: a section to the next is 96 on a phone, 192 at 1440 (Paul, 2026-12-30; was 60 → 128) */
-  --section-gap: clamp(2.0000rem, 0.8857rem + 4.5714vw, 5.0000rem);     /* heading -> its content: 32 → 80 */
+  /* RHYTHM: three distances, every section, every page (Paul, 2026-12-31: "spacing
+     seems irregular"; measured against Primary.studio, which holds about 60 between
+     sections on a phone and 160 on a laptop). Nothing on a page is spaced by hand.
 
-  /* Rhythm. Figma's 64 and 96 are DESKTOP numbers, and held flat they are what
-     made the phone layout feel loose: the type compresses 37% between 1440 and
-     390 while the air around it did not, so every section drifted apart as the
-     screen got smaller. These interpolate on the same 390→1440 track as the
-     scale, halving by the time they reach a phone. Use them wherever 64 or 96
-     is section-scale rhythm; --space-16 / --space-24 stay for the fixed
-     component-level padding Figma really does hold constant.
-     Reference point: together.agency runs 96 between sections at 375 and 48
-     inside them, which is almost exactly where these land. */
+       --section-inset   half the space between two sections: 32 → 80, so 64 → 160
+       --section-gap     a headline (with its paragraph) to what it introduces: 32 → 64
+       --heading-gap     a headline to its own paragraph: 16 → 24 */
+  --section-inset: clamp(2.0000rem, 0.8857rem + 4.5714vw, 5.0000rem);
+  --section-gap: clamp(2.0000rem, 1.2571rem + 3.0476vw, 4.0000rem);
+  --heading-gap: clamp(1.0000rem, 0.8143rem + 0.7619vw, 1.5000rem);
+
+  /* Inside a section: between columns, and between stacked pieces in one column. */
   --rhythm-64: clamp(1.7500rem, 0.9143rem + 3.4286vw, 4.0000rem);       /* 28 → 64 */
-  --rhythm-96: clamp(2.5000rem, 1.2000rem + 5.3333vw, 6.0000rem);       /* 40 → 96 */
+  --rhythm-96: clamp(2.5000rem, 1.2000rem + 5.3333vw, 6.0000rem);       /* 40 → 96: column gaps only */
 
   /* ---- Breakpoints ---------------------------------------------------------
      Media queries cannot read custom properties, so these are a convention,

@@ -1,3 +1,4 @@
+import { ScrollSettle } from '../blocks/ScrollMotion';
 import { RevealGroup, RevealItem } from '../blocks/Reveal';
 import { clientLogos } from './client-logos-data';
 import './ClientLogoGrid.css';
@@ -27,7 +28,7 @@ export default function ClientLogoGrid({
         {label && (
           <RevealItem as="p" className="logo-section__label">{label}</RevealItem>
         )}
-        <div className="logo-grid">
+        <ScrollSettle className="logo-grid">
           {logos.map((logo, i) => (
             <RevealItem className="logo-cell" key={`${logo.name}-${i}`}>
               {/* Masked rather than <img> so the mark takes --color-text and
@@ -43,7 +44,7 @@ export default function ClientLogoGrid({
               />
             </RevealItem>
           ))}
-        </div>
+        </ScrollSettle>
       </RevealGroup>
     </section>
   );

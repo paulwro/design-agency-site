@@ -9,7 +9,7 @@
 .expertise-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--rhythm-64) var(--space-8);  /* Figma 64 row / 32 column */
+  gap: var(--section-gap) var(--space-8);
 }
 
 /* Figma 1015:966 puts an Empty Spacer in column 3 of row 1. Rather than render
@@ -22,22 +22,7 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: var(--space-8);                   /* 32 */
-}
-
-.expertise-header__stack {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-4);                   /* 16 */
-  width: 100%;
-}
-
-.expertise-kicker {
-  margin: 0;
-  font-family: var(--font-body);
-  font-size: var(--type-small);
-  line-height: var(--leading-small);
-  color: var(--color-text);
+  gap: var(--heading-gap);
 }
 
 .expertise-headline {
@@ -46,7 +31,7 @@
   font-weight: var(--weight-regular);
   font-size: var(--type-title);
   letter-spacing: var(--tracking-display);
-  line-height: var(--leading-display);
+  line-height: var(--leading-title);
   color: var(--color-text);
   text-wrap: balance;
 }
@@ -54,6 +39,7 @@
 /* Figma: opacity 50 */
 .expertise-body {
   margin: 0;
+  text-wrap: balance;
   font-family: var(--font-body);
   font-size: var(--type-body);
   line-height: var(--leading-body);
@@ -100,7 +86,6 @@
 @media (max-width: 760px) {
   /* Stacked, the three read as one list: natural heights, close together. */
   .expertise-grid { grid-template-columns: 1fr; gap: var(--space-3); }
-  .expertise-header { grid-column: auto; grid-row: auto; margin-bottom: var(--space-5); gap: var(--space-4); }
-  .expertise-header__stack { gap: var(--space-2); }
+  .expertise-header { grid-column: auto; grid-row: auto; margin-bottom: calc(var(--section-gap) - var(--space-3)); }
   .expertise-card { grid-row: auto; }
 }

@@ -2,6 +2,7 @@ import TitleBody from '../blocks/TitleBody';
 import RuledList from '../blocks/RuledList';
 import PillLink from '../blocks/PillLink';
 import PriceCta from './PriceCta';
+import { Parallax, ScrollSettle } from '../blocks/ScrollMotion';
 import './ServiceCard.css';
 
 /**
@@ -22,7 +23,7 @@ export default function ServiceCard({
     typeof it === 'string' ? it : <TitleBody title={it.title} body={it.body} emphasis="strong" />,
   );
   return (
-    <article className="service-card" id={id}>
+    <ScrollSettle as="article" from={0.985} className="service-card" id={id}>
       <div className="service-card__body">
         <h3 className="service-card__title">{title}</h3>
         {lede && <p className="service-card__lede">{lede}</p>}
@@ -33,7 +34,9 @@ export default function ServiceCard({
       <div className="service-card__aside">
         <figure className="service-card__media">
           {media?.src ? (
-            <img className="service-card__img" src={media.src} alt={media.alt || ''} loading="lazy" />
+            <Parallax>
+              <img className="service-card__img" src={media.src} alt={media.alt || ''} loading="lazy" />
+            </Parallax>
           ) : null}
         </figure>
         {clients.length > 0 && (
@@ -57,6 +60,6 @@ export default function ServiceCard({
           </ol>
         </div>
       )}
-    </article>
+    </ScrollSettle>
   );
 }

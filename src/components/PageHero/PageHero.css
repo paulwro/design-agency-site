@@ -1,7 +1,8 @@
 /* PageHero — Figma 1378:1452 (Studio) / 1388:1468 (Engagements) */
 
+/* The Home hero's own distances, above and below (Hero.css). */
 .page-hero {
-  padding-block: var(--section-inset);
+  padding-block: clamp(var(--space-8), 6vh, var(--rhythm-64)) clamp(var(--space-8), 5vh, var(--space-16));
 }
 
 /* Work page hero sits on the 32px page margin rather than the 80px one. */

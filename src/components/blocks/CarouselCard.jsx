@@ -1,3 +1,4 @@
+import { Parallax, ScrollSettle } from './ScrollMotion';
 import './blocks.css';
 
 /**
@@ -15,9 +16,13 @@ import './blocks.css';
  */
 export default function CarouselCard({ image, alt = '', note }) {
   return (
-    <figure className="carousel-card">
+    <ScrollSettle as="figure" className="carousel-card">
       <div className="carousel-card__media">
-        {image ? <img className="carousel-card__img" src={image} alt={alt} loading="lazy" /> : null}
+        {image ? (
+          <Parallax>
+            <img className="carousel-card__img" src={image} alt={alt} loading="lazy" />
+          </Parallax>
+        ) : null}
       </div>
       {note && (
         <figcaption className="carousel-card__note">
@@ -25,6 +30,6 @@ export default function CarouselCard({ image, alt = '', note }) {
           <span className="carousel-card__note-text">{note}</span>
         </figcaption>
       )}
-    </figure>
+    </ScrollSettle>
   );
 }

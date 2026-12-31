@@ -74,8 +74,7 @@
   left: 0;
   top: 0;
   padding-top: 13px;                      /* sits on the input's text line (above) */
-  color: var(--color-text);
-  opacity: 0.9;
+  color: var(--color-text-muted);         /* an empty field is quiet; what you type is not */
   font-family: var(--font-body);
   font-size: var(--type-body);
   line-height: var(--leading-body);
@@ -98,7 +97,6 @@
 .form-input--select[data-has-value='true'] + .form-label {
   transform: translateY(var(--field-float-y));
   font-size: var(--type-small);
-  opacity: 1;
 }
 
 /* ---- Select -------------------------------------------------------------- */

@@ -96,7 +96,7 @@
   margin: 0;
   font-size: var(--type-title);
   letter-spacing: var(--tracking-display);
-  line-height: var(--leading-display);
+  line-height: var(--leading-title);
 }
 .lightbox__body {
   margin: 0;

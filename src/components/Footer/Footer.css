@@ -37,7 +37,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: var(--space-12);                                  /* Figma: gap-48 */
+  gap: var(--space-8);
   max-width: 700px;                                      /* Figma: max-w-700 */
   text-align: center;
 }
@@ -48,16 +48,12 @@
   font-weight: var(--weight-regular);
   font-size: var(--type-title);
   letter-spacing: var(--tracking-display);
-  line-height: var(--leading-display);
+  line-height: var(--leading-title);
   color: var(--color-text);
 }
 
 /* Desktop pill nav */
 
-.footer-desktop .footer-cta {
-  justify-content: center;
-  min-height: 300px;                                     /* Figma: CTA box h-300 */
-}
 
 .footer-nav {
   display: flex;
@@ -131,6 +127,7 @@
 
 .footer-legal {
   margin: 0;
+  color: var(--color-text-muted);
   font-size: var(--type-small);
 }
 

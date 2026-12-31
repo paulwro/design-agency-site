@@ -50,9 +50,9 @@ h1, h2, h3, h4 {
   margin: 0;
 }
 
-h1 { font-size: var(--type-title); letter-spacing: var(--tracking-display); }
-h2 { font-size: var(--type-title); letter-spacing: var(--tracking-display); }
-h3 { font-size: var(--type-title); letter-spacing: var(--tracking-display); }
+h1 { font-size: var(--type-title); line-height: var(--leading-title); letter-spacing: var(--tracking-display); }
+h2 { font-size: var(--type-title); line-height: var(--leading-title); letter-spacing: var(--tracking-display); }
+h3 { font-size: var(--type-title); line-height: var(--leading-title); letter-spacing: var(--tracking-display); }
 h4 { font-size: var(--type-lead); font-family: var(--font-body); }
 
 /* No faux bold for <strong>/<b> either: emphasis is colour and space now. */

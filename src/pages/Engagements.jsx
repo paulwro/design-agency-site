@@ -3,6 +3,7 @@ import FloatingCollage from '../components/blocks/FloatingCollage';
 import RevealLines from '../components/blocks/RevealLines';
 import SectionHeader from '../components/blocks/SectionHeader';
 import TitleBody from '../components/blocks/TitleBody';
+import { TipUp } from '../components/blocks/ScrollMotion';
 import DividedRow from '../components/blocks/DividedRow';
 import MediaPanel from '../components/blocks/MediaPanel';
 import ServiceCard from '../components/ServiceCard/ServiceCard';
@@ -20,7 +21,7 @@ export default function Engagements() {
 
       <FloatingCollage />
 
-      <section className="engagements-page__section engagements-page__section--96 container">
+      <section className="engagements-page__section container">
         <SectionHeader headline={engagementTypes.headline} as="h2" width="two-thirds" />
         <RevealGroup className="engagements-page__cards">
           {engagementTypes.cards.map((card, i) => (
@@ -31,18 +32,18 @@ export default function Engagements() {
         </RevealGroup>
       </section>
 
-      <section className="engagements-page__section engagements-page__section--grid container">
+      <section className="engagements-page__section container">
         <RevealLines className="engagements-page__heading" text={services.heading} />
-        <RevealGroup className="service-grid" pace="quick">
+        <div className="service-grid">
           {services.cards.map((card, i) => (
-            <RevealItem key={i}>
+            <TipUp index={i % 3} key={i}>
               <ServiceListCard {...card} />
-            </RevealItem>
+            </TipUp>
           ))}
-        </RevealGroup>
+        </div>
       </section>
 
-      <section className="engagements-page__section engagements-page__section--96 container">
+      <section className="engagements-page__section container">
         <SectionHeader headline={whyClients.heading} as="h2" width="full" level={3} />
         <Reveal>
           <DividedRow columns={3} rule="none" className="engagements-page__why">

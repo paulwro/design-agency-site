@@ -2,13 +2,13 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: var(--space-8);
+  gap: var(--heading-gap);
   padding-block: var(--section-inset);
   text-align: center;
 }
 
 .ambition__headline {
-  font-size: var(--type-title);
+  font-size: var(--type-title); line-height: var(--leading-title);
   letter-spacing: var(--tracking-display);
   color: var(--color-text);
 }
@@ -24,6 +24,6 @@
 }
 
 @media (max-width: 760px) {
-  .ambition { align-items: flex-start; gap: var(--space-5); text-align: left; }
+  .ambition { align-items: flex-start; text-align: left; }
   .ambition__body { text-wrap: pretty; }
 }

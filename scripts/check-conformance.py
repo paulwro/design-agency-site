@@ -41,8 +41,8 @@ check('Studio: FAQs render before the arced carousel',
 check('Studio: step 4 on problem + capabilities, step 3 on who + how',
       studio_jsx.count('<SectionHeader') == 4 and studio_jsx.count('level={3}') == 2,
       f"{studio_jsx.count('<SectionHeader')} headers, {studio_jsx.count('level={3}')} at level 3 (who + how; problem and capabilities are step 4)")
-check('Studio: full-panel image is py-64 at ratio 1184/779',
-      'ratio="1184 / 779"' in studio_jsx and 'inset="tight"' in studio_jsx)
+check('Studio: full-panel image is at ratio 1184/779, on the shared section rhythm',
+      '<MediaPanel ratio="1184 / 779" />' in studio_jsx)
 check('Studio: bio heading is the title size',
       re.search(r'\.studio-bio__heading\s*\{[^}]*--type-title', studio_css, re.S))
 check('Studio: headshot card pinned to Figma (name 20.4, role 16, "Design Principal")',
@@ -64,21 +64,18 @@ check('SectionHeader: level prop drives a step class',
 check('TitleBody: default gap 16, strong gap 4',
       '.title-body--default { gap: var(--space-4); }' in blocks_css and
       '.title-body--strong { gap: var(--space-1); }' in blocks_css)
-check('ClientLineList: description is opacity .8, not --color-text-muted',
-      re.search(r'\.client-line-list__description\s*\{[^}]*opacity:\s*0\.8', blocks_css, re.S))
-check('MediaPanel: tight inset is half the section inset',
-      '.media-panel--tight { padding-block: calc(var(--section-inset) / 2); }' in blocks_css)
-
+check('ClientLineList: description is Muted Text',
+      re.search(r'\.client-line-list__description\s*\{[^}]*--color-text-muted', blocks_css, re.S))
+check('MediaPanel: the same section inset as everything else',
+      '.media-panel { padding-block: var(--section-inset); }' in blocks_css and 'media-panel--tight' not in blocks_css)
 # ---- Engagements · figma-spec-engagements.md --------------------------------
 check('Engagements: why-clients headline is level 3', 'level={3}' in eng_jsx)
 check('Engagements: "Services we offer" is the title size',
       re.search(r'\.engagements-page__heading\s*\{[^}]*--type-title', eng_css, re.S))
-check('Engagements: rail label inset 24',
-      re.search(r'\.engagements-page__heading\s*\{[^}]*padding-inline:\s*var\(--space-6\)', eng_css, re.S))
-check('Engagements: the 96 and 64 gap modifiers exist and are used',
-      '--96 { gap: var(--rhythm-96); }' in eng_css and '--grid { gap: var(--rhythm-64); }' in eng_css
-      and eng_jsx.count('engagements-page__section--96') == 2)
-
+check('Engagements: "Services we offer" starts on the page edge, like every headline',
+      not re.search(r'\.engagements-page__heading\s*\{[^}]*padding-inline', eng_css, re.S))
+check('Engagements: one gap under every section headline',
+      'engagements-page__section--' not in eng_css + eng_jsx and '.engagements-page__section {' in eng_css and 'gap: var(--section-gap);' in eng_css)
 check('Engagements: price row alone is the contact link (not the whole card), with the slot-machine roll',
       "href = '/contact'" in read('components/ServiceCard/PriceCta.jsx')
       and '.price-cta::after' not in read('components/ServiceCard/PriceCta.css')
@@ -96,7 +93,8 @@ check('Every page H1 shares the Home hero type: --type-display, --tracking-hero,
           for c, f in (('contact__headline', 'pages/Contact.css'), ('page-hero__headline', 'components/PageHero/PageHero.css'),
                        ('hero__headline', 'components/Hero/Hero.css')))
       and all('<RevealLines as="h1"' in read(f) for f in ('pages/Contact.jsx', 'components/PageHero/PageHero.jsx', 'components/Hero/Hero.jsx')))
-check('Contact: headline-to-form gap is 96', 'margin: 0 0 var(--space-24);' in con_css)
+check('Contact: the form sits one section-gap under the headline',
+      re.search(r'\.contact__headline\s*\{\s*margin: 0 0 var\(--section-gap\)', read('pages/Contact.css')))
 check('Contact: 800/384 column ratio', 'minmax(0, 25fr) minmax(0, 12fr)' in con_css)
 check('ContactForm: four full-width fields, no paired rows',
       cf_jsx.count('<FormField') == 4 and 'contact-form__row' not in cf_jsx)
@@ -306,11 +304,19 @@ check('the self-hosted Regular is declared and preloaded',
 check('one weight: no 500/600/700/bold anywhere, and no faux bold',
       not re.search(r'font-weight:\s*(500|600|700|bold)', all_css)
       and 'font-synthesis: none' in read('styles/global.css'))
-check('five sizes, phone → desktop: 14→16, 16→18, 20→26, 26→42, 40→76 (2026-12-30)',
+check('five sizes, phone → desktop: 14→16, 16→18, 20→26, 28→52, 40→96 (2026-12-31)',
       all(re.search(rf'--type-{n}:\s*(?:min\()?clamp\({lo}rem,[^,]+,\s*{hi}rem\)', tokens) for n, lo, hi in (
           ('small', '0.8750', '1.0000'), ('body', '1.0000', '1.1250'), ('lead', '1.2500', '1.6250'),
-          ('title', '1.6250', '2.6250'), ('display', '2.5000', '4.7500')))
+          ('title', '1.7500', '3.2500'), ('display', '2.5000', '6.0000')))
       and len(set(re.findall(r'--type-(\w+):', tokens))) == 5)
+check('no eyebrow above a headline anywhere (Paul, 2026-12-31)',
+      not re.search(r'kicker|eyebrow', ''.join(read(str(f.relative_to(SRC))) for f in SRC.rglob('*.jsx') if 'FeaturedArticle' not in f.name)))
+check('one rhythm: section 64 → 160, headline to content 32 → 64, headline to paragraph 16 → 24',
+      '--section-inset: clamp(2.0000rem' in tokens and '5.0000rem);' in tokens
+      and '--section-gap: clamp(2.0000rem' in tokens and '--heading-gap: clamp(1.0000rem' in tokens)
+check('the Work motion is shared: settle, parallax, drift, tip-up',
+      all(f'export function {n}' in read('components/blocks/ScrollMotion.jsx') for n in ('ScrollSettle', 'Parallax', 'Drift', 'TipUp'))
+      and '<Drift>' in read('components/TestimonialSlider/TestimonialSlider.jsx') and '<TipUp' in read('components/ExpertiseSection/ExpertiseSection.jsx'))
 check('no old --step-N or --leading-reading token is left in use',
       not re.search(r'var\(--(?:step-(?:\d|m\d|hero|section|stat)|leading-reading)', all_css))
 check('buttons hug their labels on every screen: no full-width .btn-primary',

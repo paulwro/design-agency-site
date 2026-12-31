@@ -74,18 +74,20 @@
   inset: 0;
   display: grid;
   place-content: center;
-  margin: 0;
   font-size: var(--type-title);
-  line-height: var(--leading-display);
+  line-height: var(--leading-title);
   letter-spacing: var(--tracking-display);
   color: var(--color-text);
   text-align: center;
+  max-width: 6.5em;                           /* two lines, clear of the ring */
+  margin-inline: auto;
   pointer-events: none;                       /* it lies over the ring's own area */
 }
 
-/* The open centre is narrower than the line from here down, so it sets in two. */
-@media (max-width: 1200px) {
-  .orbit__core { max-width: 6.5em; margin-inline: auto; }
+
+/* A tablet: the ring a little wider, so the centre line keeps clear of it. */
+@media (min-width: 761px) and (max-width: 1100px) {
+  .orbit__stage { --ax: 1.62; }
 }
 
 /* A phone is tall, so the ring is too: it keeps its open centre by growing

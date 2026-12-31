@@ -28,7 +28,7 @@
   font-family: var(--font-body);
   font-size: var(--type-small);
   line-height: var(--leading-small);
-  color: var(--color-text);
+  color: var(--color-text-muted);
 }
 
 .logo-grid {

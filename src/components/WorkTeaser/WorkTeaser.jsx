@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
 import {
-  animate, motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform,
+  animate, motion, useMotionValue, useReducedMotion, useSpring,
 } from 'framer-motion';
-import Reveal, { RevealGroup, RevealItem } from '../blocks/Reveal';
+import { Drift, TipUp } from '../blocks/ScrollMotion';
 import RevealLines from '../blocks/RevealLines';
-import { clientLogos, workSamples } from './work-teaser-data';
+import { workSamples } from './work-teaser-data';
 import './WorkTeaser.css';
 
 const HEADLINE = 'Critical thinking at every stage';
@@ -27,16 +27,7 @@ function WorkCard({ sample, index }) {
   };
 
   return (
-    <motion.div
-      className="work-carousel-card"
-      initial={still ? false : { opacity: 0, rotateX: 34, y: 60 }}
-      whileInView={{ opacity: 1, rotateX: 0, y: 0 }}
-      viewport={{ once: true, amount: 0.1 }}
-      transition={{
-        duration: 1.1, ease: EASE_MOVE, delay: Math.min(index, 4) * 0.07,
-        opacity: { duration: 0.4, ease: 'linear', delay: Math.min(index, 4) * 0.07 },
-      }}
-    >
+    <TipUp className="work-carousel-card" index={index}>
       <a
         className="tilt-card"
         href={`/work/${sample.id}`}
@@ -47,11 +38,11 @@ function WorkCard({ sample, index }) {
       >
         <motion.span className="tilt-card__turn" style={{ rotateY: turn }}>
           <span className="tilt-card__lean">
-            <img src={sample.src} alt="" draggable={false} />
+            <img src={sample.src} alt="" draggable={false} style={{ objectPosition: sample.crop }} />
           </span>
         </motion.span>
       </a>
-    </motion.div>
+    </TipUp>
   );
 }
 
@@ -62,13 +53,6 @@ function DragCarousel() {
   const x = useMotionValue(0);
   const still = useReducedMotion();
   const [maxDrag, setMaxDrag] = useState(0);
-
-  // The row slides in from the right as the section comes up the screen. It is a
-  // wrapper around the drag track, so the two never fight over one transform.
-  const { scrollYProgress } = useScroll({ target: containerRef, offset: ['start end', 'center center'] });
-  const drift = useSpring(useTransform(scrollYProgress, [0, 1], [140, 0]), {
-    stiffness: 90, damping: 26, mass: 0.6,
-  });
 
   useEffect(() => {
     const container = containerRef.current;
@@ -114,7 +98,7 @@ function DragCarousel() {
 
   return (
     <div className="work-carousel-desktop" ref={containerRef} onFocus={onFocus}>
-      <motion.div style={still ? undefined : { x: drift }}>
+      <Drift>
         <motion.div
           className="work-carousel-track"
           ref={trackRef}
@@ -134,7 +118,7 @@ function DragCarousel() {
         >
           {workSamples.map((sample, i) => <WorkCard sample={sample} index={i} key={sample.id} />)}
         </motion.div>
-      </motion.div>
+      </Drift>
     </div>
   );
 }
@@ -149,7 +133,7 @@ function MobilePeekCarousel() {
           href={`/work/${sample.id}`}
           aria-label={`${sample.client}, view the work`}
         >
-          <img src={sample.src} alt="" loading="lazy" />
+          <img src={sample.src} alt="" loading="lazy" style={{ objectPosition: sample.crop }} />
         </a>
       ))}
     </div>
@@ -160,23 +144,7 @@ export default function WorkTeaser() {
   return (
     <section className="work-teaser">
       <div className="work-teaser-header container">
-        <div className="work-teaser-kicker-headline">
-          <Reveal as="p" className="work-teaser-kicker">Our work</Reveal>
-          <RevealLines className="work-teaser-headline" text={HEADLINE} />
-        </div>
-
-        <RevealGroup className="work-teaser-logos" pace="quick">
-          {clientLogos.map(({ id, logo, alt, mark }) => (
-            <RevealItem className="work-teaser-logo" key={id} style={{ '--mark-w': mark }}>
-              <span
-                className="work-teaser-logo__mark"
-                role="img"
-                aria-label={alt}
-                style={{ maskImage: `url("${logo}")`, WebkitMaskImage: `url("${logo}")` }}
-              />
-            </RevealItem>
-          ))}
-        </RevealGroup>
+        <RevealLines className="work-teaser-headline" text={HEADLINE} />
       </div>
 
       <DragCarousel />

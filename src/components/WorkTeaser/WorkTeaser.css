@@ -1,31 +1,11 @@
 .work-teaser {
   display: flex;
   flex-direction: column;
-  gap: 64px;
+  gap: var(--section-gap);
   padding-block: var(--section-inset);
   /* clip, not hidden: hidden makes a scroll box, which would also cut the top
      edge off a card as it leans back. */
   overflow-x: clip;
-}
-
-.work-teaser-header {
-  display: flex;
-  flex-direction: column;
-  gap: var(--rhythm-64);
-}
-
-.work-teaser-kicker-headline {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-4);
-}
-
-.work-teaser-kicker {
-  margin: 0;
-  font-family: var(--font-body);
-  font-size: var(--type-small);
-  line-height: var(--leading-small);
-  color: var(--color-text);
 }
 
 .work-teaser-headline {
@@ -35,36 +15,8 @@
   font-weight: var(--weight-regular);
   font-size: var(--type-title);
   letter-spacing: var(--tracking-display);
-  line-height: var(--leading-display);
+  line-height: var(--leading-title);
   color: var(--color-text);
-}
-
-.work-teaser-logos {
-  width: 100%;
-  max-width: 960px;                      /* Figma: logo grid max-w-960 */
-  display: flex;
-  align-items: center;
-  gap: var(--space-8);                   /* Figma: gap-32 between 200 artboards */
-  padding-bottom: var(--space-8);
-}
-
-.work-teaser-logo {
-  flex: 0 1 200px;                       /* Figma: artboard 200 x 73; shrinks before it overflows */
-  min-width: 0;
-  aspect-ratio: 200 / 73;
-}
-
-.work-teaser-logo__mark {
-  display: block;
-  width: 100%;
-  height: 100%;
-  background-color: var(--color-text);
-  -webkit-mask-repeat: no-repeat;
-  mask-repeat: no-repeat;
-  -webkit-mask-position: center;
-  mask-position: center;
-  -webkit-mask-size: contain;
-  mask-size: contain;
 }
 
 /* Desktop/tablet: Framer Motion drag-scroll row, cards upright, overflowing
@@ -90,7 +42,7 @@
 .work-carousel-card {
   flex-shrink: 0;
   width: 350px;
-  height: 622px;
+  aspect-ratio: 5 / 7;                   /* 490 tall; was 622 (Paul, 2026-12-31) */
   border-radius: var(--radius-media);
   /* Work Sample Video placeholder fill — was --color-success, which the
      new neutral palette retired. Same treatment as other media slots. */
@@ -102,7 +54,6 @@
 /* The dimensional hover (2026-12-28), after wearecollins.com: a deep perspective
    (1500), the card hinged on its bottom edge, leaning back 10 degrees over the
    site's slow movement and settling flat when pressed. Desktop track only. */
-.work-carousel-track { perspective: 1500px; }
 .work-carousel-track .work-carousel-card {
   background: none;
   transform-origin: center bottom;
@@ -142,37 +93,6 @@
 }
 
 @media (max-width: 760px) {
-  .work-teaser {
-    gap: 40px;
-  }
-
-  .work-teaser-header {
-    gap: 40px;
-  }
-
-  .work-teaser-kicker-headline {
-    gap: 12px;
-  }
-
-  /* One row at every width (2026-12-28). Each cell is as wide as its artwork, in
-     proportion, and the artboard is enlarged inside it to crop the empty margin. */
-  .work-teaser-logos {
-    /* The gaps take the room, so the marks stay small and the row still runs
-       from edge to edge (Paul, 2026-12-28: smaller on mobile). */
-    gap: clamp(32px, 10.5vw, 72px);
-    padding-bottom: var(--space-2);
-  }
-
-  .work-teaser-logo {
-    flex: var(--mark-w) 1 0;
-    aspect-ratio: var(--mark-w) / 60;
-  }
-
-  .work-teaser-logo__mark {
-    -webkit-mask-size: calc(200 / var(--mark-w) * 100%) auto;
-    mask-size: calc(200 / var(--mark-w) * 100%) auto;
-  }
-
   .work-carousel-desktop {
     display: none;
   }
@@ -196,13 +116,8 @@
     width: calc(100vw - 80px);
     max-width: 320px;
     height: auto;
-    aspect-ratio: 350 / 622;
+    
     scroll-snap-align: center;
     overflow: hidden;
   }
-}
-
-/* Phones: label 8 headline, as every section that has a label. */
-@media (max-width: 760px) {
-  .work-teaser-kicker-headline { gap: var(--space-2); }
 }

@@ -1,11 +1,10 @@
 /* Contact page — Figma 1074:849 */
 
-.contact { padding-block: var(--section-inset); }
+.contact { padding-block: clamp(var(--space-8), 6vh, var(--rhythm-64)) var(--section-inset); }
 
-/* Figma 1074:854 — the shared hero size (2026-12-28), and 96 to the form below, not the
-   128 the section-level gap would give. */
+/* The shared hero size (2026-12-28), one section-gap above the form. */
 .contact__headline {
-  margin: 0 0 var(--space-24);
+  margin: 0 0 var(--section-gap);
   font-family: var(--font-display);
   font-weight: var(--weight-regular);
   font-size: var(--type-display);
@@ -31,6 +30,10 @@
   /* Single column: the 96 goes, or the fields would end in a dead strip. */
   .contact__layout > :first-child { padding-right: 0; }
   .contact__layout { grid-template-columns: 1fr; gap: var(--space-12); }
-  .contact__headline { margin-bottom: var(--space-12); }
   .contact__inner { padding-inline: 0; }
+}
+
+/* Phones: the same start as every other page hero. */
+@media (max-width: 760px) {
+  .contact { padding-top: var(--space-12); }
 }

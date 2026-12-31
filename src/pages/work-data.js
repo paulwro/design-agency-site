@@ -12,7 +12,7 @@ import everWonderLogo from '../assets/testimonials/ever-wonder-logo.svg';
  *   gallery       heading + narrow/wide run          { heading, subhead, body, items[] }  (item.wide = two columns)
  *   story         chapters + outcome + media grid    { heading, chapters[2], outcome, media[] }  (media.span 3 = half)
  *   outcome       headline + container of three      { headline, lede, items[3], testimonial }
- *   case-study    statement + carousel + chapters    { eyebrow, headline, lede, slides[], chapters[2], testimonial }
+ *   case-study    statement + carousel + chapters    { headline, lede, slides[], chapters[2], testimonial }
  *
  * A `piece` is { media, client, description }; `media` is { src, alt } or
  * { type: 'video', src, poster } — empty `{}` renders Figma's grey placeholder.
@@ -118,7 +118,6 @@ export const workEntries = [
   {
     id: 'case-study-1',
     type: 'case-study',
-    eyebrow: 'Our work',
     headline: 'This is a statement about who we help and what we do to help them.',
     lede: LEDE,
     slides: [

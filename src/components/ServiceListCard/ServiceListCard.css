@@ -40,6 +40,7 @@
 /* The text keeps its natural height and the image is pushed to the bottom, so
    any slack from a shorter description opens up between the two. */
 .service-list-card__media {
+  position: relative;
   margin: auto 0 0;
   width: 100%;
   aspect-ratio: 264 / 200;

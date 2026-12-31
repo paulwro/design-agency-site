@@ -104,20 +104,20 @@
   line-height: var(--leading-small);
 }
 
-.tsl-card__role {
-  opacity: 0.8;                      /* body-copy grey, relative to whatever colour the card is */
-}
+.tsl-card__role { color: var(--color-text-muted); transition: color var(--dur-swap) var(--ease-in-out-expo); }
 
 /* Brand colour: on hover where there is a real pointer; on touch screens, the
    card that is in place. */
 @media (hover: hover) and (pointer: fine) {
   .tsl-card:hover { color: var(--tsl-fg); }
   .tsl-card:hover .tsl-card__bg { opacity: 1; }
+  .tsl-card:hover .tsl-card__role { color: var(--color-muted-on-colour); }
 }
 
 @media (hover: none) {
   .tsl-card.is-current { color: var(--tsl-fg); }
   .tsl-card.is-current .tsl-card__bg { opacity: 1; }
+  .tsl-card.is-current .tsl-card__role { color: var(--color-muted-on-colour); }
 }
 
 /* ---- Cursor ----------------------------------------------------------------

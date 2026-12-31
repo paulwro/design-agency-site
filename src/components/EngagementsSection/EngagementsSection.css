@@ -2,7 +2,7 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: var(--rhythm-64);
+  gap: var(--section-gap);
   width: 100%;
   max-width: var(--container-max);
   margin: 0 auto;
@@ -15,25 +15,16 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: var(--rhythm-64);                 /* Figma: heading block -> button, 64 */
   width: 100%;
   max-width: 1010px;
   padding: 0 var(--container-gutter);
 }
 
-/* Figma 1457:1238 — kicker + headline are one unit (gap 16); the paragraph sits
-   32 below it; the button is a further 64 on (the header's own gap). */
 .engagements-heading {
   display: flex;
   flex-direction: column;
-  gap: var(--space-8);
+  gap: var(--heading-gap);
   width: 100%;
-}
-
-.engagements-heading__stack {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-4);
 }
 
 /* Step 0 in body-copy grey (80% since 2026-10-22). */
@@ -43,16 +34,7 @@
   font-size: var(--type-body);
   line-height: var(--leading-body);
   color: var(--color-text-muted);
-  text-wrap: pretty;
-}
-
-.engagements-kicker {
-  margin: 0;
-  font-family: var(--font-body);
-  font-size: var(--type-small);
-  opacity: 0.9;                       /* Figma: opacity 90 */
-  line-height: var(--leading-small);
-  color: var(--color-text);
+  text-wrap: balance;
 }
 
 .engagements-headline {
@@ -61,7 +43,7 @@
   font-weight: var(--weight-regular);
   font-size: var(--type-title);
   letter-spacing: var(--tracking-display);
-  line-height: var(--leading-display);
+  line-height: var(--leading-title);
   color: var(--color-text);
 }
 
@@ -71,7 +53,9 @@
   position: relative;
   isolation: isolate;                    /* the blend below stops here … */
   background: var(--color-background);   /* … and this is what it blends against */
-  margin: 0 var(--container-gutter);
+  /* The rows carry 40 above and below for the hover panel. Taken back here, so the
+     copy, not the empty padding, sits one section-gap from what is around it. */
+  margin: calc(var(--space-10) * -1) var(--container-gutter);
   padding: 0;
   width: calc(100% - var(--container-gutter) * 2);
   list-style: none;
@@ -141,28 +125,24 @@
   flex: 1;
   min-width: 0;
   max-width: 650px;
+  text-wrap: balance;
   /* Drops the smaller copy onto the label's first line. */
   padding-top: calc((var(--type-lead) - var(--type-body)) * 0.5);
   font-family: var(--font-body);
   font-size: var(--type-body);
   line-height: var(--leading-body);
-  opacity: 0.8;                          /* Figma: opacity 80 */
+  opacity: 0.6;                          /* Muted Text; an opacity because the row is blended */
 }
 
 .engagements-cta { padding: 0 var(--container-gutter); }
 
 /* Phones: label above description, a hairline between the two, no hover panel. */
 @media (max-width: 760px) {
-  .engagements {
-    gap: 40px;
-  }
-
-  .engagements-header { gap: 20px; }
-  .engagements-heading { gap: var(--space-4); }
-  .engagements-heading__stack { gap: var(--space-2); }
+  .engagements-list { margin-block: 0; }
   .engagements-panel { display: none; }
   .engagements-row { flex-direction: column; gap: 12px; padding: var(--space-8) 0; }
   .engagements-item:first-of-type .engagements-row { padding-top: 0; }
+  .engagements-item:last-of-type .engagements-row { padding-bottom: 0; }
   .engagements-offer { width: 100%; gap: var(--space-2); }
   .engagements-description { padding-top: 0; }
   .engagements-item + .engagements-item { border-top: 1px solid rgba(255, 255, 255, 0.14); }

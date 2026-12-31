@@ -8,20 +8,12 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: var(--space-8);
+  gap: var(--heading-gap);
 }
 
 .section-header--two-thirds { max-width: 66%; }
 .section-header--full { max-width: none; }
 .section-header--half { max-width: 50%; }
-
-.section-header__eyebrow {
-  margin: 0;
-  font-family: var(--font-body);
-  font-size: var(--type-small);
-  line-height: var(--leading-small);
-  color: var(--color-text);
-}
 
 /* Every section headline is title. Figma's step 3 / step 4 split is one size now. */
 .section-header__headline {
@@ -29,7 +21,7 @@
   font-family: var(--font-display);
   font-weight: var(--weight-regular);
   font-size: var(--type-title);
-  line-height: var(--leading-display);
+  line-height: var(--leading-title);
   letter-spacing: var(--tracking-display);
   color: var(--color-text);
   text-wrap: balance;
@@ -44,12 +36,7 @@
   color: var(--color-text-muted);
 }
 
-/* Figma nests these: the eyebrow/headline pair is its own 16px stack inside
-   the section header's 32px stack. Expressed directly rather than with a
-   negative margin, which breaks the moment the outer gap changes. */
-.section-header__eyebrow + .section-header__headline { margin-top: calc(var(--space-4) - var(--space-8)); }
-
-.section-header--step-3 .section-header__headline { font-size: var(--type-title);
+.section-header--step-3 .section-header__headline { font-size: var(--type-title); line-height: var(--leading-title);
   letter-spacing: var(--tracking-display); }
 
 .section-header__cta { margin-top: var(--space-4); }
@@ -121,9 +108,6 @@
 
 /* ---- MediaPanel ---------------------------------------------------------- */
 .media-panel { padding-block: var(--section-inset); }
-
-/* Figma 1465:1258 — half the usual section inset. */
-.media-panel--tight { padding-block: calc(var(--section-inset) / 2); }
 
 .media-panel__grid {
   display: grid;
@@ -285,6 +269,7 @@
 }
 
 .carousel-card__media {
+  position: relative;
   aspect-ratio: 322 / 220;
   overflow: hidden;
   border-radius: var(--radius-card-media);       /* Figma 4, not the page's 12 */
@@ -329,7 +314,7 @@
   font-family: var(--font-body);
   font-size: var(--step-card);
   line-height: 1.7;
-  color: var(--color-text);
+  color: var(--color-text-muted);
 }
 
 /* ---- ClientLineList · "Client Logos-Descript Container" 1371:1399 --------- */
@@ -419,16 +404,13 @@
   white-space: nowrap;
 }
 
-/* 80%, not --color-text-muted. Figma uses both values and means different
-   things by them. */
 .client-line-list__description {
   flex: 1 0 0;
   min-width: 0;
   font-family: var(--font-body);
   font-size: var(--type-body);
   line-height: var(--leading-body);
-  color: var(--color-text);
-  opacity: 0.8;
+  color: var(--color-text-muted);
   text-align: right;
 }
 

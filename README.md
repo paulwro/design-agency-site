@@ -44,13 +44,19 @@ changing anything — it carries the reasoning, not just the values.
 `public/fonts/` and preloaded in `index.html` (no Typekit). Five fluid sizes, one job
 each (2026-12-30), phone → 1440: `--type-small` 14 → 16 for anything you scan or press,
 `--type-body` 16 → 18 for anything you read, `--type-lead` 20 → 26 for the line that
-carries a section, `--type-title` 26 → 42 for section headlines, `--type-display`
-40 → 76 for the one big thing on a page. Need a sixth? Use one of these in another colour.
+carries a section, `--type-title` 28 → 52 for section headlines, `--type-display`
+40 → 96 for the one big thing on a page. Need a sixth? Use one of these in another colour.
 Only the wordmark and Studio's two pinned cards sit outside it. Figma's steps map on as
 −2, −1 small · 0 body · 1, 2 lead · 3, 4, 5 title. Tracking is −1.5% on titles, −2.8% on display.
 
 **Buttons.** 44 tall on a phone, 48 at desktop, hugging their label (`--btn-pad-x` 20 → 28).
-**Rhythm.** Label 8 headline 16 text on a phone; 96 between sections, 192 at 1440.
+**Rhythm.** Three distances, every page (2026-12-31, after Primary.studio): `--section-inset`
+(64 → 160 between sections), `--section-gap` (32 → 64, headline to what it introduces) and
+`--heading-gap` (16 → 24, headline to its paragraph). No eyebrows. Supporting copy is
+`--color-text-muted`; on a coloured card, `--color-muted-on-colour`.
+**Motion.** The Work gestures live in `blocks/ScrollMotion.jsx` and are used site-wide:
+`ScrollSettle` (cards and media), `Parallax` (pictures in a frame), `Drift` (sideways rows),
+`TipUp` (rows of cards; a plain rise on phones).
 
 **Motion.** Measured off wearecollins.com and together.agency, not guessed:
 movement `0.8s cubic-bezier(.19, 1, .22, 1)`, colour `0.7s ease-out-cubic`,

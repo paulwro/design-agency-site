@@ -1,3 +1,4 @@
+import { Parallax } from '../blocks/ScrollMotion';
 import './ServiceListCard.css';
 
 /**
@@ -18,7 +19,9 @@ export default function ServiceListCard({ title, description, media }) {
       </div>
       <figure className="service-list-card__media">
         {media?.src ? (
-          <img className="service-list-card__img" src={media.src} alt={media.alt || ''} loading="lazy" />
+          <Parallax>
+            <img className="service-list-card__img" src={media.src} alt={media.alt || ''} loading="lazy" />
+          </Parallax>
         ) : null}
       </figure>
     </article>

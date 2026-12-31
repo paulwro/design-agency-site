@@ -19,11 +19,11 @@
 .stages__intro {
   display: flex;
   flex-direction: column;
-  gap: var(--space-4);
+  gap: var(--heading-gap);
 }
 
 .stages__title {
-  font-size: var(--type-title);
+  font-size: var(--type-title); line-height: var(--leading-title);
   letter-spacing: var(--tracking-display);
   color: var(--color-text);
 }
@@ -32,7 +32,7 @@
   margin: 0;
   font-size: var(--type-lead);
   line-height: var(--leading-display);
-  color: var(--color-text);
+  color: var(--color-text-muted);
   text-wrap: pretty;
 }
 
@@ -88,7 +88,7 @@
 .outcome__body { color: var(--color-text-muted); }
 
 @media (max-width: 900px) {
-  .stages { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-12); }
+  .stages { grid-template-columns: minmax(0, 1fr); row-gap: var(--section-gap); }
   .stages__offer { min-height: 0; }
 }
 

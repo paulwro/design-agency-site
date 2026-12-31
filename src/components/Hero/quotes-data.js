@@ -9,7 +9,7 @@ export const featuredQuotes = [
   {
     id: 'inbox-health-kaluza',
     stat: '$55M',
-    statContext: 'Raised to date, post rebrand',
+    statContext: 'Raised to date,\npost rebrand',
     quote:
       'It’s almost impossible to imagine the Inbox Health brand without the great redesign effort Paul led and delivered on.',
     name: 'Simon Kaluza',

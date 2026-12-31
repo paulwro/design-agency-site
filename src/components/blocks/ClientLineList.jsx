@@ -1,3 +1,4 @@
+import { ScrollSettle } from './ScrollMotion';
 import './blocks.css';
 
 /**
@@ -30,7 +31,7 @@ function initials(name) {
 
 export default function ClientLineList({ entries = [] }) {
   return (
-    <ul className="client-line-list">
+    <ScrollSettle as="ul" className="client-line-list">
       {entries.map(({ name, description, mark, monogram, tile }) => (
         <li className="client-line-list__row" key={name + description}>
           <span className="client-line-list__symbol-name">
@@ -57,6 +58,6 @@ export default function ClientLineList({ entries = [] }) {
           <span className="client-line-list__description">{description}</span>
         </li>
       ))}
-    </ul>
+    </ScrollSettle>
   );
 }

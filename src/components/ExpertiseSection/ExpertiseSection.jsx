@@ -1,4 +1,5 @@
 import { RevealGroup, RevealItem } from '../blocks/Reveal';
+import { TipUp } from '../blocks/ScrollMotion';
 import RevealLines from '../blocks/RevealLines';
 import { expertiseCards } from './expertise-data';
 import './ExpertiseSection.css';
@@ -13,21 +14,18 @@ export default function ExpertiseSection() {
           very minor delay between each". That is the quick pace. */}
       <RevealGroup className="expertise-grid" pace="quick">
         <RevealItem className="expertise-header" pace="default">
-          <div className="expertise-header__stack">
-            <p className="expertise-kicker">How we work</p>
-            <RevealLines className="expertise-headline" text="Expertise on-demand" />
-          </div>
+          <RevealLines className="expertise-headline" text="Expertise on-demand" />
           <p className="expertise-body">
             Access experienced creative thinking and execution when your team needs it — whether
             for high-impact initiatives or ongoing collaboration.
           </p>
         </RevealItem>
 
-        {expertiseCards.map((card) => (
-          <RevealItem className="expertise-card" key={card.id}>
+        {expertiseCards.map((card, i) => (
+          <TipUp className="expertise-card" index={i} key={card.id}>
             <h3 className="expertise-card__title">{card.title}</h3>
             <p className="expertise-card__body">{card.body}</p>
-          </RevealItem>
+          </TipUp>
         ))}
       </RevealGroup>
     </section>

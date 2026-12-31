@@ -7,13 +7,10 @@ import './blocks.css';
  * Figma: Studio "section (full panel img)" (one across) and Engagements
  * "section (side by side imgs)" (two across). Renders placeholders until real
  * imagery lands; pass `items` with { src, alt } to fill them.
- *
- * `inset="tight"` is Studio's full-panel image, which Figma sets at py-64 —
- * the one section on the site that is not py-128.
  */
-export default function MediaPanel({ items = [{}], ratio = '16 / 11', inset = 'default' }) {
+export default function MediaPanel({ items = [{}], ratio = '16 / 11' }) {
   return (
-    <section className={`media-panel media-panel--${inset} container`}>
+    <section className="media-panel container">
       <div className="media-panel__grid" style={{ '--media-panel-columns': items.length }}>
         {items.map((item, i) => (
           <ScrollSettle as="figure" className="media-panel__item" style={{ aspectRatio: ratio }} key={i}>

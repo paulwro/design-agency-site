@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { animate, motion, useMotionValue, useReducedMotion } from 'framer-motion';
 import Reveal from '../blocks/Reveal';
+import { Drift } from '../blocks/ScrollMotion';
 import { testimonials } from './testimonials-data';
 import './TestimonialSlider.css';
 
@@ -229,6 +230,7 @@ export default function TestimonialSlider() {
           tabIndex={0}
           onKeyDown={onKeyDown}
         >
+          <Drift>
           <motion.ul
             ref={trackRef}
             className={`tsl__track${dragging ? ' is-dragging' : ''}`}
@@ -266,6 +268,7 @@ export default function TestimonialSlider() {
               </li>
             ))}
           </motion.ul>
+          </Drift>
         </div>
       </Reveal>
       <DragCursor trackRef={trackRef} dragging={dragging} />

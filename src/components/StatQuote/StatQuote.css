@@ -1,8 +1,6 @@
 /* StatQuote. Layout and colour only: the type is TestimonialSlider's. */
 
-/* Its own beat on the page: this sits on top of the space the sections either
-   side already bring, so the card stands clear of both. */
-.stat-quote { padding-block: var(--rhythm-64); }
+.stat-quote { padding-block: var(--section-inset); }
 
 .stat-quote__card {
   display: grid;
@@ -28,7 +26,7 @@
   align-self: last baseline;                /* the figure stands on the author's line */
   justify-self: end;
   display: flex;
-  flex-direction: column;
+  align-items: last baseline;              /* the words end on the figure's own line */
   gap: var(--space-4);
   margin: 0;
   font-size: var(--type-small);
@@ -37,6 +35,9 @@
 /* One short quote, so it keeps lead on a phone where the slider's long ones do not. */
 .stat-quote__card .stat-quote__quote { font-size: var(--type-lead); line-height: var(--leading-display); }
 .stat-quote__stat .stat-quote__number { color: inherit; }
+/* Two short lines beside the figure (Paul, 2026-12-31). */
+.stat-quote__context { white-space: pre; color: var(--color-muted-on-colour); }
+.stat-quote__card .tsl-card__role { color: var(--color-muted-on-colour); }
 
 @media (max-width: 900px) {
   .stat-quote__card { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; min-height: 0; }
@@ -47,5 +48,5 @@
   .stat-quote__card { padding: var(--space-6); }
   .stat-quote__quote { margin-top: var(--space-8); }
   .stat-quote__author { margin-top: var(--space-6); }
-  .stat-quote__stat { gap: var(--space-2); }
+  .stat-quote__stat { gap: var(--space-3); }
 }

@@ -4,6 +4,7 @@ import RevealLines from '../components/blocks/RevealLines';
 import SectionHeader from '../components/blocks/SectionHeader';
 import TitleBody from '../components/blocks/TitleBody';
 import MediaPanel from '../components/blocks/MediaPanel';
+import { ScrollSettle } from '../components/blocks/ScrollMotion';
 import CarouselCard from '../components/blocks/CarouselCard';
 import ClientLineList from '../components/blocks/ClientLineList';
 import Reveal, { RevealGroup, RevealItem } from '../components/blocks/Reveal';
@@ -68,8 +69,8 @@ export default function Studio() {
         </RevealGroup>
       </section>
 
-      {/* Full panel img · 1465:1258 — py-64, the one section that is not 128 */}
-      <MediaPanel ratio="1184 / 779" inset="tight" />
+      {/* Full panel img · 1465:1258 */}
+      <MediaPanel ratio="1184 / 779" />
 
       {/* Put intellect to work · 1236:1197 */}
       <section className="studio-section container">
@@ -91,7 +92,7 @@ export default function Studio() {
       {/* Bio · 1228:1165 */}
       <RevealGroup as="section" className="studio-bio container">
         <RevealItem className="studio-bio__slot">
-          <figure className="studio-bio__card">
+          <ScrollSettle as="figure" className="studio-bio__card">
             <img className="studio-bio__portrait" src={portrait} alt="Paul Wronski" width="568" height="568" loading="lazy" />
             <figcaption className="studio-bio__caption">
               <span className="studio-bio__id">
@@ -111,7 +112,7 @@ export default function Studio() {
                 <span className="studio-bio__social-mark" aria-hidden="true" />
               </a>
             </figcaption>
-          </figure>
+          </ScrollSettle>
         </RevealItem>
         <RevealLines className="studio-bio__heading" text={bio.heading} />
         <RevealItem className="studio-bio__body">

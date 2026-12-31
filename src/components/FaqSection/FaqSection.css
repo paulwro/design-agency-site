@@ -6,7 +6,7 @@
   display: grid;
   grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
   column-gap: var(--rhythm-64);
-  row-gap: var(--rhythm-64);
+  row-gap: var(--section-gap);
   align-items: start;
   padding-block: var(--section-inset);
 }
@@ -17,7 +17,7 @@
   font-weight: var(--weight-regular);
   font-size: var(--type-title);
   letter-spacing: var(--tracking-display);
-  line-height: var(--leading-display);
+  line-height: var(--leading-title);
   color: var(--color-text);
 }
 
@@ -148,7 +148,6 @@
 }
 
 @media (max-width: 760px) {
-  .faq { row-gap: var(--space-10); }
   .faq-question { padding: 15px 0 17px; }
   .faq-answer { padding: 0 0 var(--space-5); }
   .faq-answer-wrap.is-open { margin-top: calc(var(--space-2) * -1); }

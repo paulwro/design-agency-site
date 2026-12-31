@@ -4,7 +4,7 @@ import './blocks.css';
 /**
  * SectionHeader — Figma "Step 0_Step 4_Step 0"
  *
- * The eyebrow / headline / lede stack that opens most sections, with an
+ * The headline / lede stack that opens most sections, with an
  * optional CTA beneath. Used by Engagements and Studio.
  *
  * `level` picks the headline step: 4 is the Home/Engagements size, 3 is the
@@ -19,7 +19,6 @@ import './blocks.css';
  * migrating them to this block is available but has not been done.
  */
 export default function SectionHeader({
-  eyebrow,
   headline,
   lede,
   cta,
@@ -29,7 +28,6 @@ export default function SectionHeader({
 }) {
   return (
     <header className={`section-header section-header--${width} section-header--step-${level}`}>
-      {eyebrow && <p className="section-header__eyebrow">{eyebrow}</p>}
       <RevealLines as={Heading} className="section-header__headline" text={headline} />
       {lede && <p className="section-header__lede">{lede}</p>}
       {cta && (

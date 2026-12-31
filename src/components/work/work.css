@@ -18,12 +18,12 @@
   font-family: var(--font-display);
   font-weight: var(--weight-regular);
   font-size: var(--type-title);
-  line-height: var(--leading-display);
+  line-height: var(--leading-title);
   letter-spacing: var(--tracking-display);
   color: var(--color-text);
   text-wrap: balance;
 }
-.work-heading--lg { font-size: var(--type-title); letter-spacing: var(--tracking-display); }
+.work-heading--lg { font-size: var(--type-title); line-height: var(--leading-title); letter-spacing: var(--tracking-display); }
 
 .work-lede {
   margin: 0;
@@ -171,7 +171,7 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--space-8);
 }
-.work-feature .work-quote { grid-column: 1 / -1; padding-block: var(--section-inset); }
+.work-feature .work-quote { grid-column: 1 / -1; }
 
 /* ---- Gallery ----------------------------------------------------------------- */
 .work-gallery {
@@ -284,15 +284,7 @@
   flex-direction: column;
   gap: var(--space-4);
   max-width: 960px;
-}
-.work-case__eyebrow {
-  margin: 0;
-  font-family: var(--font-body);
-  font-size: var(--type-small);
-  line-height: var(--leading-small);
-  color: var(--color-text);
-}
-.work-case__lede { grid-column: span 2; }
+}.work-case__lede { grid-column: span 2; }
 
 /* The strip runs out past the section's side margin so it reads as cropped by
    the page edge, then pads back in so the first slide lines up with the text. */
